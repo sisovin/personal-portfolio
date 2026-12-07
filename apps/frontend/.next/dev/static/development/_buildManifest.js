@@ -1,36 +1,9 @@
 self.__BUILD_MANIFEST = {
-  "/": [
-    "static/chunks/pages/index.js"
-  ],
-  "/about": [
-    "static/chunks/pages/about.js"
-  ],
-  "/admin-dashboard": [
-    "static/chunks/pages/admin-dashboard.js"
-  ],
-  "/admin-login": [
-    "static/chunks/pages/admin-login.js"
-  ],
-  "/blog": [
-    "static/chunks/pages/blog.js"
-  ],
-  "/contact": [
-    "static/chunks/pages/contact.js"
-  ],
-  "/experiences": [
-    "static/chunks/pages/experiences.js"
-  ],
   "/login": [
     "static/chunks/pages/login.js"
   ],
-  "/projects": [
-    "static/chunks/pages/projects.js"
-  ],
-  "/skills": [
-    "static/chunks/pages/skills.js"
-  ],
-  "/user-dashboard": [
-    "static/chunks/pages/user-dashboard.js"
+  "/signup": [
+    "static/chunks/pages/signup.js"
   ],
   "__rewrites": {
     "afterFiles": [],
@@ -60,6 +33,7 @@ self.__BUILD_MANIFEST = {
     "/experiences",
     "/login",
     "/projects",
+    "/signup",
     "/skills",
     "/user-dashboard"
   ]

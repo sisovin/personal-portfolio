@@ -22,6 +22,7 @@
   "/experiences": "pages/experiences.html",
   "/login": "pages/login.html",
   "/projects": "pages/projects.html",
+  "/signup": "pages/signup.html",
   "/skills": "pages/skills.html",
   "/user-dashboard": "pages/user-dashboard.html",
   "/404": "pages/404.html"

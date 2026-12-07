@@ -149,6 +149,12 @@
       "namedRegex": "^/projects(?:/)?$"
     },
     {
+      "page": "/signup",
+      "regex": "^/signup(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/signup(?:/)?$"
+    },
+    {
       "page": "/skills",
       "regex": "^/skills(?:/)?$",
       "routeKeys": {},

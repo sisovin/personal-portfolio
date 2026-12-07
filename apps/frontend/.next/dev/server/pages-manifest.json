@@ -1,17 +1,6 @@
 {
-  "/": "pages/index.js",
   "/_app": "pages/_app.js",
   "/_document": "pages/_document.js",
-  "/about": "pages/about.js",
-  "/admin-dashboard": "pages/admin-dashboard.js",
-  "/admin-login": "pages/admin-login.js",
-  "/api/[...path]": "pages/api/[...path].js",
-  "/api/catalog/[collection]": "pages/api/catalog/[collection].js",
-  "/blog": "pages/blog.js",
-  "/contact": "pages/contact.js",
-  "/experiences": "pages/experiences.js",
   "/login": "pages/login.js",
-  "/projects": "pages/projects.js",
-  "/skills": "pages/skills.js",
-  "/user-dashboard": "pages/user-dashboard.js"
+  "/signup": "pages/signup.js"
 }

@@ -10,7 +10,7 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/0fq04-7iwnd03.js",
       "static/chunks/3m66ffeio6-zu.js",
       "static/chunks/1st9d7iidex9h.js",
-      "static/chunks/1oxembxgsdr01.css",
+      "static/chunks/13jgyx0pntj64.css",
       "static/chunks/turbopack-2lihmh2pdnr2x.js"
     ],
     "/_error": [
@@ -89,12 +89,17 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/turbopack-2lihmh2pdnr2x.js"
     ],
     "/login": [
-      "static/chunks/34spt1to-ijkd.js",
+      "static/chunks/3nfsjzucg5fjz.js",
       "static/chunks/1st9d7iidex9h.js",
       "static/chunks/turbopack-2lihmh2pdnr2x.js"
     ],
     "/projects": [
       "static/chunks/39lg1v7vx4cr5.js",
+      "static/chunks/1st9d7iidex9h.js",
+      "static/chunks/turbopack-2lihmh2pdnr2x.js"
+    ],
+    "/signup": [
+      "static/chunks/0jtpjyvz3jog2.js",
       "static/chunks/1st9d7iidex9h.js",
       "static/chunks/turbopack-2lihmh2pdnr2x.js"
     ],
@@ -112,9 +117,9 @@ globalThis.__BUILD_MANIFEST = {
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/u8yQLkOl2ZbsGG52KlaWM/_buildManifest.js",
-    "static/u8yQLkOl2ZbsGG52KlaWM/_ssgManifest.js",
-    "static/u8yQLkOl2ZbsGG52KlaWM/_clientMiddlewareManifest.js"
+    "static/h54Eh23O5lUQSR1AYAlCV/_buildManifest.js",
+    "static/h54Eh23O5lUQSR1AYAlCV/_ssgManifest.js",
+    "static/h54Eh23O5lUQSR1AYAlCV/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
@@ -191,7 +196,7 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/login": {
       "otherChunks": [
-        "static/chunks/34spt1to-ijkd.js",
+        "static/chunks/3nfsjzucg5fjz.js",
         "static/chunks/1st9d7iidex9h.js"
       ],
       "runtimeModuleIds": [
@@ -207,6 +212,16 @@ globalThis.__BUILD_MANIFEST = {
       "runtimeModuleIds": [
         882,
         4902
+      ]
+    },
+    "/signup": {
+      "otherChunks": [
+        "static/chunks/0jtpjyvz3jog2.js",
+        "static/chunks/1st9d7iidex9h.js"
+      ],
+      "runtimeModuleIds": [
+        882,
+        4557
       ]
     },
     "/skills": {
@@ -315,7 +330,7 @@ globalThis.__BUILD_MANIFEST = {
         "static/chunks/0fq04-7iwnd03.js",
         "static/chunks/3m66ffeio6-zu.js",
         "static/chunks/1st9d7iidex9h.js",
-        "static/chunks/1oxembxgsdr01.css"
+        "static/chunks/13jgyx0pntj64.css"
       ],
       "runtimeModuleIds": [
         882,

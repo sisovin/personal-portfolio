@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useAuth } from '../providers/AuthProvider';
 
@@ -69,6 +70,12 @@ export default function UserLoginPage() {
             >
               {submitting ? 'Signing in…' : 'Sign in'}
             </button>
+            <p className="text-sm text-stone-600">
+              Don&apos;t have an account?{' '}
+              <Link className="text-stone-900 underline underline-offset-2 transition-colors hover:text-brand-600" href="/signup">
+                Sign Up
+              </Link>
+            </p>
           </form>
         </div>
       </section>

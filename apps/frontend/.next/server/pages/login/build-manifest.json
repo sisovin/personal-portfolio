@@ -6,7 +6,7 @@
   "rootMainFiles": [],
   "pages": {
     "/login": [
-      "static/chunks/34spt1to-ijkd.js",
+      "static/chunks/3nfsjzucg5fjz.js",
       "static/chunks/1st9d7iidex9h.js",
       "static/chunks/turbopack-2lihmh2pdnr2x.js"
     ]
@@ -14,7 +14,7 @@
   "ampFirstPages": [],
   "rootMainFilesTree": {},
   "pagesChunkGroupBootstrapParams": {
-    "/login": {"otherChunks":["static/chunks/34spt1to-ijkd.js","static/chunks/1st9d7iidex9h.js"],"runtimeModuleIds":[882,5798]}
+    "/login": {"otherChunks":["static/chunks/3nfsjzucg5fjz.js","static/chunks/1st9d7iidex9h.js"],"runtimeModuleIds":[882,5798]}
   },
   "chunkLoadingGlobal": "TURBOPACK"
 }
