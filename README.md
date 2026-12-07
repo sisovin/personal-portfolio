@@ -1,190 +1,152 @@
 # Personal Portfolio
 
-A repository for my personal portfolio project, showcasing my skills, experience, and projects in a modern and visually appealing way.
+Monorepo for a personal portfolio application with:
 
-## Table of Contents
-
-- [About the Project](#about-the-project)
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Running the Project](#running-the-project)
-- [File Structure](#file-structure)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
+- **Frontend**: Next.js + TypeScript + Tailwind CSS
+- **Backend**: NestJS + Prisma
+- **Shared package**: shared API/types/utilities used by frontend and backend
 
 ---
 
-## About the Project
+## Repository structure
 
-This project is a personal portfolio website built to highlight my skills, achievements, and professional journey. It serves as a platform to showcase my projects, provide my contact details, and make a strong impression on potential employers or collaborators.
-
-The portfolio is built using modern web development technologies, ensuring it is fast, responsive, and visually engaging.
-
----
-
-## Features
-
-- **Responsive Design**: Optimized for devices of all sizes including desktops, tablets, and smartphones.
-- **Interactive UI**: Smooth animations and user-friendly navigation.
-- **Project Showcase**: A dedicated section to feature my key projects.
-- **Contact Form**: Easy-to-use contact form for direct communication.
-- **Dark/Light Mode**: Toggle between dark and light themes for a personalized viewing experience.
-- **SEO Optimized**: Improved visibility on search engines.
-
----
-
-## Technologies Used
-
-The project is primarily built using:
-
-- **TypeScript**: 96.4%
-- **CSS**: 2.1%
-- **Other**: 1.5%
-
-Additional libraries and frameworks may include:
-
-- React.js (or another JavaScript framework)
-- Tailwind CSS or styled-components for styling
-- Vite or Webpack for bundling (depending on the setup)
-- Email.js or similar service for handling form submissions
-
----
-
-## Getting Started
-
-Follow these steps to set up the project locally.
-
-### Prerequisites
-
-- Node.js (version 16 or higher)
-- npm or yarn (package managers)
-- Git (for version control)
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/sisovin/personal-portfolio.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd personal-portfolio
-   ```
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-   or
-   ```bash
-   yarn install
-   ```
-
-### Running the Project
-
-To start the development server:
-
-```bash
-npm run dev
-```
-or
-```bash
-yarn dev
-```
-
-The application will run locally at `http://localhost:3000`.
-
----
-
-## File Structure
-
-Below is an overview of the file structure:
-
-```
+```text
 personal-portfolio/
-├── src/
-│   ├── assets/          # Static assets like images and fonts
-│   ├── components/      # Reusable React components
-│   ├── pages/           # Page components for routing
-│   ├── styles/          # Global and component-specific styles
-│   ├── utils/           # Utility functions
-│   └── index.tsx        # Entry point
-├── public/              # Publicly accessible files
-├── .gitignore           # Git ignore rules
-├── package.json         # Project metadata and dependencies
-├── README.md            # Project documentation
-└── tsconfig.json        # TypeScript configuration
+├─ apps/
+│  ├─ frontend/   # Next.js app
+│  └─ backend/    # NestJS API
+├─ packages/
+│  └─ shared/     # Shared types/api/utils
+├─ package.json
+├─ pnpm-workspace.yaml
+└─ turbo.json
 ```
 
 ---
 
-## Deployment
+## Prerequisites
 
-The portfolio can be deployed to any hosting platform that supports static websites, such as:
+- Node.js 22+
+- pnpm 12+
 
-- **GitHub Pages**
-- **Vercel**
-- **Netlify**
+> This repo is configured for **pnpm workspaces** and **Turborepo**.
 
-### Deploying to GitHub Pages
+---
 
-1. Install the `gh-pages` package:
-   ```bash
-   npm install gh-pages --save-dev
-   ```
-2. Add the following scripts to `package.json`:
-   ```json
-   "scripts": {
-     "predeploy": "npm run build",
-     "deploy": "gh-pages -d dist"
-   }
-   ```
-3. Deploy the project:
-   ```bash
-   npm run deploy
-   ```
+## Setup
+
+```bash
+pnpm install
+```
+
+Copy environment template and configure values:
+
+```bash
+cp env.example .env
+```
+
+Important variables:
+
+- `DATABASE_URL` (backend Prisma connection)
+- `JWT_SECRET` (backend auth)
+- `PORTFOLIO_API_URL` (frontend server-side catalog proxy target, e.g. `http://localhost:3001`)
+- `NEXT_PUBLIC_API_URL` (public frontend API base, e.g. `http://localhost:3001/api`)
+
+---
+
+## Run locally
+
+Run all apps with Turborepo:
+
+```bash
+pnpm dev
+```
+
+Or run a single app:
+
+```bash
+pnpm --filter frontend dev
+pnpm --filter backend start:dev
+```
+
+Default local URLs:
+
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:3001` (if configured to run on 3001)
+
+---
+
+## Build
+
+Build all workspace packages/apps:
+
+```bash
+pnpm build
+```
+
+Build a single app:
+
+```bash
+pnpm --filter frontend build
+pnpm --filter backend build
+```
+
+---
+
+## Scripts (root)
+
+- `pnpm dev` – run development tasks across workspace
+- `pnpm build` – build all packages/apps
+- `pnpm lint` – run lint across workspace
+- `pnpm test` – run tests across workspace
+
+---
+
+## Notes
+
+- Frontend uses a shared global header/navigation from `_app.tsx`.
+- Frontend project/blog catalogs are loaded through `pages/api/catalog/[collection].ts`, which proxies to `PORTFOLIO_API_URL` (or falls back to `NEXT_PUBLIC_API_URL`).
+
+---
+
+## Troubleshooting (pnpm/Corepack on Windows)
+
+If `pnpm` fails with errors like:
+
+- `Cannot find module ...\corepack\...\pnpm.cjs`
+- or `corepack enable` returns `EPERM`
+
+you likely have a broken Corepack shim/cache or PATH precedence issue.
+
+Quick recovery:
+
+1. Install pnpm globally (user scope):
+
+```powershell
+npm install -g pnpm@12
+```
+
+2. Ensure `%APPDATA%\npm` is first in your user PATH:
+
+```powershell
+$p = [Environment]::GetEnvironmentVariable('Path','User')
+$target = "$env:APPDATA\npm"
+if (-not ($p -split ';' | Where-Object { $_ -eq $target })) {
+  [Environment]::SetEnvironmentVariable('Path', "$target;$p", 'User')
+}
+```
+
+3. Open a **new terminal** and verify:
+
+```powershell
+where.exe pnpm
+pnpm --version
+```
+
+If `where.exe pnpm` still shows a system shim first (for example under `D:\ProgramFiles\nodejs`), fix PATH order or remove the broken shim.
 
 ---
 
 ## Contributing
 
-Contributions are welcome! If you have suggestions or find a bug, feel free to open an issue or submit a pull request.
-
-### Steps to Contribute:
-
-1. Fork the repository.
-2. Create a new branch:
-   ```bash
-   git checkout -b feature/YourFeatureName
-   ```
-3. Commit your changes:
-   ```bash
-   git commit -m "Add your message here"
-   ```
-4. Push to your branch:
-   ```bash
-   git push origin feature/YourFeatureName
-   ```
-5. Open a pull request.
-
----
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-## Contact
-
-If you have any questions, feel free to reach out:
-
-- **Email**: [your-email@example.com](mailto:your-email@example.com)
-- **Portfolio**: [https://your-portfolio-link.com](https://your-portfolio-link.com)
-- **GitHub**: [https://github.com/sisovin](https://github.com/sisovin)
-
----
+See [CONTRIBUTING.md](./CONTRIBUTING.md).
