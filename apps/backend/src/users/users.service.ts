@@ -1,7 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { CreateUserDto, UpdateUserDto, ResetPasswordDto } from 'packages/shared/src/api/user';
-import { User } from 'packages/shared/src/types/user';
+import type {
+  CreateUserDto,
+  ResetPasswordDto,
+  UpdateUserDto,
+  User,
+} from '@personal-portfolio/shared';
+import { Role } from '@personal-portfolio/shared';
 
 @Injectable()
 export class UsersService {
@@ -13,9 +18,15 @@ export class UsersService {
     });
   }
 
-  async findById(id: number): Promise<User> {
+  async findById(id: number): Promise<User | null> {
     return this.prisma.user.findUnique({
       where: { id },
+    });
+  }
+
+  async findByEmail(email: string): Promise<User | null> {
+    return this.prisma.user.findUnique({
+      where: { email },
     });
   }
 
@@ -37,5 +48,9 @@ export class UsersService {
       where: { email: resetPasswordDto.email },
       data: { password: resetPasswordDto.newPassword },
     });
+  }
+
+  async getUserRoles(_userId: number): Promise<Role[]> {
+    return [Role.User];
   }
 }

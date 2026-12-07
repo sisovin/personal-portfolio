@@ -1,24 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import { Project, ProjectDetails } from 'shared/types/project';
-import { fetchProjects } from 'shared/api/project';
-import ProjectCard from '../ui/Card';
-import ProjectModal from '../ui/Dialog';
+import { useState } from 'react';
+import type { ChangeEvent } from 'react';
+import { useProjects } from '../../hooks/useProjects';
+import Button from '../ui/Button';
+import Card from '../ui/Card';
+import Dialog from '../ui/Dialog';
 
-const ProjectsGrid: React.FC = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [selectedProject, setSelectedProject] = useState<ProjectDetails | null>(null);
+export default function ProjectsGrid({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' }) {
+  const { projects, loading, error } = useProjects();
+  const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
   const [filter, setFilter] = useState<string>('');
-
-  useEffect(() => {
-    const loadProjects = async () => {
-      const fetchedProjects = await fetchProjects();
-      setProjects(fetchedProjects);
-    };
-
-    loadProjects();
-  }, []);
-
-  const handleFilterChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const Heading = headingLevel;
+  const ProjectHeading = headingLevel === 'h1' ? 'h2' : 'h3';
+  const handleFilterChange = (event: ChangeEvent<HTMLInputElement>) => {
     setFilter(event.target.value);
   };
 
@@ -26,37 +19,37 @@ const ProjectsGrid: React.FC = () => {
     project.title.toLowerCase().includes(filter.toLowerCase())
   );
 
-  const handleProjectClick = (project: ProjectDetails) => {
-    setSelectedProject(project);
-  };
-
   const handleCloseModal = () => {
     setSelectedProject(null);
   };
 
   return (
     <div>
-      <h1>Projects</h1>
+      <Heading>Projects</Heading>
       <input
         type="text"
         placeholder="Filter projects"
+        aria-label="Filter projects"
         value={filter}
         onChange={handleFilterChange}
       />
+      {loading && <p role="status">Loading projects…</p>}
+      {error && <p role="status">Projects are temporarily unavailable.</p>}
+      {!loading && !error && filteredProjects.length === 0 && <p>No projects found.</p>}
       <div className="project-grid">
         {filteredProjects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            onClick={() => handleProjectClick(project)}
-          />
+          <Card key={project.id}>
+            <ProjectHeading>{project.title}</ProjectHeading>
+            <p>{project.description}</p>
+            <Button aria-label={`View ${project.title}`} onClick={() => setSelectedProject(project)}>
+              View project
+            </Button>
+          </Card>
         ))}
       </div>
-      {selectedProject && (
-        <ProjectModal project={selectedProject} onClose={handleCloseModal} />
-      )}
+      <Dialog isOpen={selectedProject !== null} title={selectedProject?.title} onClose={handleCloseModal}>
+        <p>{selectedProject?.content || selectedProject?.description}</p>
+      </Dialog>
     </div>
   );
-};
-
-export default ProjectsGrid;
+}

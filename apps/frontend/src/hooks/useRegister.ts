@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { AuthCredentials, AuthResponse } from 'shared/api/auth';
+import type { AuthCredentials, UserProfile } from '@personal-portfolio/shared/api/auth';
 
 export const useRegister = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
-  const register = async (credentials: AuthCredentials): Promise<AuthResponse | null> => {
+  const register = async (credentials: AuthCredentials): Promise<UserProfile | null> => {
     setLoading(true);
     setError(null);
 
@@ -22,7 +22,7 @@ export const useRegister = () => {
         throw new Error('Registration failed');
       }
 
-      const data: AuthResponse = await response.json();
+      const data: UserProfile = await response.json();
       return data;
     } catch (err) {
       setError(err as Error);

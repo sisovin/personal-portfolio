@@ -1,0 +1,10 @@
+{
+  "/": "pages/index.js",
+  "/_app": "pages/_app.js",
+  "/_document": "pages/_document.js",
+  "/about": "pages/about.js",
+  "/api/catalog/[collection]": "pages/api/catalog/[collection].js",
+  "/blog": "pages/blog.js",
+  "/contact": "pages/contact.js",
+  "/projects": "pages/projects.js"
+}

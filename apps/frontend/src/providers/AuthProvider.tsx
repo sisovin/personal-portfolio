@@ -1,8 +1,11 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { AuthCredentials, AuthResponse, UserProfile } from 'shared/api/auth';
+import { createContext, useContext, useEffect, useState } from 'react';
+import type { PropsWithChildren } from 'react';
+import type { AuthCredentials, AuthResponse, UserProfile } from '@personal-portfolio/shared/api/auth';
+import { jsonBody, requestApi } from '../lib/api';
 
 interface AuthContextType {
   user: UserProfile | null;
+  loading: boolean;
   login: (credentials: AuthCredentials) => Promise<void>;
   logout: () => void;
   register: (credentials: AuthCredentials) => Promise<void>;
@@ -10,57 +13,56 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider: React.FC = ({ children }) => {
+export function AuthProvider({ children }: PropsWithChildren) {
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check for existing user session
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+    try {
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        const profile = JSON.parse(storedUser) as UserProfile | null;
+        if (profile && typeof profile.id === 'number' && typeof profile.email === 'string') {
+          const { id, email, createdAt, updatedAt } = profile;
+          setUser({ id, email, createdAt, updatedAt });
+        }
+      }
+    } catch {
+      // The session cache can be missing, blocked, or invalid.
+    } finally {
+      setLoading(false);
     }
   }, []);
 
-  const login = async (credentials: AuthCredentials) => {
-    // Implement login logic here
-    const response: AuthResponse = await fetch('/api/auth/login', {
+  async function login(credentials: AuthCredentials) {
+    const { accessToken } = await requestApi<AuthResponse>('/auth/login', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(credentials),
-    }).then((res) => res.json());
+      ...jsonBody(credentials),
+    });
+    const { id, email, createdAt, updatedAt } = await requestApi<UserProfile>('/auth/profile', {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    const profile = { id, email, createdAt, updatedAt };
+    localStorage.setItem('user', JSON.stringify(profile));
+    setUser(profile);
+  }
 
-    setUser(response.user);
-    localStorage.setItem('user', JSON.stringify(response.user));
-  };
-
-  const logout = () => {
-    // Implement logout logic here
+  function logout() {
     setUser(null);
     localStorage.removeItem('user');
-  };
+  }
 
-  const register = async (credentials: AuthCredentials) => {
-    // Implement register logic here
-    const response: AuthResponse = await fetch('/api/auth/register', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(credentials),
-    }).then((res) => res.json());
-
-    setUser(response.user);
-    localStorage.setItem('user', JSON.stringify(response.user));
-  };
+  async function register(credentials: AuthCredentials) {
+    await requestApi<UserProfile>('/auth/register', { method: 'POST', ...jsonBody(credentials) });
+    await login(credentials);
+  }
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, register }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, register }}>
       {children}
     </AuthContext.Provider>
   );
-};
+}
 
 export const useAuth = () => {
   const context = useContext(AuthContext);

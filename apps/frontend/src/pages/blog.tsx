@@ -1,62 +1,40 @@
-import { useState, useEffect } from 'react';
-import { BlogPost, BlogPostDetails } from 'shared/types/blog';
-import { fetchBlogPosts } from 'shared/api/blog';
-import BlogPostCard from '../components/BlogPostCard';
-import BlogPostModal from '../components/BlogPostModal';
+import { useState } from 'react';
+import type { BlogPost } from '@personal-portfolio/shared/types/blog';
+import Button from '../components/ui/Button';
+import Card from '../components/ui/Card';
+import Dialog from '../components/ui/Dialog';
+import { useBlogPosts } from '../hooks/useBlogPosts';
 
-const BlogPage = () => {
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
-  const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPostDetails | null>(null);
-  const [filter, setFilter] = useState<string>('');
-
-  useEffect(() => {
-    const loadBlogPosts = async () => {
-      const fetchedBlogPosts = await fetchBlogPosts();
-      setBlogPosts(fetchedBlogPosts);
-    };
-
-    loadBlogPosts();
-  }, []);
-
-  const handleFilterChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setFilter(event.target.value);
-  };
-
-  const filteredBlogPosts = blogPosts.filter((blogPost) =>
-    blogPost.title.toLowerCase().includes(filter.toLowerCase())
-  );
-
-  const handleBlogPostClick = (blogPost: BlogPostDetails) => {
-    setSelectedBlogPost(blogPost);
-  };
-
-  const handleCloseModal = () => {
-    setSelectedBlogPost(null);
-  };
+export default function BlogPage() {
+  const { blogPosts, loading, error } = useBlogPosts();
+  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const [filter, setFilter] = useState('');
+  const visiblePosts = blogPosts.filter((post) => post.title.toLowerCase().includes(filter.toLowerCase()));
 
   return (
-    <div>
+    <main>
       <h1>Blog</h1>
       <input
-        type="text"
-        placeholder="Filter blog posts"
+        type="search"
         value={filter}
-        onChange={handleFilterChange}
+        onChange={(event) => setFilter(event.target.value)}
+        aria-label="Filter blog posts"
+        placeholder="Filter blog posts"
       />
-      <div className="blog-post-grid">
-        {filteredBlogPosts.map((blogPost) => (
-          <BlogPostCard
-            key={blogPost.id}
-            blogPost={blogPost}
-            onClick={() => handleBlogPostClick(blogPost)}
-          />
-        ))}
-      </div>
-      {selectedBlogPost && (
-        <BlogPostModal blogPost={selectedBlogPost} onClose={handleCloseModal} />
-      )}
-    </div>
+      {loading && <p role="status">Loading blog posts…</p>}
+      {error && <p role="status">Blog posts are temporarily unavailable.</p>}
+      {!loading && !error && visiblePosts.length === 0 && <p>No blog posts found.</p>}
+      {visiblePosts.map((post) => (
+        <Card key={post.id}>
+          <h2>{post.title}</h2>
+          <Button aria-label={`Read ${post.title}`} onClick={() => setSelectedPost(post)}>
+            Read post
+          </Button>
+        </Card>
+      ))}
+      <Dialog isOpen={selectedPost !== null} title={selectedPost?.title} onClose={() => setSelectedPost(null)}>
+        <p>{selectedPost?.content}</p>
+      </Dialog>
+    </main>
   );
-};
-
-export default BlogPage;
+}

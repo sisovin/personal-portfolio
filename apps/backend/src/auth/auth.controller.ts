@@ -1,7 +1,19 @@
 import { Controller, Post, Body, Get, UseGuards, Request } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { AuthCredentials, AuthResponse, UserProfile, RefreshTokenRequest } from 'packages/shared/src/api/auth';
+import type {
+  AuthCredentials,
+  AuthResponse,
+  RefreshTokenRequest,
+  UserProfile,
+} from '@personal-portfolio/shared';
 import { JwtGuard } from './jwt.guard';
+import type { Request as ExpressRequest } from 'express';
+
+interface AuthenticatedRequest extends ExpressRequest {
+  user: {
+    id: number;
+  };
+}
 
 @Controller('auth')
 export class AuthController {
@@ -19,7 +31,7 @@ export class AuthController {
 
   @UseGuards(JwtGuard)
   @Get('profile')
-  async getProfile(@Request() req): Promise<UserProfile> {
+  async getProfile(@Request() req: AuthenticatedRequest): Promise<UserProfile> {
     return this.authService.getProfile(req.user.id);
   }
 

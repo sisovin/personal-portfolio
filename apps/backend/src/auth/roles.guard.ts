@@ -1,7 +1,7 @@
 import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { ROLES_KEY } from './roles.decorator';
-import { Role } from 'packages/shared/src/types/user';
+import type { Role } from '@personal-portfolio/shared';
 import { UsersService } from '../users/users.service';
 
 @Injectable()

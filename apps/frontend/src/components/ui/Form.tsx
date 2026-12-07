@@ -1,11 +1,10 @@
-import React from 'react';
-import { Form as ShadcnForm, FormProps as ShadcnFormProps } from 'shadcn/ui';
+import type { ComponentPropsWithoutRef } from 'react';
 
-interface FormProps extends ShadcnFormProps {
+interface FormProps extends ComponentPropsWithoutRef<'form'> {
   variant?: 'default' | 'outlined' | 'elevated';
 }
 
-const Form: React.FC<FormProps> = ({ variant = 'default', ...props }) => {
+export function Form({ variant = 'default', ...props }: FormProps) {
   let className = '';
 
   switch (variant) {
@@ -22,7 +21,7 @@ const Form: React.FC<FormProps> = ({ variant = 'default', ...props }) => {
       className = 'bg-white shadow-md';
   }
 
-  return <ShadcnForm className={className} {...props} />;
-};
+  return <form {...props} className={[className, props.className].filter(Boolean).join(' ')} />;
+}
 
 export default Form;

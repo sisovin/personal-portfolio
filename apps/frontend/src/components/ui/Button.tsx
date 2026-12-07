@@ -1,11 +1,10 @@
-import React from 'react';
-import { Button as ShadcnButton, ButtonProps as ShadcnButtonProps } from 'shadcn/ui';
+import type { ComponentPropsWithoutRef } from 'react';
 
-interface ButtonProps extends ShadcnButtonProps {
+interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
   variant?: 'primary' | 'secondary' | 'danger';
 }
 
-const Button: React.FC<ButtonProps> = ({ variant = 'primary', ...props }) => {
+export function Button({ variant = 'primary', type = 'button', ...props }: ButtonProps) {
   let className = '';
 
   switch (variant) {
@@ -22,7 +21,7 @@ const Button: React.FC<ButtonProps> = ({ variant = 'primary', ...props }) => {
       className = 'bg-blue-500 text-white hover:bg-blue-600';
   }
 
-  return <ShadcnButton className={className} {...props} />;
-};
+  return <button type={type} {...props} className={[className, props.className].filter(Boolean).join(' ')} />;
+}
 
 export default Button;

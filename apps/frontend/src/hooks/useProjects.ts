@@ -1,39 +1,42 @@
 import { useState, useEffect } from 'react';
-import { Project } from 'shared/api/project';
+import type { Project } from '@personal-portfolio/shared/types/project';
+import { jsonBody, requestApi } from '../lib/api';
+
+type ProjectFields = Pick<Project, 'title' | 'description'>;
+type ListedProject = Project & { content?: string };
 
 export const useProjects = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [projects, setProjects] = useState<ListedProject[]>([]);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
-    const fetchProjects = async () => {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const response = await fetch('/api/projects', {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        });
-
-        if (!response.ok) {
-          throw new Error('Failed to fetch projects');
-        }
-
-        const data: Project[] = await response.json();
-        setProjects(data);
-      } catch (err) {
-        setError(err as Error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProjects();
+    const controller = new AbortController();
+    requestApi<ListedProject[]>('/catalog/projects', { signal: controller.signal })
+      .then(setProjects)
+      .catch((err: Error) => {
+        if (!controller.signal.aborted) setError(err);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
   }, []);
 
-  return { projects, loading, error };
+  async function createProject(fields: ProjectFields) {
+    const project = await requestApi<Project>('/projects', { method: 'POST', ...jsonBody(fields) });
+    setProjects((current) => [...current, project]);
+  }
+
+  async function updateProject(id: number, fields: ProjectFields) {
+    const project = await requestApi<Project>(`/projects/${id}`, { method: 'PATCH', ...jsonBody(fields) });
+    setProjects((current) => current.map((entry) => (entry.id === id ? project : entry)));
+  }
+
+  async function deleteProject(id: number) {
+    await requestApi<void>(`/projects/${id}`, { method: 'DELETE' });
+    setProjects((current) => current.filter((entry) => entry.id !== id));
+  }
+
+  return { projects, loading, error, createProject, updateProject, deleteProject };
 };

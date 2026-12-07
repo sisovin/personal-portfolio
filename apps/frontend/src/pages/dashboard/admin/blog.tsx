@@ -1,17 +1,11 @@
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/router';
+import { useState } from 'react';
 import { useBlogPosts } from '../../../hooks/useBlogPosts';
 import { Button } from '../../../components/ui/Button';
-import { BlogPost } from '../../../types/blog';
+import type { BlogPost } from '@personal-portfolio/shared/types/blog';
 
 const BlogManagement = () => {
-  const router = useRouter();
-  const { blogPosts, loading, error, fetchBlogPosts } = useBlogPosts();
+  const { blogPosts, loading, error } = useBlogPosts();
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
-
-  useEffect(() => {
-    fetchBlogPosts();
-  }, [fetchBlogPosts]);
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;

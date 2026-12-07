@@ -5,11 +5,10 @@ import { Button } from '../../components/ui/Button';
 
 const Dashboard = () => {
   const router = useRouter();
-  const { user, loading, error } = useUserProfile();
+  const { user, loading } = useUserProfile();
   const [darkMode, setDarkMode] = useState(false);
 
   if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error.message}</p>;
 
   const toggleDarkMode = () => {
     setDarkMode(!darkMode);
@@ -24,8 +23,8 @@ const Dashboard = () => {
         </Button>
       </header>
       <main className="p-4">
-        <h2>Welcome, {user.name}</h2>
-        <p>Email: {user.email}</p>
+        <h2>Dashboard overview</h2>
+        {user && <p>Email: {user.email}</p>}
         <Button onClick={() => router.push('/dashboard/admin/projects')}>
           Manage Projects
         </Button>

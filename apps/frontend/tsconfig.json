@@ -1,11 +1,11 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "outDir": "dist",
-    "rootDir": "src",
-    "composite": true,
-    "declaration": true,
-    "declarationMap": true
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@personal-portfolio/shared/*": ["../../packages/shared/src/*"]
+    }
   },
-  "include": ["src"]
+  "include": ["next-env.d.ts", "src"]
 }

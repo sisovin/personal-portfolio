@@ -1,5 +1,11 @@
 import { registerDecorator, ValidationOptions, ValidatorConstraint, ValidatorConstraintInterface, ValidationArguments } from 'class-validator';
-import { isEmail, isStrongPassword, isValidUsername, isNonEmptyString, isValidDate } from 'packages/shared/src/utils/validation';
+import {
+  isEmail,
+  isNonEmptyString,
+  isStrongPassword,
+  isValidDate,
+  isValidUsername,
+} from '@personal-portfolio/shared';
 
 @ValidatorConstraint({ async: false })
 export class IsEmailConstraint implements ValidatorConstraintInterface {

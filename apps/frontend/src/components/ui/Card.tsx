@@ -1,11 +1,10 @@
-import React from 'react';
-import { Card as ShadcnCard, CardProps as ShadcnCardProps } from 'shadcn/ui';
+import type { ComponentPropsWithoutRef } from 'react';
 
-interface CardProps extends ShadcnCardProps {
+interface CardProps extends ComponentPropsWithoutRef<'div'> {
   variant?: 'default' | 'outlined' | 'elevated';
 }
 
-const Card: React.FC<CardProps> = ({ variant = 'default', ...props }) => {
+export function Card({ variant = 'default', ...props }: CardProps) {
   let className = '';
 
   switch (variant) {
@@ -22,7 +21,7 @@ const Card: React.FC<CardProps> = ({ variant = 'default', ...props }) => {
       className = 'bg-white shadow-md';
   }
 
-  return <ShadcnCard className={className} {...props} />;
-};
+  return <div {...props} className={[className, props.className].filter(Boolean).join(' ')} />;
+}
 
 export default Card;

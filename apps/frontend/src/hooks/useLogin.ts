@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AuthCredentials, AuthResponse } from 'shared/api/auth';
+import type { AuthCredentials, AuthResponse } from '@personal-portfolio/shared/api/auth';
 
 export const useLogin = () => {
   const [loading, setLoading] = useState(false);

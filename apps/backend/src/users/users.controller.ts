@@ -1,6 +1,10 @@
 import { Controller, Get, Post, Body, Param, Patch, Delete } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { CreateUserDto, UpdateUserDto, ResetPasswordDto } from 'packages/shared/src/api/user';
+import type {
+  CreateUserDto,
+  ResetPasswordDto,
+  UpdateUserDto,
+} from '@personal-portfolio/shared';
 
 @Controller('users')
 export class UsersController {

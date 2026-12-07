@@ -1,7 +1,9 @@
-import { Hero } from '../components/sections/Hero';
-import { ProjectsGrid } from '../components/sections/ProjectsGrid';
-import { SkillsChart } from '../components/sections/SkillsChart';
-import { Testimonials } from '../components/sections/Testimonials';
+import Hero from '../components/sections/Hero';
+import ProjectsGrid from '../components/sections/ProjectsGrid';
+import SkillsChart from '../components/sections/SkillsChart';
+import { Testimonials, type Testimonial } from '../components/sections/Testimonials';
+
+const testimonials: readonly Testimonial[] = [];
 
 const HomePage = () => {
   return (
@@ -9,7 +11,7 @@ const HomePage = () => {
       <Hero />
       <SkillsChart />
       <ProjectsGrid />
-      <Testimonials />
+      <Testimonials testimonials={testimonials} />
     </div>
   );
 };

@@ -1,3 +1,9 @@
 packages:
   - 'packages/*'
   - 'apps/*'
+allowBuilds:
+  '@parcel/watcher': true
+  '@prisma/client': true
+  '@scarf/scarf': set this to true or false
+  argon2: set this to true or false
+  esbuild: true

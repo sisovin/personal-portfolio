@@ -3,6 +3,10 @@
   "compilerOptions": {
     "module": "commonjs",
     "target": "ES2021",
+    "baseUrl": ".",
+    "paths": {
+      "@personal-portfolio/shared/*": ["../../packages/shared/src/*"]
+    },
     "outDir": "./dist",
     "rootDir": "./src",
     "declaration": true,

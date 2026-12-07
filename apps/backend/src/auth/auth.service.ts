@@ -1,6 +1,11 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { AuthCredentials, AuthResponse, UserProfile, RefreshTokenRequest } from 'packages/shared/src/api/auth';
+import type {
+  AuthCredentials,
+  AuthResponse,
+  RefreshTokenRequest,
+  UserProfile,
+} from '@personal-portfolio/shared';
 import { UsersService } from '../users/users.service';
 import * as argon2 from 'argon2';
 
@@ -33,14 +38,23 @@ export class AuthService {
 
   async register(authCredentials: AuthCredentials): Promise<UserProfile> {
     const hashedPassword = await argon2.hash(authCredentials.password);
-    return this.usersService.create({
+    const user = await this.usersService.create({
       ...authCredentials,
       password: hashedPassword,
     });
+
+    const { password: _password, ...profile } = user;
+    return profile;
   }
 
   async getProfile(userId: number): Promise<UserProfile> {
-    return this.usersService.findById(userId);
+    const user = await this.usersService.findById(userId);
+    if (!user) {
+      throw new UnauthorizedException('User not found');
+    }
+
+    const { password: _password, ...profile } = user;
+    return profile;
   }
 
   async refreshToken(refreshTokenRequest: RefreshTokenRequest): Promise<AuthResponse> {
