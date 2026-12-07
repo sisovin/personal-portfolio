@@ -20,3 +20,20 @@ export function jsonBody(body: unknown): RequestInit {
     body: JSON.stringify(body),
   };
 }
+
+export function getAccessToken(): string | null {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+  return localStorage.getItem('accessToken');
+}
+
+export function authHeaders(): HeadersInit {
+  const token = getAccessToken();
+  if (!token) {
+    return {};
+  }
+  return {
+    Authorization: `Bearer ${token}`,
+  };
+}

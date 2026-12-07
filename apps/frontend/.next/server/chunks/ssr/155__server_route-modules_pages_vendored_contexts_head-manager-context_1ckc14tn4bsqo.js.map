@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 44}, "map": {"version":3,"sources":["../../../../../../node_modules/.pnpm/next%4016.5.0_%40babel%2Bcore%407.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/src/server/route-modules/pages/vendored/contexts/head-manager-context.ts"],"sourcesContent":["module.exports = (\n  require('../../module.compiled') as typeof import('../../module.compiled')\n).vendored['contexts'].HeadManagerContext\n"],"names":["module","exports","require","vendored","HeadManagerContext"],"mappings":"AAAAA,EAAOC,OAAO,CACZC,EAAQ,CAAA,CAAA,IAAA,EACRC,QAAQ,CAAC,QAAW,CAACC,kBAAkB","ignoreList":[0]}},
-    {"offset": {"line": 0, "column": 101}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}

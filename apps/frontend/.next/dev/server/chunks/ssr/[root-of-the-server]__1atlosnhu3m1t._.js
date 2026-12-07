@@ -1,0 +1,21 @@
+module.exports=["[externals]/crypto [external] (crypto, cjs)",((__turbopack_context__, module, exports) => {
+
+var mod = __turbopack_context__.x("crypto", () => require("crypto"));
+
+module.exports = mod;
+}),"[externals]/next/dist/shared/lib/no-fallback-error.external.js [external] (next/dist/shared/lib/no-fallback-error.external.js, cjs)",((__turbopack_context__, module, exports) => {
+
+var mod = __turbopack_context__.x("next/dist/shared/lib/no-fallback-error.external.js", () => require("next/dist/shared/lib/no-fallback-error.external.js"));
+
+module.exports = mod;
+}),"[externals]/node:stream [external] (node:stream, cjs)",((__turbopack_context__, module, exports) => {
+
+var mod = __turbopack_context__.x("node:stream", () => require("node:stream"));
+
+module.exports = mod;
+}),"[project]/apps/frontend/src/pages/contact [ssr] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+var e = new Error("Could not parse module '[project]/apps/frontend/src/pages/contact', file not found");
+e.code = 'MODULE_UNPARSABLE';
+throw e;
+})];

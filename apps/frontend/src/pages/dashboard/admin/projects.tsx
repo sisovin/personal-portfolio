@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useRouter } from 'next/router';
 import type { Project } from '@personal-portfolio/shared/types/project';
@@ -6,13 +6,21 @@ import Button from '../../../components/ui/Button';
 import Dialog from '../../../components/ui/Dialog';
 import Form from '../../../components/ui/Form';
 import { useProjects } from '../../../hooks/useProjects';
+import { useUserProfile } from '../../../hooks/useUserProfile';
 
 export default function AdminProjects() {
   const router = useRouter();
+  const { user, loading: authLoading } = useUserProfile();
   const { projects, loading, error, createProject, updateProject, deleteProject } = useProjects();
   const [editor, setEditor] = useState<{ project: Project | null } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [actionError, setActionError] = useState('');
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      void router.replace('/dashboard/login');
+    }
+  }, [authLoading, router, user]);
 
   async function saveProject(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,6 +61,8 @@ export default function AdminProjects() {
       setSubmitting(false);
     }
   }
+
+  if (authLoading || !user) return <p>Loading...</p>;
 
   return (
     <div>

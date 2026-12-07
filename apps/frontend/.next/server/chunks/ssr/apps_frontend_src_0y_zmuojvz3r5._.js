@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[8031,a=>{var b=a.i(8171);function c({variant:a="primary",type:d="button",...e}){let f="";switch(a){case"primary":default:f="bg-blue-500 text-white hover:bg-blue-600";break;case"secondary":f="bg-gray-500 text-white hover:bg-gray-600";break;case"danger":f="bg-red-500 text-white hover:bg-red-600"}return(0,b.jsx)("button",{type:d,...e,className:[f,e.className].filter(Boolean).join(" ")})}a.s(["K",0,c,"U",0,c])},4015,a=>{var b=a.i(5574);a.s(["f",0,function(){let{user:a,loading:c}=(0,b.F)();return{user:a,loading:c}}])}];})()
+
+//# sourceMappingURL=apps_frontend_src_0y_zmuojvz3r5._.js.map

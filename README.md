@@ -3,8 +3,14 @@
 Monorepo for a personal portfolio application with:
 
 - **Frontend**: Next.js + TypeScript + Tailwind CSS
-- **Backend**: NestJS + Prisma
+- **Backend**: NestJS + Prisma + JWT auth
 - **Shared package**: shared API/types/utilities used by frontend and backend
+
+The app includes:
+
+- Public portfolio pages (`/`, `/projects`, `/blog`, `/about`, `/contact`)
+- Admin dashboard (`/dashboard`) with content management for projects, blog posts, skills, experience, and contact messages
+- Backend role-protected management endpoints for admin operations
 
 ---
 
@@ -54,6 +60,25 @@ Important variables:
 
 ---
 
+## Database setup (Prisma)
+
+From the repository root:
+
+```bash
+pnpm --filter backend prisma:generate
+pnpm --filter backend prisma:migrate
+pnpm --filter backend prisma:seed
+```
+
+Seed command creates demo portfolio content and an admin user:
+
+- Email: `admin@portfolio.local`
+- Password: `ChangeMe123!`
+
+> Change this password immediately after first login.
+
+---
+
 ## Run locally
 
 Run all apps with Turborepo:
@@ -72,7 +97,7 @@ pnpm --filter backend start:dev
 Default local URLs:
 
 - Frontend: `http://localhost:3000`
-- Backend: `http://localhost:3001` (if configured to run on 3001)
+- Backend: `http://localhost:3001`
 
 ---
 

@@ -17,7 +17,10 @@ export class RolesGuard implements CanActivate {
       return true;
     }
 
-    const { user } = context.switchToHttp().getRequest();
+    const { user } = context.switchToHttp().getRequest<{ user?: { id: number } }>();
+    if (!user) {
+      throw new ForbiddenException('Authentication is required');
+    }
     const userRoles = await this.usersService.getUserRoles(user.id);
 
     if (!requiredRoles.some((role) => userRoles.includes(role))) {

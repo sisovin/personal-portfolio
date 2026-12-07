@@ -1,0 +1,2640 @@
+(()=>{"use strict";(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/components/http-access-fallback/http-access-fallback.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    HTTPAccessErrorStatus: null,
+    HTTP_ERROR_FALLBACK_ERROR_CODE: null,
+    getAccessFallbackErrorTypeByStatus: null,
+    getAccessFallbackHTTPStatus: null,
+    isHTTPAccessFallbackError: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    HTTPAccessErrorStatus: function() {
+        return HTTPAccessErrorStatus;
+    },
+    HTTP_ERROR_FALLBACK_ERROR_CODE: function() {
+        return HTTP_ERROR_FALLBACK_ERROR_CODE;
+    },
+    getAccessFallbackErrorTypeByStatus: function() {
+        return getAccessFallbackErrorTypeByStatus;
+    },
+    getAccessFallbackHTTPStatus: function() {
+        return getAccessFallbackHTTPStatus;
+    },
+    isHTTPAccessFallbackError: function() {
+        return isHTTPAccessFallbackError;
+    }
+});
+const HTTPAccessErrorStatus = {
+    NOT_FOUND: 404,
+    FORBIDDEN: 403,
+    UNAUTHORIZED: 401
+};
+const ALLOWED_CODES = new Set(Object.values(HTTPAccessErrorStatus));
+const HTTP_ERROR_FALLBACK_ERROR_CODE = 'NEXT_HTTP_ERROR_FALLBACK';
+function isHTTPAccessFallbackError(error) {
+    if (typeof error !== 'object' || error === null || !('digest' in error) || typeof error.digest !== 'string') {
+        return false;
+    }
+    const [prefix, httpStatus] = error.digest.split(';');
+    return prefix === HTTP_ERROR_FALLBACK_ERROR_CODE && ALLOWED_CODES.has(Number(httpStatus));
+}
+function getAccessFallbackHTTPStatus(error) {
+    const httpStatus = error.digest.split(';')[1];
+    return Number(httpStatus);
+}
+function getAccessFallbackErrorTypeByStatus(status) {
+    switch(status){
+        case 401:
+            return 'unauthorized';
+        case 403:
+            return 'forbidden';
+        case 404:
+            return 'not-found';
+        default:
+            return;
+    }
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/components/is-next-router-error.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "isNextRouterError", {
+    enumerable: true,
+    get: function() {
+        return isNextRouterError;
+    }
+});
+const _httpaccessfallback = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/components/http-access-fallback/http-access-fallback.js [client] (ecmascript)");
+const _redirecterror = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/components/redirect-error.js [client] (ecmascript)");
+function isNextRouterError(error) {
+    return (0, _redirecterror.isRedirectError)(error) || (0, _httpaccessfallback.isHTTPAccessFallbackError)(error);
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/components/readonly-url-search-params.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+/**
+ * ReadonlyURLSearchParams implementation shared between client and server.
+ * This file is intentionally not marked as 'use client' or 'use server'
+ * so it can be imported by both environments.
+ */ /** @internal */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "ReadonlyURLSearchParams", {
+    enumerable: true,
+    get: function() {
+        return ReadonlyURLSearchParams;
+    }
+});
+class ReadonlyURLSearchParamsError extends Error {
+    constructor(){
+        super('Method unavailable on `ReadonlyURLSearchParams`. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams');
+    }
+}
+class ReadonlyURLSearchParams extends URLSearchParams {
+    /** @deprecated Method unavailable on `ReadonlyURLSearchParams`. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams */ append() {
+        throw new ReadonlyURLSearchParamsError();
+    }
+    /** @deprecated Method unavailable on `ReadonlyURLSearchParams`. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams */ delete() {
+        throw new ReadonlyURLSearchParamsError();
+    }
+    /** @deprecated Method unavailable on `ReadonlyURLSearchParams`. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams */ set() {
+        throw new ReadonlyURLSearchParamsError();
+    }
+    /** @deprecated Method unavailable on `ReadonlyURLSearchParams`. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams */ sort() {
+        throw new ReadonlyURLSearchParamsError();
+    }
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/components/redirect-error.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    REDIRECT_ERROR_CODE: null,
+    isRedirectError: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    REDIRECT_ERROR_CODE: function() {
+        return REDIRECT_ERROR_CODE;
+    },
+    isRedirectError: function() {
+        return isRedirectError;
+    }
+});
+const _redirectstatuscode = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/components/redirect-status-code.js [client] (ecmascript)");
+const REDIRECT_ERROR_CODE = 'NEXT_REDIRECT';
+function isRedirectError(error) {
+    if (typeof error !== 'object' || error === null || !('digest' in error) || typeof error.digest !== 'string') {
+        return false;
+    }
+    const digest = error.digest.split(';');
+    const [errorCode, type] = digest;
+    const destination = digest.slice(2, -2).join(';');
+    const status = digest.at(-2);
+    const statusCode = Number(status);
+    return errorCode === REDIRECT_ERROR_CODE && (type === 'replace' || type === 'push') && typeof destination === 'string' && !isNaN(statusCode) && statusCode in _redirectstatuscode.RedirectStatusCode;
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/components/redirect-status-code.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "RedirectStatusCode", {
+    enumerable: true,
+    get: function() {
+        return RedirectStatusCode;
+    }
+});
+var RedirectStatusCode = /*#__PURE__*/ function(RedirectStatusCode) {
+    RedirectStatusCode[RedirectStatusCode["SeeOther"] = 303] = "SeeOther";
+    RedirectStatusCode[RedirectStatusCode["TemporaryRedirect"] = 307] = "TemporaryRedirect";
+    RedirectStatusCode[RedirectStatusCode["PermanentRedirect"] = 308] = "PermanentRedirect";
+    return RedirectStatusCode;
+}({});
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/fouc.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+// This wrapper function is used to safely select the best available function
+// to schedule removal of the no-FOUC styles workaround. requestAnimationFrame
+// is the ideal choice, but when used in iframes, there are no guarantees that
+// the callback will actually be called, which could stall the promise returned
+// from displayContent.
+//
+// See: https://www.vector-logic.com/blog/posts/on-request-animation-frame-and-embedded-iframes
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "displayContent", {
+    enumerable: true,
+    get: function() {
+        return displayContent;
+    }
+});
+const safeCallbackQueue = (callback)=>{
+    if (window.requestAnimationFrame && window.self === window.top) {
+        window.requestAnimationFrame(callback);
+    } else {
+        window.setTimeout(callback);
+    }
+};
+function displayContent() {
+    return new Promise((resolve)=>{
+        safeCallbackQueue(function() {
+            for(var x = document.querySelectorAll('[data-next-hide-fouc]'), i = x.length; i--;){
+                x[i].parentNode.removeChild(x[i]);
+            }
+            resolve();
+        });
+    });
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-middleware-client.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "default", {
+    enumerable: true,
+    get: function() {
+        return _default;
+    }
+});
+const _interop_require_default = __turbopack_context__.r("[project]/node_modules/.pnpm/@swc+helpers@0.5.24/node_modules/@swc/helpers/cjs/_interop_require_default.cjs [client] (ecmascript)");
+const _hotreloadertypes = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/server/dev/hot-reloader-types.js [client] (ecmascript)");
+const _hotreloaderpages = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js [client] (ecmascript)"));
+const _websocket = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/pages/websocket.js [client] (ecmascript)");
+let reloading = false;
+const _default = ()=>{
+    const devClient = (0, _hotreloaderpages.default)();
+    devClient.subscribeToHmrEvent((message)=>{
+        if (reloading) return;
+        // Retrieve the router if it's available
+        const router = window.next?.router;
+        // Determine if we're on an error page or the router is not initialized
+        const isOnErrorPage = !router || router.pathname === '/404' || router.pathname === '/_error';
+        switch(message.type){
+            case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.RELOAD_PAGE:
+                {
+                    (0, _websocket.sendMessage)(JSON.stringify({
+                        event: 'client-reload-page',
+                        clientId: window.__nextDevClientId
+                    }));
+                    reloading = true;
+                    return window.location.reload();
+                }
+            case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.REMOVED_PAGE:
+                {
+                    const [page] = message.data;
+                    // Check if the removed page is the current page
+                    const isCurrentPage = page === router?.pathname;
+                    // We enter here if the removed page is currently being viewed
+                    // or if we happen to be on an error page.
+                    if (isCurrentPage || isOnErrorPage) {
+                        (0, _websocket.sendMessage)(JSON.stringify({
+                            event: 'client-removed-page',
+                            clientId: window.__nextDevClientId,
+                            page
+                        }));
+                        return window.location.reload();
+                    }
+                    return;
+                }
+            case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.ADDED_PAGE:
+                {
+                    const [page] = message.data;
+                    // Check if the added page is the current page
+                    const isCurrentPage = page === router?.pathname;
+                    // Check if the page component is not yet loaded
+                    const isPageNotLoaded = page !== null && typeof router?.components?.[page] === 'undefined';
+                    // We enter this block if the newly added page is the one currently being viewed
+                    // but hasn't been loaded yet, or if we're on an error page.
+                    if (isCurrentPage && isPageNotLoaded || isOnErrorPage) {
+                        (0, _websocket.sendMessage)(JSON.stringify({
+                            event: 'client-added-page',
+                            clientId: window.__nextDevClientId,
+                            page
+                        }));
+                        return window.location.reload();
+                    }
+                    return;
+                }
+            case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.DEV_PAGES_MANIFEST_UPDATE:
+                {
+                    return;
+                }
+            default:
+                {
+                    message;
+                }
+        }
+    });
+    return devClient;
+};
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/get-socket-url.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "getSocketUrl", {
+    enumerable: true,
+    get: function() {
+        return getSocketUrl;
+    }
+});
+const _normalizedassetprefix = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/normalized-asset-prefix.js [client] (ecmascript)");
+function getSocketProtocol(assetPrefix) {
+    let protocol = window.location.protocol;
+    try {
+        // assetPrefix is a url
+        protocol = new URL(assetPrefix).protocol;
+    } catch  {}
+    return protocol === 'http:' ? 'ws:' : 'wss:';
+}
+function getSocketUrl(assetPrefix) {
+    const prefix = (0, _normalizedassetprefix.normalizedAssetPrefix)(assetPrefix);
+    const protocol = getSocketProtocol(assetPrefix || '');
+    if (URL.canParse(prefix)) {
+        // since normalized asset prefix is ensured to be a URL format,
+        // we can safely replace the protocol
+        return prefix.replace(/^http/, 'ws');
+    }
+    const { hostname, port } = window.location;
+    return `${protocol}//${hostname}${port ? `:${port}` : ''}${prefix}`;
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+// TODO: Remove use of `any` type.
+/**
+ * MIT License
+ *
+ * Copyright (c) 2013-present, Facebook, Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */ /// <reference types="webpack/module.d.ts" />
+// This file is a modified version of the Create React App HMR dev client that
+// can be found here:
+// https://github.com/facebook/create-react-app/blob/v3.4.1/packages/react-dev-utils/webpackHotDevClient.js
+/// <reference types="webpack/module.d.ts" />
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    default: null,
+    handleStaticIndicator: null,
+    performFullReload: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    default: function() {
+        return connect;
+    },
+    handleStaticIndicator: function() {
+        return handleStaticIndicator;
+    },
+    performFullReload: function() {
+        return performFullReload;
+    }
+});
+const _interop_require_default = __turbopack_context__.r("[project]/node_modules/.pnpm/@swc+helpers@0.5.24/node_modules/@swc/helpers/cjs/_interop_require_default.cjs [client] (ecmascript)");
+const _nextdevtools = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/compiled/next-devtools/index.js (raw)");
+const _pagesdevoverlaysetup = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/next-devtools/userspace/pages/pages-dev-overlay-setup.js [client] (ecmascript)");
+const _stripansi = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/compiled/strip-ansi/index.js [client] (ecmascript)"));
+const _websocket = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/pages/websocket.js [client] (ecmascript)");
+const _formatwebpackmessages = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/format-webpack-messages.js [client] (ecmascript)"));
+const _hotreloadertypes = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/server/dev/hot-reloader-types.js [client] (ecmascript)");
+const _shared = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/shared.js [client] (ecmascript)");
+const _runtimeerrorhandler = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/runtime-error-handler.js [client] (ecmascript)");
+const _reporthmrlatency = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/report-hmr-latency.js [client] (ecmascript)"));
+const _turbopackhotreloadercommon = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/turbopack-hot-reloader-common.js [client] (ecmascript)");
+window.__nextDevClientId = Math.round(Math.random() * 100 + Date.now());
+let customHmrEventHandler;
+let turbopackMessageListeners = [];
+function connect() {
+    (0, _pagesdevoverlaysetup.register)();
+    (0, _websocket.addMessageListener)((message)=>{
+        try {
+            processMessage(message);
+        } catch (err) {
+            (0, _shared.reportInvalidHmrMessage)(message, err);
+        }
+    });
+    return {
+        subscribeToHmrEvent (handler) {
+            customHmrEventHandler = handler;
+        },
+        onUnrecoverableError () {
+            _runtimeerrorhandler.RuntimeErrorHandler.hadRuntimeError = true;
+        },
+        addTurbopackMessageListener (cb) {
+            turbopackMessageListeners.push(cb);
+        },
+        sendTurbopackMessage (msg) {
+            (0, _websocket.sendMessage)(msg);
+        },
+        handleUpdateError (err) {
+            performFullReload(err);
+        }
+    };
+}
+// Remember some state related to hot module replacement.
+var isFirstCompilation = true;
+var mostRecentCompilationHash = null;
+var hasCompileErrors = false;
+function clearOutdatedErrors() {
+    // Clean up outdated compile errors, if any.
+    if (typeof console !== 'undefined' && typeof console.clear === 'function') {
+        if (hasCompileErrors) {
+            console.clear();
+        }
+    }
+}
+// Successful compilation.
+function handleSuccess() {
+    clearOutdatedErrors();
+    hasCompileErrors = false;
+    if ("TURBOPACK compile-time truthy", 1) {
+        const hmrUpdate = turbopackHmr.onBuilt();
+        if (hmrUpdate != null) {
+            (0, _reporthmrlatency.default)(_websocket.sendMessage, [
+                ...hmrUpdate.updatedModules
+            ], hmrUpdate.startMsSinceEpoch, hmrUpdate.endMsSinceEpoch, hmrUpdate.hasUpdates);
+        }
+        _nextdevtools.dispatcher.onBuildOk();
+    } else //TURBOPACK unreachable
+    ;
+    isFirstCompilation = false;
+}
+// Compilation with warnings (e.g. ESLint).
+function handleWarnings(warnings) {
+    clearOutdatedErrors();
+    const isHotUpdate = !isFirstCompilation;
+    isFirstCompilation = false;
+    hasCompileErrors = false;
+    function printWarnings() {
+        // Print warnings to the console.
+        const formatted = (0, _formatwebpackmessages.default)({
+            warnings: warnings,
+            errors: []
+        });
+        if (typeof console !== 'undefined' && typeof console.warn === 'function') {
+            for(let i = 0; i < formatted.warnings?.length; i++){
+                if (i === 5) {
+                    console.warn('There were more warnings in other files.\n' + 'You can find a complete log in the terminal.');
+                    break;
+                }
+                console.warn((0, _stripansi.default)(formatted.warnings[i]));
+            }
+        }
+    }
+    printWarnings();
+    // Attempt to apply hot updates or reload.
+    if (isHotUpdate) {
+        tryApplyUpdatesWebpack();
+    }
+}
+// Compilation with errors (e.g. syntax error or missing modules).
+function handleErrors(errors) {
+    clearOutdatedErrors();
+    isFirstCompilation = false;
+    hasCompileErrors = true;
+    // "Massage" webpack messages.
+    var formatted = (0, _formatwebpackmessages.default)({
+        errors: errors,
+        warnings: []
+    });
+    // Only show the first error.
+    _nextdevtools.dispatcher.onBuildError(formatted.errors[0]);
+    // Also log them to the console.
+    if (typeof console !== 'undefined' && typeof console.error === 'function') {
+        for(var i = 0; i < formatted.errors.length; i++){
+            console.error((0, _stripansi.default)(formatted.errors[i]));
+        }
+    }
+    // Do not attempt to reload now.
+    // We will reload on next success instead.
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+}
+let webpackStartMsSinceEpoch = null;
+const turbopackHmr = ("TURBOPACK compile-time truthy", 1) ? new _turbopackhotreloadercommon.TurbopackHmr() : "TURBOPACK unreachable";
+let isrManifest = {};
+// There is a newer version of the code available.
+function handleAvailableHash(hash) {
+    // Update last known compilation hash.
+    mostRecentCompilationHash = hash;
+}
+function handleStaticIndicator() {
+    if ("TURBOPACK compile-time truthy", 1) {
+        const router = window.next.router;
+        // The HMR socket connects (and the server sends the ISR manifest) before
+        // the router is created during hydration. The manifest is still stored in
+        // `isrManifest`, and the indicator is computed once the router is mounted
+        // (see `pages-dev-overlay-setup.tsx`).
+        if (!router) {
+            return;
+        }
+        const routeInfo = router.components[router.pathname];
+        const pageComponent = routeInfo?.Component;
+        const appComponent = router.components['/_app']?.Component;
+        const isDynamicPage = Boolean(pageComponent?.getInitialProps) || Boolean(routeInfo?.__N_SSP);
+        const hasAppGetInitialProps = Boolean(appComponent?.getInitialProps) && appComponent?.getInitialProps !== appComponent?.origGetInitialProps;
+        const isPageStatic = isrManifest[window.location.pathname] || !isDynamicPage && !hasAppGetInitialProps;
+        _nextdevtools.dispatcher.onStaticIndicator(isPageStatic ? 'static' : 'dynamic');
+    }
+}
+/** Handles messages from the server for the Pages Router. */ function processMessage(message) {
+    switch(message.type){
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.ISR_MANIFEST:
+            {
+                isrManifest = message.data;
+                handleStaticIndicator();
+                break;
+            }
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.BUILDING:
+            {
+                _nextdevtools.dispatcher.buildingIndicatorShow();
+                if ("TURBOPACK compile-time truthy", 1) {
+                    turbopackHmr.onBuilding();
+                } else //TURBOPACK unreachable
+                ;
+                break;
+            }
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.VULNERABILITY_INSIGHT:
+            {
+                _nextdevtools.dispatcher.onVulnerabilityInsight(message.hasVulnerabilityInsight);
+                break;
+            }
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.VERSION_INFO:
+            {
+                _nextdevtools.dispatcher.onVersionInfo(message.versionInfo);
+                break;
+            }
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.BUILT:
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.SYNC:
+            {
+                _nextdevtools.dispatcher.buildingIndicatorHide();
+                if (message.hash) handleAvailableHash(message.hash);
+                const { errors, warnings } = message;
+                // Is undefined when it's a 'built' event
+                if ('versionInfo' in message) _nextdevtools.dispatcher.onVersionInfo(message.versionInfo);
+                if ('hasVulnerabilityInsight' in message) {
+                    _nextdevtools.dispatcher.onVulnerabilityInsight(message.hasVulnerabilityInsight);
+                }
+                if ('devIndicator' in message) _nextdevtools.dispatcher.onDevIndicator(message.devIndicator);
+                if ('devToolsConfig' in message) _nextdevtools.dispatcher.onDevToolsConfig(message.devToolsConfig);
+                const hasErrors = Boolean(errors && errors.length);
+                if (hasErrors) {
+                    (0, _websocket.sendMessage)(JSON.stringify({
+                        event: 'client-error',
+                        errorCount: errors.length,
+                        clientId: window.__nextDevClientId
+                    }));
+                    return handleErrors(errors);
+                }
+                // NOTE: Turbopack does not currently send warnings
+                const hasWarnings = Boolean(warnings && warnings.length);
+                if (hasWarnings) {
+                    (0, _websocket.sendMessage)(JSON.stringify({
+                        event: 'client-warning',
+                        warningCount: warnings.length,
+                        clientId: window.__nextDevClientId
+                    }));
+                    return handleWarnings(warnings);
+                }
+                (0, _websocket.sendMessage)(JSON.stringify({
+                    event: 'client-success',
+                    clientId: window.__nextDevClientId
+                }));
+                return handleSuccess();
+            }
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.SERVER_COMPONENT_CHANGES:
+            {
+                for (const listener of turbopackMessageListeners){
+                    listener(message);
+                }
+                turbopackHmr?.onServerComponentChanges();
+                if (hasCompileErrors || _runtimeerrorhandler.RuntimeErrorHandler.hadRuntimeError) {
+                    window.location.reload();
+                }
+                return;
+            }
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.STATIC_PARAMS_CHANGED:
+            {
+                // Only relevant to the App Router; ignored in the Pages Router client.
+                return;
+            }
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.SERVER_ERROR:
+            {
+                const { errorJSON } = message;
+                if (errorJSON) {
+                    const errorObject = JSON.parse(errorJSON);
+                    const error = new Error(errorObject.message);
+                    error.stack = errorObject.stack;
+                    handleErrors([
+                        error
+                    ]);
+                }
+                return;
+            }
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.TURBOPACK_CONNECTED:
+            {
+                for (const listener of turbopackMessageListeners){
+                    listener({
+                        type: _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.TURBOPACK_CONNECTED,
+                        data: message.data
+                    });
+                }
+                break;
+            }
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.TURBOPACK_MESSAGE:
+            {
+                turbopackHmr.onTurbopackMessage(message);
+                _nextdevtools.dispatcher.onBeforeRefresh();
+                for (const listener of turbopackMessageListeners){
+                    listener({
+                        type: _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.TURBOPACK_MESSAGE,
+                        data: message.data,
+                        hmrVersion: message.hmrVersion
+                    });
+                }
+                if (_runtimeerrorhandler.RuntimeErrorHandler.hadRuntimeError) {
+                    console.warn(_shared.REACT_REFRESH_FULL_RELOAD_FROM_ERROR);
+                    performFullReload(null);
+                }
+                _nextdevtools.dispatcher.onRefresh();
+                break;
+            }
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.ADDED_PAGE:
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.REMOVED_PAGE:
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.RELOAD_PAGE:
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.DEV_PAGES_MANIFEST_UPDATE:
+            if (customHmrEventHandler) {
+                customHmrEventHandler(message);
+            }
+            break;
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.DEVTOOLS_CONFIG:
+            _nextdevtools.dispatcher.onDevToolsConfig(message.data);
+            break;
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.CACHE_INDICATOR:
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.RUNTIME_ERRORS:
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.REQUEST_INSIGHTS_UPDATE:
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.REACT_DEBUG_CHUNK:
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.ERRORS_TO_SHOW_IN_BROWSER:
+            break;
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.MIDDLEWARE_CHANGES:
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.CLIENT_CHANGES:
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.SERVER_ONLY_CHANGES:
+            break;
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.REQUEST_CURRENT_ERROR_STATE:
+            {
+                const errorState = (0, _nextdevtools.getSerializedOverlayState)();
+                const response = {
+                    event: _hotreloadertypes.HMR_MESSAGE_SENT_TO_SERVER.MCP_ERROR_STATE_RESPONSE,
+                    requestId: message.requestId,
+                    errorState,
+                    url: window.location.href
+                };
+                (0, _websocket.sendMessage)(JSON.stringify(response));
+                break;
+            }
+        case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.REQUEST_PAGE_METADATA:
+            {
+                const segmentTrieData = (0, _nextdevtools.getSegmentTrieData)();
+                const response = {
+                    event: _hotreloadertypes.HMR_MESSAGE_SENT_TO_SERVER.MCP_PAGE_METADATA_RESPONSE,
+                    requestId: message.requestId,
+                    segmentTrieData,
+                    url: window.location.href
+                };
+                (0, _websocket.sendMessage)(JSON.stringify(response));
+                return;
+            }
+        default:
+            message;
+    }
+}
+// Is there a newer version of this code available?
+function isUpdateAvailable() {
+    /* globals __webpack_hash__ */ // __webpack_hash__ is the hash of the current compilation.
+    // It's a global variable injected by Webpack.
+    return mostRecentCompilationHash !== __webpack_hash__;
+}
+// Webpack disallows updates in other states.
+function canApplyUpdates() {
+    return module.hot.status() === 'idle';
+}
+function afterApplyUpdates(fn) {
+    if (canApplyUpdates()) {
+        fn();
+    } else {
+        function handler(status) {
+            if (status === 'idle') {
+                module.hot.removeStatusHandler(handler);
+                fn();
+            }
+        }
+        module.hot.addStatusHandler(handler);
+    }
+}
+// Attempt to update code on the fly, fall back to a hard reload.
+function tryApplyUpdatesWebpack() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    if (!isUpdateAvailable() || !canApplyUpdates()) {
+        _nextdevtools.dispatcher.onBuildOk();
+        return;
+    }
+    function handleApplyUpdates(err, updatedModules) {
+        if (err || _runtimeerrorhandler.RuntimeErrorHandler.hadRuntimeError || updatedModules == null) {
+            if (err) {
+                console.warn(_shared.REACT_REFRESH_FULL_RELOAD);
+            } else if (_runtimeerrorhandler.RuntimeErrorHandler.hadRuntimeError) {
+                console.warn(_shared.REACT_REFRESH_FULL_RELOAD_FROM_ERROR);
+            }
+            performFullReload(err);
+            return;
+        }
+        _nextdevtools.dispatcher.onBuildOk();
+        if (isUpdateAvailable()) {
+            // While we were updating, there was a new update! Do it again.
+            tryApplyUpdatesWebpack();
+            return;
+        }
+        _nextdevtools.dispatcher.onRefresh();
+        (0, _reporthmrlatency.default)(_websocket.sendMessage, updatedModules, webpackStartMsSinceEpoch, Date.now());
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+    }
+    // https://webpack.js.org/api/hot-module-replacement/#check
+    module.hot.check(/* autoApply */ false).then((updatedModules)=>{
+        if (updatedModules == null) {
+            return null;
+        }
+        // We should always handle an update, even if updatedModules is empty (but
+        // non-null) for any reason. That's what webpack would normally do:
+        // https://github.com/webpack/webpack/blob/3aa6b6bc3a64/lib/hmr/HotModuleReplacement.runtime.js#L296-L298
+        _nextdevtools.dispatcher.onBeforeRefresh();
+        // https://webpack.js.org/api/hot-module-replacement/#apply
+        return module.hot.apply();
+    }).then((updatedModules)=>{
+        handleApplyUpdates(null, updatedModules);
+    }, (err)=>{
+        handleApplyUpdates(err, null);
+    });
+}
+function performFullReload(err) {
+    const stackTrace = err && (err.stack && err.stack.split('\n').slice(0, 5).join('\n') || err.message || err + '');
+    (0, _websocket.sendMessage)(JSON.stringify({
+        event: 'client-full-reload',
+        stackTrace,
+        hadRuntimeError: !!_runtimeerrorhandler.RuntimeErrorHandler.hadRuntimeError,
+        dependencyChain: err ? err.dependencyChain : undefined
+    }));
+    window.location.reload();
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/pages/websocket.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    addMessageListener: null,
+    connectHMR: null,
+    sendMessage: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    addMessageListener: function() {
+        return addMessageListener;
+    },
+    connectHMR: function() {
+        return connectHMR;
+    },
+    sendMessage: function() {
+        return sendMessage;
+    }
+});
+const _forwardlogs = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/next-devtools/userspace/app/forward-logs.js [client] (ecmascript)");
+const _hotreloadertypes = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/server/dev/hot-reloader-types.js [client] (ecmascript)");
+const _getsocketurl = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/get-socket-url.js [client] (ecmascript)");
+const _constants = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/lib/constants.js [client] (ecmascript)");
+let source;
+const messageCallbacks = [];
+function addMessageListener(callback) {
+    messageCallbacks.push(callback);
+}
+function sendMessage(data) {
+    if (!source || source.readyState !== source.OPEN) return;
+    return source.send(data);
+}
+let reconnections = 0;
+let reloading = false;
+let serverSessionId = null;
+function connectHMR(options) {
+    let timer;
+    function init() {
+        if (source) source.close();
+        function handleOnline() {
+            _forwardlogs.logQueue.onSocketReady(source);
+            reconnections = 0;
+            window.console.log('[HMR] connected');
+        }
+        function handleMessage(event) {
+            // While the page is reloading, don't respond to any more messages.
+            // On reconnect, the server may send an empty list of changes if it was restarted.
+            if (reloading) {
+                return;
+            }
+            const message = JSON.parse(event.data);
+            if (message.type === _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.TURBOPACK_CONNECTED) {
+                if (serverSessionId !== null && serverSessionId !== message.data.sessionId) {
+                    // Either the server's session id has changed and it's a new server, or
+                    // it's been too long since we disconnected and we should reload the page.
+                    // There could be 1) unhandled server errors and/or 2) stale content.
+                    // Perform a hard reload of the page.
+                    window.location.reload();
+                    reloading = true;
+                    return;
+                }
+                serverSessionId = message.data.sessionId;
+            }
+            for (const messageCallback of messageCallbacks){
+                messageCallback(message);
+            }
+        }
+        function handleDisconnect() {
+            source.onerror = null;
+            source.onclose = null;
+            source.close();
+            reconnections++;
+            // After WEB_SOCKET_MAX_RECONNECTIONS reconnects we'll want to reload the page as it indicates the dev server is no longer running.
+            if (reconnections > _constants.WEB_SOCKET_MAX_RECONNECTIONS) {
+                reloading = true;
+                window.location.reload();
+                return;
+            }
+            clearTimeout(timer);
+            // Try again after 5 seconds
+            timer = setTimeout(init, reconnections > 5 ? 5000 : 1000);
+        }
+        const url = (0, _getsocketurl.getSocketUrl)(options.assetPrefix);
+        source = new window.WebSocket(`${url}${options.path}`);
+        source.onopen = handleOnline;
+        source.onerror = handleDisconnect;
+        source.onclose = handleDisconnect;
+        source.onmessage = handleMessage;
+    }
+    function handleVisibilityChange() {
+        if (document.visibilityState === 'visible' && source.readyState !== WebSocket.OPEN) {
+            reconnections = 0;
+            clearTimeout(timer);
+            init();
+        }
+    }
+    function handleOnlineEvent() {
+        if (source.readyState !== WebSocket.OPEN) {
+            reconnections = 0;
+            clearTimeout(timer);
+            init();
+        }
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('online', handleOnlineEvent);
+    init();
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/shared.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    REACT_REFRESH_FULL_RELOAD: null,
+    REACT_REFRESH_FULL_RELOAD_FROM_ERROR: null,
+    reportInvalidHmrMessage: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    REACT_REFRESH_FULL_RELOAD: function() {
+        return REACT_REFRESH_FULL_RELOAD;
+    },
+    REACT_REFRESH_FULL_RELOAD_FROM_ERROR: function() {
+        return REACT_REFRESH_FULL_RELOAD_FROM_ERROR;
+    },
+    reportInvalidHmrMessage: function() {
+        return reportInvalidHmrMessage;
+    }
+});
+const REACT_REFRESH_FULL_RELOAD = '[Fast Refresh] performing full reload\n\n' + "Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.\n" + 'You might have a file which exports a React component but also exports a value that is imported by a non-React component file.\n' + 'Consider migrating the non-React component export to a separate file and importing it into both files.\n\n' + 'It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.\n' + 'Fast Refresh requires at least one parent function component in your React tree.';
+const REACT_REFRESH_FULL_RELOAD_FROM_ERROR = '[Fast Refresh] performing full reload because your application had an unrecoverable error';
+function reportInvalidHmrMessage(message, err) {
+    console.warn('[HMR] Invalid message: ' + JSON.stringify(message) + '\n' + (err instanceof Error && err?.stack || ''));
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/turbopack-hot-reloader-common.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "TurbopackHmr", {
+    enumerable: true,
+    get: function() {
+        return TurbopackHmr;
+    }
+});
+const _deferredemit = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/turbopack/deferred-emit.js [client] (ecmascript)");
+// How long to wait before reporting the HMR start, used to suppress irrelevant
+// `BUILDING` events. Does not impact reported latency.
+const TURBOPACK_HMR_START_DELAY_MS = 100;
+class TurbopackHmr {
+    #updatedModules;
+    #startMsSinceEpoch;
+    #lastUpdateMsSinceEpoch;
+    // HACK: Turbopack tends to generate a lot of irrelevant "BUILDING" actions,
+    // as it reports *any* compilation, including fully no-op/cached compilations
+    // and those unrelated to HMR. Fixing this would require significant
+    // architectural changes.
+    //
+    // Work around this by deferring the `[Fast Refresh] rebuilding` message by
+    // 100ms. If we get a BUILT event within that threshold and nothing has
+    // changed, just suppress the message entirely. (The dev server applies the
+    // same defer to the BUILDING HMR message itself; see `DeferredEmit` usage in
+    // hot-reloader-turbopack.ts.)
+    #deferredReportHmrStart;
+    #reportedHmrStart;
+    constructor(){
+        this.#updatedModules = new Set();
+        this.#deferredReportHmrStart = new _deferredemit.DeferredEmit();
+        this.#reportedHmrStart = false;
+    }
+    onBuilding() {
+        this.#lastUpdateMsSinceEpoch = undefined;
+        this.#deferredReportHmrStart.cancel();
+        this.#startMsSinceEpoch = Date.now();
+        // report the HMR start after a short delay
+        this.#deferredReportHmrStart.schedule(self.__NEXT_HMR_TURBOPACK_REPORT_NOISY_NOOP_EVENTS ? 0 : TURBOPACK_HMR_START_DELAY_MS, ()=>{
+            console.log('[Fast Refresh] rebuilding');
+            this.#reportedHmrStart = true;
+        });
+    }
+    /** Helper for other `onEvent` methods. */ #onUpdate() {
+        this.#deferredReportHmrStart.flush();
+        this.#lastUpdateMsSinceEpoch = Date.now();
+    }
+    onTurbopackMessage(msg) {
+        this.#onUpdate();
+        const updatedModules = extractModulesFromTurbopackMessage(msg.data);
+        for (const module1 of updatedModules){
+            this.#updatedModules.add(module1);
+        }
+    }
+    onServerComponentChanges() {
+        this.#onUpdate();
+    }
+    onReloadPage() {
+        this.#onUpdate();
+    }
+    onPageAddRemove() {
+        this.#onUpdate();
+    }
+    /**
+   * @returns `null` if the caller should ignore the update entirely. Returns an
+   *   object with `hasUpdates: false` if the caller should report the end of
+   *   the HMR in the browser console, but the HMR was a no-op.
+   */ onBuilt() {
+        // Check that we got *any* `TurbopackMessage`, even if
+        // `updatedModules` is empty (not everything gets recorded there).
+        //
+        // There's also a case where `onBuilt` gets called before `onBuilding`,
+        // which can happen during initial page load. Ignore that too!
+        const hasUpdates = this.#lastUpdateMsSinceEpoch != null && this.#startMsSinceEpoch != null;
+        if (!hasUpdates && !this.#reportedHmrStart) {
+            // suppress the update entirely
+            this.#deferredReportHmrStart.cancel();
+            return null;
+        }
+        this.#deferredReportHmrStart.flush();
+        const result = {
+            hasUpdates,
+            updatedModules: this.#updatedModules,
+            startMsSinceEpoch: this.#startMsSinceEpoch,
+            endMsSinceEpoch: this.#lastUpdateMsSinceEpoch ?? Date.now()
+        };
+        this.#updatedModules = new Set();
+        this.#reportedHmrStart = false;
+        this.#startMsSinceEpoch = undefined;
+        this.#lastUpdateMsSinceEpoch = undefined;
+        return result;
+    }
+}
+function extractModulesFromTurbopackMessage(data) {
+    const updatedModules = new Set();
+    const updates = Array.isArray(data) ? data : [
+        data
+    ];
+    for (const update of updates){
+        // TODO this won't capture changes to CSS since they don't result in a "merged" update
+        if (update.type !== 'partial' || update.instruction.type !== 'ChunkListUpdate' || update.instruction.merged === undefined) {
+            continue;
+        }
+        for (const mergedUpdate of update.instruction.merged){
+            if (!mergedUpdate.entries) continue;
+            for (const name of Object.keys(mergedUpdate.entries)){
+                const res = /(.*)\s+[([].*/.exec(name);
+                if (res === null) {
+                    continue;
+                }
+                updatedModules.add(res[1]);
+            }
+        }
+    }
+    return updatedModules;
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/on-demand-entries-client.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "default", {
+    enumerable: true,
+    get: function() {
+        return _default;
+    }
+});
+const _interop_require_default = __turbopack_context__.r("[project]/node_modules/.pnpm/@swc+helpers@0.5.24/node_modules/@swc/helpers/cjs/_interop_require_default.cjs [client] (ecmascript)");
+const _router = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/router.js [client] (ecmascript)"));
+const _websocket = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/pages/websocket.js [client] (ecmascript)");
+const _default = async ()=>{
+    // Never send pings when using Turbopack as it's not used.
+    // Pings were originally used to keep track of active routes in on-demand-entries with webpack.
+    if ("TURBOPACK compile-time truthy", 1) {
+        return;
+    }
+    //TURBOPACK unreachable
+    ;
+};
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/report-hmr-latency.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, /**
+ * Logs information about a completed HMR to the console, the server (via a
+ * `client-hmr-latency` event), and to `self.__NEXT_HMR_LATENCY_CB` (a debugging
+ * hook).
+ *
+ * @param hasUpdate Set this to `false` to avoid reporting the HMR event via a
+ *   `client-hmr-latency` event or to `self.__NEXT_HMR_LATENCY_CB`. Used by
+ *   turbopack when we must report a message to the browser console (because we
+ *   already logged a "rebuilding" message), but it's not a real HMR, so we
+ *   don't want to impact our telemetry.
+ */ "default", {
+    enumerable: true,
+    get: function() {
+        return reportHmrLatency;
+    }
+});
+function reportHmrLatency(sendMessage, updatedModules, startMsSinceEpoch, endMsSinceEpoch, hasUpdate = true) {
+    const latencyMs = endMsSinceEpoch - startMsSinceEpoch;
+    console.log(`[Fast Refresh] done in ${latencyMs}ms`);
+    if (!hasUpdate) {
+        return;
+    }
+    sendMessage(JSON.stringify({
+        event: 'client-hmr-latency',
+        id: window.__nextDevClientId,
+        startTime: startMsSinceEpoch,
+        endTime: endMsSinceEpoch,
+        page: window.location.pathname,
+        updatedModules,
+        // Whether the page (tab) was hidden at the time the event occurred.
+        // This can impact the accuracy of the event's timing.
+        isPageHidden: document.visibilityState === 'hidden'
+    }));
+    if (self.__NEXT_HMR_LATENCY_CB) {
+        self.__NEXT_HMR_LATENCY_CB(latencyMs);
+    }
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/runtime-error-handler.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "RuntimeErrorHandler", {
+    enumerable: true,
+    get: function() {
+        return RuntimeErrorHandler;
+    }
+});
+const RuntimeErrorHandler = {
+    hadRuntimeError: false
+};
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/head-manager.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    default: null,
+    isEqualNode: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    default: function() {
+        return initHeadManager;
+    },
+    isEqualNode: function() {
+        return isEqualNode;
+    }
+});
+const _setattributesfromprops = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/set-attributes-from-props.js [client] (ecmascript)");
+function reactElementToDOM({ type, props }) {
+    const el = document.createElement(type);
+    (0, _setattributesfromprops.setAttributesFromProps)(el, props);
+    const { children, dangerouslySetInnerHTML } = props;
+    if (dangerouslySetInnerHTML) {
+        el.innerHTML = dangerouslySetInnerHTML.__html || '';
+    } else if (children) {
+        el.textContent = typeof children === 'string' ? children : Array.isArray(children) ? children.join('') : '';
+    }
+    return el;
+}
+function isEqualNode(oldTag, newTag) {
+    if (oldTag instanceof HTMLElement && newTag instanceof HTMLElement) {
+        const nonce = newTag.getAttribute('nonce');
+        // Only strip the nonce if `oldTag` has had it stripped. An element's nonce attribute will not
+        // be stripped if there is no content security policy response header that includes a nonce.
+        if (nonce && !oldTag.getAttribute('nonce')) {
+            const cloneTag = newTag.cloneNode(true);
+            cloneTag.setAttribute('nonce', '');
+            cloneTag.nonce = nonce;
+            return nonce === oldTag.nonce && oldTag.isEqualNode(cloneTag);
+        }
+    }
+    return oldTag.isEqualNode(newTag);
+}
+function updateElements(type, components) {
+    const headEl = document.querySelector('head');
+    if (!headEl) return;
+    const oldTags = new Set(headEl.querySelectorAll(`${type}[data-next-head]`));
+    if (type === 'meta') {
+        const metaCharset = headEl.querySelector('meta[charset]');
+        if (metaCharset !== null) {
+            oldTags.add(metaCharset);
+        }
+    }
+    const newTags = [];
+    for(let i = 0; i < components.length; i++){
+        const component = components[i];
+        const newTag = reactElementToDOM(component);
+        newTag.setAttribute('data-next-head', '');
+        let isNew = true;
+        for (const oldTag of oldTags){
+            if (isEqualNode(oldTag, newTag)) {
+                oldTags.delete(oldTag);
+                isNew = false;
+                break;
+            }
+        }
+        if (isNew) {
+            newTags.push(newTag);
+        }
+    }
+    for (const oldTag of oldTags){
+        oldTag.parentNode?.removeChild(oldTag);
+    }
+    for (const newTag of newTags){
+        // meta[charset] must be first element so special case
+        if (newTag.tagName.toLowerCase() === 'meta' && newTag.getAttribute('charset') !== null) {
+            headEl.prepend(newTag);
+        }
+        headEl.appendChild(newTag);
+    }
+}
+function initHeadManager() {
+    return {
+        mountedInstances: new Set(),
+        updateHead: (head)=>{
+            const tags = {};
+            head.forEach((h)=>{
+                if (// it won't be inlined. In this case revert to the original behavior
+                h.type === 'link' && h.props['data-optimized-fonts']) {
+                    if (document.querySelector(`style[data-href="${h.props['data-href']}"]`)) {
+                        return;
+                    } else {
+                        h.props.href = h.props['data-href'];
+                        h.props['data-href'] = undefined;
+                    }
+                }
+                const components = tags[h.type] || [];
+                components.push(h);
+                tags[h.type] = components;
+            });
+            const titleComponent = tags.title ? tags.title[0] : null;
+            let title = '';
+            if (titleComponent) {
+                const { children } = titleComponent.props;
+                title = typeof children === 'string' ? children : Array.isArray(children) ? children.join('') : '';
+            }
+            if (title !== document.title) document.title = title;
+            [
+                'meta',
+                'base',
+                'link',
+                'style',
+                'script'
+            ].forEach((type)=>{
+                updateElements(type, tags[type] || []);
+            });
+        }
+    };
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/index.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+/* global location */ // imports polyfill from `@next/polyfill-module` after build.
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    emitter: null,
+    hydrate: null,
+    initialize: null,
+    router: null,
+    version: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    emitter: function() {
+        return emitter;
+    },
+    hydrate: function() {
+        return hydrate;
+    },
+    initialize: function() {
+        return initialize;
+    },
+    router: function() {
+        return router;
+    },
+    version: function() {
+        return version;
+    }
+});
+const _interop_require_default = __turbopack_context__.r("[project]/node_modules/.pnpm/@swc+helpers@0.5.24/node_modules/@swc/helpers/cjs/_interop_require_default.cjs [client] (ecmascript)");
+const _jsxruntime = __turbopack_context__.r("[project]/node_modules/.pnpm/react@19.3.1/node_modules/react/jsx-runtime.js [client] (ecmascript)");
+__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/build/polyfills/polyfill-module.js [client] (ecmascript)");
+const _react = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/react@19.3.1/node_modules/react/index.js [client] (ecmascript)"));
+const _client = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/react-dom@19.3.1_react@19.3.1/node_modules/react-dom/client.js [client] (ecmascript)"));
+const _headmanagercontextsharedruntime = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/head-manager-context.shared-runtime.js [client] (ecmascript)");
+const _mitt = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/mitt.js [client] (ecmascript)"));
+const _routercontextsharedruntime = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/router-context.shared-runtime.js [client] (ecmascript)");
+const _disablesmoothscroll = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/router/utils/disable-smooth-scroll.js [client] (ecmascript)");
+const _isdynamic = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/router/utils/is-dynamic.js [client] (ecmascript)");
+const _querystring = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/router/utils/querystring.js [client] (ecmascript)");
+const _utils = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/utils.js [client] (ecmascript)");
+const _portal = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/portal/index.js [client] (ecmascript)");
+const _headmanager = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/head-manager.js [client] (ecmascript)"));
+const _pageloader = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/page-loader.js [client] (ecmascript)"));
+const _routeannouncer = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/route-announcer.js [client] (ecmascript)");
+const _router = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/router.js [client] (ecmascript)");
+const _iserror = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/lib/is-error.js [client] (ecmascript)");
+const _imageconfigcontextsharedruntime = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/image-config-context.shared-runtime.js [client] (ecmascript)");
+const _removebasepath = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/remove-base-path.js [client] (ecmascript)");
+const _hasbasepath = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/has-base-path.js [client] (ecmascript)");
+const _approutercontextsharedruntime = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/app-router-context.shared-runtime.js [client] (ecmascript)");
+const _adapters = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/router/adapters.js [client] (ecmascript)");
+const _hooksclientcontextsharedruntime = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/hooks-client-context.shared-runtime.js [client] (ecmascript)");
+const _onrecoverableerror = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/react-client-callbacks/on-recoverable-error.js [client] (ecmascript)");
+const _tracer = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/tracing/tracer.js [client] (ecmascript)"));
+const _isnextroutererror = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/components/is-next-router-error.js [client] (ecmascript)");
+const version = "16.5.0";
+let router;
+const emitter = (0, _mitt.default)();
+const looseToArray = (input)=>[].slice.call(input);
+let initialData;
+let defaultLocale = undefined;
+let asPath;
+let pageLoader;
+let appElement;
+let headManager;
+let initialMatchesMiddleware = false;
+let lastAppProps;
+let lastRenderReject;
+let devClient;
+let CachedApp, onPerfEntry;
+let CachedComponent;
+class Container extends _react.default.Component {
+    componentDidCatch(componentErr, info) {
+        this.props.fn(componentErr, info);
+    }
+    componentDidMount() {
+        this.scrollToHash();
+        // We need to replace the router state if:
+        // - the page was (auto) exported and has a query string or search (hash)
+        // - it was auto exported and is a dynamic route (to provide params)
+        // - if it is a client-side skeleton (fallback render)
+        // - if middleware matches the current page (may have rewrite params)
+        // - if rewrites in next.config.js match (may have rewrite params)
+        if (router.isSsr && (initialData.isFallback || initialData.nextExport && ((0, _isdynamic.isDynamicRoute)(router.pathname) || location.search || ("TURBOPACK compile-time value", false) || initialMatchesMiddleware) || initialData.props && initialData.props.__N_SSG && (location.search || ("TURBOPACK compile-time value", false) || initialMatchesMiddleware))) {
+            // update query on mount for exported pages
+            router.replace(router.pathname + '?' + String((0, _querystring.assign)((0, _querystring.urlQueryToSearchParams)(router.query), new URLSearchParams(location.search))), asPath, {
+                // @ts-ignore
+                // WARNING: `_h` is an internal option for handing Next.js
+                // client-side hydration. Your app should _never_ use this property.
+                // It may change at any time without notice.
+                _h: 1,
+                // Fallback pages must trigger the data fetch, so the transition is
+                // not shallow.
+                // Other pages (strictly updating query) happens shallowly, as data
+                // requirements would already be present.
+                shallow: !initialData.isFallback && !initialMatchesMiddleware
+            }).catch((err)=>{
+                if (!err.cancelled) throw err;
+            });
+        }
+    }
+    componentDidUpdate() {
+        this.scrollToHash();
+    }
+    scrollToHash() {
+        let { hash } = location;
+        hash = hash && hash.substring(1);
+        if (!hash) return;
+        const el = document.getElementById(hash);
+        if (!el) return;
+        // If we call scrollIntoView() in here without a setTimeout
+        // it won't scroll properly.
+        setTimeout(()=>el.scrollIntoView(), 0);
+    }
+    render() {
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+        else {
+            const { PagesDevOverlayBridge } = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/next-devtools/userspace/pages/pages-dev-overlay-setup.js [client] (ecmascript)");
+            return /*#__PURE__*/ (0, _jsxruntime.jsx)(PagesDevOverlayBridge, {
+                children: this.props.children
+            });
+        }
+    }
+}
+async function initialize(opts = {}) {
+    // This makes sure this specific lines are removed in production
+    if ("TURBOPACK compile-time truthy", 1) {
+        _tracer.default.onSpanEnd(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/tracing/report-to-socket.js [client] (ecmascript)").default);
+        devClient = opts.devClient;
+    }
+    initialData = JSON.parse(document.getElementById('__NEXT_DATA__').textContent);
+    window.__NEXT_DATA__ = initialData;
+    defaultLocale = initialData.defaultLocale;
+    const prefix = initialData.assetPrefix || '';
+    self.__next_set_public_path__(`${prefix}/_next/`);
+    asPath = (0, _utils.getURL)();
+    // make sure not to attempt stripping basePath for 404s
+    if ((0, _hasbasepath.hasBasePath)(asPath)) {
+        asPath = (0, _removebasepath.removeBasePath)(asPath);
+    }
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    if (initialData.scriptLoader) {
+        const { initScriptLoader } = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/script.js [client] (ecmascript)");
+        initScriptLoader(initialData.scriptLoader);
+    }
+    pageLoader = new _pageloader.default(initialData.buildId, prefix);
+    const register = ([r, f])=>pageLoader.routeLoader.onEntrypoint(r, f);
+    if (window.__NEXT_P) {
+        // Defer page registration for another tick. This will increase the overall
+        // latency in hydrating the page, but reduce the total blocking time.
+        window.__NEXT_P.map((p)=>setTimeout(()=>register(p), 0));
+    }
+    window.__NEXT_P = [];
+    window.__NEXT_P.push = register;
+    headManager = (0, _headmanager.default)();
+    headManager.getIsSsr = ()=>{
+        return router.isSsr;
+    };
+    appElement = document.getElementById('__next');
+    return {
+        assetPrefix: prefix
+    };
+}
+function renderApp(App, appProps) {
+    return /*#__PURE__*/ (0, _jsxruntime.jsx)(App, {
+        ...appProps
+    });
+}
+function AppContainer({ children }) {
+    // Create a memoized value for next/navigation router context.
+    const adaptedForAppRouter = _react.default.useMemo({
+        "AppContainer.useMemo[adaptedForAppRouter]": ()=>{
+            return (0, _adapters.adaptForAppRouterInstance)(router);
+        }
+    }["AppContainer.useMemo[adaptedForAppRouter]"], []);
+    return /*#__PURE__*/ (0, _jsxruntime.jsx)(Container, {
+        fn: (error)=>renderError({
+                App: CachedApp,
+                err: error
+            }).catch((err)=>console.error('Error rendering page: ', err)),
+        children: /*#__PURE__*/ (0, _jsxruntime.jsx)(_approutercontextsharedruntime.AppRouterContext.Provider, {
+            value: adaptedForAppRouter,
+            children: /*#__PURE__*/ (0, _jsxruntime.jsx)(_hooksclientcontextsharedruntime.SearchParamsContext.Provider, {
+                value: (0, _adapters.adaptForSearchParams)(router),
+                children: /*#__PURE__*/ (0, _jsxruntime.jsx)(_adapters.PathnameContextProviderAdapter, {
+                    router: router,
+                    isAutoExport: self.__NEXT_DATA__.autoExport ?? false,
+                    children: /*#__PURE__*/ (0, _jsxruntime.jsx)(_hooksclientcontextsharedruntime.PathParamsContext.Provider, {
+                        value: (0, _adapters.adaptForPathParams)(router),
+                        children: /*#__PURE__*/ (0, _jsxruntime.jsx)(_routercontextsharedruntime.RouterContext.Provider, {
+                            value: (0, _router.makePublicRouterInstance)(router),
+                            children: /*#__PURE__*/ (0, _jsxruntime.jsx)(_headmanagercontextsharedruntime.HeadManagerContext.Provider, {
+                                value: headManager,
+                                children: /*#__PURE__*/ (0, _jsxruntime.jsx)(_imageconfigcontextsharedruntime.ImageConfigContext.Provider, {
+                                    value: ("TURBOPACK compile-time value", {
+                                        "deviceSizes": ("TURBOPACK compile-time value", [
+                                            ("TURBOPACK compile-time value", 640),
+                                            ("TURBOPACK compile-time value", 750),
+                                            ("TURBOPACK compile-time value", 828),
+                                            ("TURBOPACK compile-time value", 1080),
+                                            ("TURBOPACK compile-time value", 1200),
+                                            ("TURBOPACK compile-time value", 1920),
+                                            ("TURBOPACK compile-time value", 2048),
+                                            ("TURBOPACK compile-time value", 3840)
+                                        ]),
+                                        "imageSizes": ("TURBOPACK compile-time value", [
+                                            ("TURBOPACK compile-time value", 32),
+                                            ("TURBOPACK compile-time value", 48),
+                                            ("TURBOPACK compile-time value", 64),
+                                            ("TURBOPACK compile-time value", 96),
+                                            ("TURBOPACK compile-time value", 128),
+                                            ("TURBOPACK compile-time value", 256),
+                                            ("TURBOPACK compile-time value", 384)
+                                        ]),
+                                        "qualities": ("TURBOPACK compile-time value", [
+                                            ("TURBOPACK compile-time value", 75)
+                                        ]),
+                                        "path": ("TURBOPACK compile-time value", "/_next/image"),
+                                        "loader": ("TURBOPACK compile-time value", "default"),
+                                        "dangerouslyAllowSVG": ("TURBOPACK compile-time value", false),
+                                        "unoptimized": ("TURBOPACK compile-time value", false),
+                                        "domains": ("TURBOPACK compile-time value", []),
+                                        "remotePatterns": ("TURBOPACK compile-time value", []),
+                                        "localPatterns": ("TURBOPACK compile-time value", [
+                                            ("TURBOPACK compile-time value", {
+                                                "pathname": ("TURBOPACK compile-time value", "**"),
+                                                "search": ("TURBOPACK compile-time value", "")
+                                            })
+                                        ])
+                                    }),
+                                    children: children
+                                })
+                            })
+                        })
+                    })
+                })
+            })
+        })
+    });
+}
+const wrapApp = (App)=>(wrappedAppProps)=>{
+        const appProps = {
+            ...wrappedAppProps,
+            Component: CachedComponent,
+            err: initialData.err,
+            router
+        };
+        return /*#__PURE__*/ (0, _jsxruntime.jsx)(AppContainer, {
+            children: renderApp(App, appProps)
+        });
+    };
+// This method handles all runtime and debug errors.
+// 404 and 500 errors are special kind of errors
+// and they are still handle via the main render method.
+function renderError(renderErrorProps) {
+    let { App, err } = renderErrorProps;
+    // In development runtime errors are caught by our overlay
+    // In production we catch runtime errors using componentDidCatch which will trigger renderError
+    if ("TURBOPACK compile-time truthy", 1) {
+        // A Next.js rendering runtime error is always unrecoverable
+        // FIXME: let's make this recoverable (error in GIP client-transition)
+        devClient.onUnrecoverableError();
+        // We need to render an empty <App> so that the `<ReactDevOverlay>` can
+        // render itself.
+        return doRender({
+            App: ()=>null,
+            props: {},
+            Component: ()=>null,
+            styleSheets: []
+        });
+    }
+    //TURBOPACK unreachable
+    ;
+}
+// Dummy component that we render as a child of Root so that we can
+// toggle the correct styles before the page is rendered.
+function Head({ callback }) {
+    // We use `useLayoutEffect` to guarantee the callback is executed
+    // as soon as React flushes the update.
+    _react.default.useLayoutEffect({
+        "Head.useLayoutEffect": ()=>callback()
+    }["Head.useLayoutEffect"], [
+        callback
+    ]);
+    return null;
+}
+const performanceMarks = {
+    navigationStart: 'navigationStart',
+    beforeRender: 'beforeRender',
+    afterRender: 'afterRender',
+    afterHydrate: 'afterHydrate',
+    routeChange: 'routeChange'
+};
+const performanceMeasures = {
+    hydration: 'Next.js-hydration',
+    beforeHydration: 'Next.js-before-hydration',
+    routeChangeToRender: 'Next.js-route-change-to-render',
+    render: 'Next.js-render'
+};
+let reactRoot = null;
+// On initial render a hydrate should always happen
+let shouldHydrate = true;
+function clearMarks() {
+    ;
+    [
+        performanceMarks.beforeRender,
+        performanceMarks.afterHydrate,
+        performanceMarks.afterRender,
+        performanceMarks.routeChange
+    ].forEach((mark)=>performance.clearMarks(mark));
+}
+function markHydrateComplete() {
+    if (!_utils.ST) return;
+    performance.mark(performanceMarks.afterHydrate) // mark end of hydration
+    ;
+    const hasBeforeRenderMark = performance.getEntriesByName(performanceMarks.beforeRender, 'mark').length;
+    if (hasBeforeRenderMark) {
+        const beforeHydrationMeasure = performance.measure(performanceMeasures.beforeHydration, performanceMarks.navigationStart, performanceMarks.beforeRender);
+        const hydrationMeasure = performance.measure(performanceMeasures.hydration, performanceMarks.beforeRender, performanceMarks.afterHydrate);
+        if (("TURBOPACK compile-time value", "development") === 'development' && // Old versions of Safari don't return `PerformanceMeasure`s from `performance.measure()`
+        beforeHydrationMeasure && hydrationMeasure) {
+            _tracer.default.startSpan('navigation-to-hydration', {
+                startTime: performance.timeOrigin + beforeHydrationMeasure.startTime,
+                attributes: {
+                    pathname: location.pathname,
+                    query: location.search
+                }
+            }).end(performance.timeOrigin + hydrationMeasure.startTime + hydrationMeasure.duration);
+        }
+    }
+    if (onPerfEntry) {
+        performance.getEntriesByName(performanceMeasures.hydration).forEach(onPerfEntry);
+    }
+    clearMarks();
+}
+function markRenderComplete() {
+    if (!_utils.ST) return;
+    performance.mark(performanceMarks.afterRender) // mark end of render
+    ;
+    const navStartEntries = performance.getEntriesByName(performanceMarks.routeChange, 'mark');
+    if (!navStartEntries.length) return;
+    const hasBeforeRenderMark = performance.getEntriesByName(performanceMarks.beforeRender, 'mark').length;
+    if (hasBeforeRenderMark) {
+        performance.measure(performanceMeasures.routeChangeToRender, navStartEntries[0].name, performanceMarks.beforeRender);
+        performance.measure(performanceMeasures.render, performanceMarks.beforeRender, performanceMarks.afterRender);
+        if (onPerfEntry) {
+            performance.getEntriesByName(performanceMeasures.render).forEach(onPerfEntry);
+            performance.getEntriesByName(performanceMeasures.routeChangeToRender).forEach(onPerfEntry);
+        }
+    }
+    clearMarks();
+    [
+        performanceMeasures.routeChangeToRender,
+        performanceMeasures.render
+    ].forEach((measure)=>performance.clearMeasures(measure));
+}
+function renderReactElement(domEl, fn) {
+    // mark start of hydrate/render
+    if (_utils.ST) {
+        performance.mark(performanceMarks.beforeRender);
+    }
+    const reactEl = fn(shouldHydrate ? markHydrateComplete : markRenderComplete);
+    if (!reactRoot) {
+        // Unlike with createRoot, you don't need a separate root.render() call here
+        reactRoot = _client.default.hydrateRoot(domEl, reactEl, {
+            onRecoverableError: _onrecoverableerror.onRecoverableError
+        });
+        // TODO: Remove shouldHydrate variable when React 18 is stable as it can depend on `reactRoot` existing
+        shouldHydrate = false;
+    } else {
+        const startTransition = _react.default.startTransition;
+        startTransition(()=>{
+            reactRoot.render(reactEl);
+        });
+    }
+}
+function Root({ callbacks, children }) {
+    // We use `useLayoutEffect` to guarantee the callbacks are executed
+    // as soon as React flushes the update
+    _react.default.useLayoutEffect({
+        "Root.useLayoutEffect": ()=>callbacks.forEach({
+                "Root.useLayoutEffect": (callback)=>callback()
+            }["Root.useLayoutEffect"])
+    }["Root.useLayoutEffect"], [
+        callbacks
+    ]);
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    return children;
+}
+function doRender(input) {
+    let { App, Component, props, err } = input;
+    let styleSheets = 'initial' in input ? undefined : input.styleSheets;
+    Component = Component || lastAppProps.Component;
+    props = props || lastAppProps.props;
+    const appProps = {
+        ...props,
+        Component,
+        err,
+        router
+    };
+    // lastAppProps has to be set before ReactDom.render to account for ReactDom throwing an error.
+    lastAppProps = appProps;
+    let canceled = false;
+    let resolvePromise;
+    const renderPromise = new Promise((resolve, reject)=>{
+        if (lastRenderReject) {
+            lastRenderReject();
+        }
+        resolvePromise = ()=>{
+            lastRenderReject = null;
+            resolve();
+        };
+        lastRenderReject = ()=>{
+            canceled = true;
+            lastRenderReject = null;
+            const error = new Error('Cancel rendering route');
+            error.cancelled = true;
+            reject(error);
+        };
+    });
+    // This function has a return type to ensure it doesn't start returning a
+    // Promise. It should remain synchronous.
+    function onStart() {
+        if ("TURBOPACK compile-time truthy", 1) {
+            return false;
+        }
+        //TURBOPACK unreachable
+        ;
+        const currentStyleTags = undefined;
+        const currentHrefs = undefined;
+        const noscript = undefined;
+        const nonce = undefined;
+    }
+    function onHeadCommit() {
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+        if (input.scroll) {
+            const { x, y } = input.scroll;
+            (0, _disablesmoothscroll.disableSmoothScrollDuringRouteTransition)(()=>{
+                window.scrollTo(x, y);
+            });
+        }
+    }
+    function onRootCommit() {
+        resolvePromise();
+    }
+    onStart();
+    const elem = /*#__PURE__*/ (0, _jsxruntime.jsxs)(_jsxruntime.Fragment, {
+        children: [
+            /*#__PURE__*/ (0, _jsxruntime.jsx)(Head, {
+                callback: onHeadCommit
+            }),
+            /*#__PURE__*/ (0, _jsxruntime.jsxs)(AppContainer, {
+                children: [
+                    renderApp(App, appProps),
+                    /*#__PURE__*/ (0, _jsxruntime.jsx)(_portal.Portal, {
+                        type: "next-route-announcer",
+                        children: /*#__PURE__*/ (0, _jsxruntime.jsx)(_routeannouncer.RouteAnnouncer, {})
+                    })
+                ]
+            })
+        ]
+    });
+    // We catch runtime errors using componentDidCatch which will trigger renderError
+    renderReactElement(appElement, (callback)=>/*#__PURE__*/ (0, _jsxruntime.jsx)(Root, {
+            callbacks: [
+                callback,
+                onRootCommit
+            ],
+            children: ("TURBOPACK compile-time falsy", 0) ? /*#__PURE__*/ "TURBOPACK unreachable" : elem
+        }));
+    return renderPromise;
+}
+async function render(renderingProps) {
+    // if an error occurs in a server-side page (e.g. in getInitialProps),
+    // skip re-rendering the error page client-side as data-fetching operations
+    // will already have been done on the server and NEXT_DATA contains the correct
+    // data for straight-forward hydration of the error page
+    if (renderingProps.err && // renderingProps.Component might be undefined if there is a top/module-level error
+    (typeof renderingProps.Component === 'undefined' || !renderingProps.isHydratePass)) {
+        await renderError(renderingProps);
+        return;
+    }
+    try {
+        await doRender(renderingProps);
+    } catch (err) {
+        const renderErr = (0, _iserror.getProperError)(err);
+        // bubble up cancelation errors
+        if (renderErr.cancelled) {
+            throw renderErr;
+        }
+        if ("TURBOPACK compile-time truthy", 1) {
+            // Ensure this error is displayed in the overlay in development
+            setTimeout(()=>{
+                throw renderErr;
+            });
+        }
+        await renderError({
+            ...renderingProps,
+            err: renderErr
+        });
+    }
+}
+async function hydrate(opts) {
+    let initialErr = initialData.err;
+    try {
+        const appEntrypoint = await pageLoader.routeLoader.whenEntrypoint('/_app');
+        if ('error' in appEntrypoint) {
+            throw appEntrypoint.error;
+        }
+        const { component: app, exports: mod } = appEntrypoint;
+        CachedApp = app;
+        if (mod && mod.reportWebVitals) {
+            onPerfEntry = ({ id, name, startTime, value, duration, entryType, entries, attribution })=>{
+                // Combines timestamp with random number for unique ID
+                const uniqueID = `${Date.now()}-${Math.floor(Math.random() * (9e12 - 1)) + 1e12}`;
+                let perfStartEntry;
+                if (entries && entries.length) {
+                    perfStartEntry = entries[0].startTime;
+                }
+                const webVitals = {
+                    id: id || uniqueID,
+                    name,
+                    startTime: startTime || perfStartEntry,
+                    value: value == null ? duration : value,
+                    label: entryType === 'mark' || entryType === 'measure' ? 'custom' : 'web-vital'
+                };
+                if (attribution) {
+                    webVitals.attribution = attribution;
+                }
+                mod.reportWebVitals(webVitals);
+            };
+        }
+        const pageEntrypoint = // error, so we need to skip waiting for the entrypoint.
+        ("TURBOPACK compile-time value", "development") === 'development' && initialData.err ? {
+            error: initialData.err
+        } : await pageLoader.routeLoader.whenEntrypoint(initialData.page);
+        if ('error' in pageEntrypoint) {
+            throw pageEntrypoint.error;
+        }
+        CachedComponent = pageEntrypoint.component;
+        if ("TURBOPACK compile-time truthy", 1) {
+            const { isValidElementType } = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/compiled/react-is/index.js [client] (ecmascript)");
+            if (!isValidElementType(CachedComponent)) {
+                throw new Error(`The default export is not a React Component in page: "${initialData.page}"`);
+            }
+        }
+    } catch (error) {
+        // This catches errors like throwing in the top level of a module
+        initialErr = (0, _iserror.getProperError)(error);
+    }
+    if ("TURBOPACK compile-time truthy", 1) {
+        const getServerError = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/server/dev/node-stack-frames.js [client] (ecmascript)").getServerError;
+        // Server-side runtime errors need to be re-thrown on the client-side so
+        // that the overlay is rendered.
+        if (initialErr) {
+            if (initialErr === initialData.err) {
+                setTimeout(()=>{
+                    let error;
+                    try {
+                        // Generate a new error object. We `throw` it because some browsers
+                        // will set the `stack` when thrown, and we want to ensure ours is
+                        // not overridden when we re-throw it below.
+                        throw new Error(initialErr.message);
+                    } catch (e) {
+                        error = e;
+                    }
+                    error.name = initialErr.name;
+                    error.stack = initialErr.stack;
+                    const errSource = initialErr.source;
+                    // In development, error the navigation API usage in runtime,
+                    // since it's not allowed to be used in pages router as it doesn't contain error boundary like app router.
+                    if ((0, _isnextroutererror.isNextRouterError)(initialErr)) {
+                        error.message = 'Next.js navigation API is not allowed to be used in Pages Router.';
+                    }
+                    throw getServerError(error, errSource);
+                });
+            } else {
+                setTimeout(()=>{
+                    throw initialErr;
+                });
+            }
+        }
+    }
+    if (window.__NEXT_PRELOADREADY) {
+        await window.__NEXT_PRELOADREADY(initialData.dynamicIds);
+    }
+    router = (0, _router.createRouter)(initialData.page, initialData.query, asPath, {
+        initialProps: initialData.props,
+        pageLoader,
+        App: CachedApp,
+        Component: CachedComponent,
+        wrapApp,
+        err: initialErr,
+        isFallback: Boolean(initialData.isFallback),
+        subscription: (info, App, scroll)=>render(Object.assign({}, info, {
+                App,
+                scroll
+            })),
+        locale: initialData.locale,
+        locales: initialData.locales,
+        defaultLocale,
+        domainLocales: initialData.domainLocales,
+        isPreview: initialData.isPreview
+    });
+    initialMatchesMiddleware = await router._initialMatchesMiddlewarePromise;
+    const renderCtx = {
+        App: CachedApp,
+        initial: true,
+        Component: CachedComponent,
+        props: initialData.props,
+        err: initialErr,
+        isHydratePass: true
+    };
+    if (opts?.beforeRender) {
+        await opts.beforeRender();
+    }
+    render(renderCtx);
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/next-dev-turbopack.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+// TODO: Remove use of `any` type.
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+const _interop_require_default = __turbopack_context__.r("[project]/node_modules/.pnpm/@swc+helpers@0.5.24/node_modules/@swc/helpers/cjs/_interop_require_default.cjs [client] (ecmascript)");
+__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/register-deployment-id-global.js [client] (ecmascript)");
+const _ = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/index.js [client] (ecmascript)");
+const _hotmiddlewareclient = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-middleware-client.js [client] (ecmascript)"));
+const _pagebootstrap = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/page-bootstrap.js [client] (ecmascript)");
+const _hmrclientts = __turbopack_context__.r("[turbopack]/browser/dev/hmr-client/hmr-client.ts [client] (ecmascript)");
+window.next = {
+    version: _.version,
+    turbopack: true,
+    // router is initialized later so it has to be live-binded
+    get router () {
+        return _.router;
+    },
+    emitter: _.emitter
+};
+self.__next_set_public_path__ = ()=>{};
+self.__webpack_hash__ = '';
+const devClient = (0, _hotmiddlewareclient.default)();
+(0, _.initialize)({
+    devClient
+}).then(({ assetPrefix })=>{
+    // for the page loader
+    // TODO(as-any): pre-existing cast, not yet reviewed
+    // eslint-disable-next-line @next/internal/no-as-any
+    ;
+    self.__turbopack_load_page_chunks__ = (page, chunksData)=>{
+        const chunkPromises = chunksData.map((c)=>/*TURBOPACK member replacement*/ __turbopack_context__.l(c));
+        Promise.all(chunkPromises).catch((err)=>console.error('failed to load chunks for page ' + page, err));
+    };
+    (0, _hmrclientts.connect)({
+        initialHmrVersion: self.__nextHmrInitialVersion,
+        addMessageListener (cb) {
+            devClient.addTurbopackMessageListener(cb);
+        },
+        sendMessage: devClient.sendTurbopackMessage,
+        onUpdateError: devClient.handleUpdateError,
+        chunkUpdateListenersGlobal: ("TURBOPACK compile-time value", "TURBOPACK_CHUNK_UPDATE_LISTENERS")
+    });
+    return (0, _pagebootstrap.pageBootstrap)(assetPrefix);
+}).catch((err)=>{
+    console.error('Error was not caught', err);
+});
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/page-bootstrap.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "pageBootstrap", {
+    enumerable: true,
+    get: function() {
+        return pageBootstrap;
+    }
+});
+const _interop_require_default = __turbopack_context__.r("[project]/node_modules/.pnpm/@swc+helpers@0.5.24/node_modules/@swc/helpers/cjs/_interop_require_default.cjs [client] (ecmascript)");
+__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/lib/require-instrumentation-client.js [client] (ecmascript)");
+const _ = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/index.js [client] (ecmascript)");
+const _ondemandentriesclient = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/on-demand-entries-client.js [client] (ecmascript)"));
+const _fouc = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/fouc.js [client] (ecmascript)");
+const _websocket = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/pages/websocket.js [client] (ecmascript)");
+const _querystring = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/router/utils/querystring.js [client] (ecmascript)");
+const _hotreloadertypes = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/server/dev/hot-reloader-types.js [client] (ecmascript)");
+const _runtimeerrorhandler = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/runtime-error-handler.js [client] (ecmascript)");
+const _shared = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/shared.js [client] (ecmascript)");
+const _hotreloaderpages = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/pages/hot-reloader-pages.js [client] (ecmascript)");
+const _nextdevtools = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/compiled/next-devtools/index.js (raw)");
+function pageBootstrap(assetPrefix) {
+    (0, _websocket.connectHMR)({
+        assetPrefix,
+        path: '/_next/hmr'
+    });
+    return (0, _.hydrate)({
+        beforeRender: _fouc.displayContent
+    }).then(()=>{
+        (0, _ondemandentriesclient.default)();
+        let reloading = false;
+        (0, _websocket.addMessageListener)((message)=>{
+            if (reloading) return;
+            switch(message.type){
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.SERVER_ERROR:
+                    {
+                        const errorObject = JSON.parse(message.errorJSON);
+                        const error = new Error(errorObject.message);
+                        error.stack = errorObject.stack;
+                        throw error;
+                    }
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.RELOAD_PAGE:
+                    break;
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.DEV_PAGES_MANIFEST_UPDATE:
+                    {
+                        fetch(`${assetPrefix}/_next/static/development/_devPagesManifest.json`).then((res)=>res.json()).then((manifest)=>{
+                            window.__DEV_PAGES_MANIFEST = manifest;
+                        }).catch((err)=>{
+                            console.log(`Failed to fetch devPagesManifest`, err);
+                        });
+                        break;
+                    }
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.MIDDLEWARE_CHANGES:
+                    {
+                        return window.location.reload();
+                    }
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.CLIENT_CHANGES:
+                    {
+                        // This is used in `../server/dev/turbopack-utils.ts`.
+                        const isOnErrorPage = window.next.router.pathname === '/_error';
+                        // On the error page we want to reload the page when a page was changed
+                        if (isOnErrorPage) {
+                            if (_runtimeerrorhandler.RuntimeErrorHandler.hadRuntimeError) {
+                                console.warn(_shared.REACT_REFRESH_FULL_RELOAD_FROM_ERROR);
+                            }
+                            reloading = true;
+                            (0, _hotreloaderpages.performFullReload)(null);
+                        }
+                        break;
+                    }
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.SERVER_ONLY_CHANGES:
+                    {
+                        if (_runtimeerrorhandler.RuntimeErrorHandler.hadRuntimeError) {
+                            console.warn(_shared.REACT_REFRESH_FULL_RELOAD_FROM_ERROR);
+                            (0, _hotreloaderpages.performFullReload)(null);
+                        }
+                        const { pages } = message;
+                        // Make sure to reload when the dev-overlay is showing for an
+                        // API route
+                        // TODO: Fix `__NEXT_PAGE` type
+                        if (pages.includes(_.router.query.__NEXT_PAGE)) {
+                            return window.location.reload();
+                        }
+                        if (!_.router.clc && pages.includes(_.router.pathname)) {
+                            console.log('Refreshing page data due to server-side change');
+                            _nextdevtools.dispatcher.buildingIndicatorShow();
+                            const clearIndicator = _nextdevtools.dispatcher.buildingIndicatorHide;
+                            _.router.replace(_.router.pathname + '?' + String((0, _querystring.assign)((0, _querystring.urlQueryToSearchParams)(_.router.query), new URLSearchParams(location.search))), _.router.asPath, {
+                                scroll: false
+                            }).catch(()=>{
+                                // trigger hard reload when failing to refresh data
+                                // to show error overlay properly
+                                location.reload();
+                            }).finally(clearIndicator);
+                        }
+                        break;
+                    }
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.ADDED_PAGE:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.REMOVED_PAGE:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.SERVER_COMPONENT_CHANGES:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.STATIC_PARAMS_CHANGED:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.SYNC:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.BUILT:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.BUILDING:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.TURBOPACK_MESSAGE:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.TURBOPACK_CONNECTED:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.ISR_MANIFEST:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.DEVTOOLS_CONFIG:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.VULNERABILITY_INSIGHT:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.VERSION_INFO:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.REACT_DEBUG_CHUNK:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.REQUEST_CURRENT_ERROR_STATE:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.RUNTIME_ERRORS:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.REQUEST_PAGE_METADATA:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.CACHE_INDICATOR:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.REQUEST_INSIGHTS_UPDATE:
+                case _hotreloadertypes.HMR_MESSAGE_SENT_TO_BROWSER.ERRORS_TO_SHOW_IN_BROWSER:
+                    break;
+                default:
+                    message;
+            }
+        });
+    });
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/page-loader.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$5$2e$0_$40$babel$2b$core$40$7$2e$2_1bf3df2c2f7e94901149c9cc662b84eb$2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$client$5d$__$28$ecmascript$29$__ = /*#__PURE__*/ __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/build/polyfills/process.js [client] (ecmascript)");
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "default", {
+    enumerable: true,
+    get: function() {
+        return PageLoader;
+    }
+});
+const _interop_require_default = __turbopack_context__.r("[project]/node_modules/.pnpm/@swc+helpers@0.5.24/node_modules/@swc/helpers/cjs/_interop_require_default.cjs [client] (ecmascript)");
+const _addbasepath = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/add-base-path.js [client] (ecmascript)");
+const _interpolateas = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/router/utils/interpolate-as.js [client] (ecmascript)");
+const _getassetpathfromroute = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/router/utils/get-asset-path-from-route.js [client] (ecmascript)"));
+const _addlocale = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/add-locale.js [client] (ecmascript)");
+const _isdynamic = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/router/utils/is-dynamic.js [client] (ecmascript)");
+const _parserelativeurl = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/router/utils/parse-relative-url.js [client] (ecmascript)");
+const _removetrailingslash = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/router/utils/remove-trailing-slash.js [client] (ecmascript)");
+const _routeloader = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/route-loader.js [client] (ecmascript)");
+const _constants = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/constants.js [client] (ecmascript)");
+const _promise = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/lib/promise.js [client] (ecmascript)");
+class PageLoader {
+    constructor(buildId, assetPrefix){
+        this.routeLoader = (0, _routeloader.createRouteLoader)(assetPrefix);
+        this.buildId = buildId;
+        this.assetPrefix = assetPrefix;
+        this.promisedSsgManifest = new Promise((resolve)=>{
+            if (window.__SSG_MANIFEST) {
+                resolve(window.__SSG_MANIFEST);
+            } else {
+                window.__SSG_MANIFEST_CB = ()=>{
+                    resolve(window.__SSG_MANIFEST);
+                };
+            }
+        });
+    }
+    getPageList() {
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+        else {
+            if (window.__DEV_PAGES_MANIFEST) {
+                return window.__DEV_PAGES_MANIFEST.pages;
+            } else {
+                this.promisedDevPagesManifest ||= fetch(`${this.assetPrefix}/_next/static/development/${_constants.DEV_CLIENT_PAGES_MANIFEST}`, {
+                    credentials: 'same-origin'
+                }).then((res)=>res.json()).then((manifest)=>{
+                    window.__DEV_PAGES_MANIFEST = manifest;
+                    return manifest.pages;
+                }).catch((err)=>{
+                    console.log(`Failed to fetch devPagesManifest:`, err);
+                    throw new Error(`Failed to fetch _devPagesManifest.json. Is something blocking that network request?\n` + 'Read more: https://nextjs.org/docs/messages/failed-to-fetch-devpagesmanifest');
+                });
+                return this.promisedDevPagesManifest;
+            }
+        }
+    }
+    getMiddleware() {
+        // Webpack production
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+        else if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+        else {
+            if (window.__DEV_MIDDLEWARE_MATCHERS) {
+                return window.__DEV_MIDDLEWARE_MATCHERS;
+            } else {
+                if (!this.promisedMiddlewareMatchers) {
+                    // TODO: Decide what should happen when fetching fails instead of asserting
+                    // @ts-ignore
+                    this.promisedMiddlewareMatchers = fetch(`${this.assetPrefix}/_next/static/${this.buildId}/${_constants.DEV_CLIENT_MIDDLEWARE_MANIFEST}`, {
+                        credentials: 'same-origin'
+                    }).then((res)=>res.json()).then((matchers)=>{
+                        window.__DEV_MIDDLEWARE_MATCHERS = matchers;
+                        return matchers;
+                    }).catch((err)=>{
+                        console.log(`Failed to fetch _devMiddlewareManifest`, err);
+                    });
+                }
+                // TODO Remove this assertion as this could be undefined
+                return this.promisedMiddlewareMatchers;
+            }
+        }
+    }
+    getDataHref(params) {
+        const { asPath, href, locale } = params;
+        const { pathname: hrefPathname, query, search } = (0, _parserelativeurl.parseRelativeUrl)(href);
+        const { pathname: asPathname } = (0, _parserelativeurl.parseRelativeUrl)(asPath);
+        const route = (0, _removetrailingslash.removeTrailingSlash)(hrefPathname);
+        if (route[0] !== '/') {
+            throw new Error(`Route name should start with a "/", got "${route}"`);
+        }
+        const getHrefForSlug = (path)=>{
+            const dataRoute = (0, _getassetpathfromroute.default)((0, _removetrailingslash.removeTrailingSlash)((0, _addlocale.addLocale)(path, locale)), '.json');
+            return (0, _addbasepath.addBasePath)(`/_next/data/${this.buildId}${dataRoute}${search}`, true);
+        };
+        return getHrefForSlug(params.skipInterpolation ? asPathname : (0, _isdynamic.isDynamicRoute)(route) ? (0, _interpolateas.interpolateAs)(hrefPathname, asPathname, query).result : route);
+    }
+    _isSsg(/** the route (file-system path) */ route) {
+        return this.promisedSsgManifest.then((manifest)=>manifest.has(route));
+    }
+    loadPage(route) {
+        return this.routeLoader.loadRoute(route).then((res)=>{
+            if ('component' in res) {
+                return {
+                    page: res.component,
+                    mod: res.exports,
+                    styleSheets: res.styles.map((o)=>({
+                            href: o.href,
+                            text: o.content
+                        }))
+                };
+            }
+            throw res.error;
+        });
+    }
+    prefetch(route) {
+        return this.routeLoader.prefetch(route);
+    }
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/portal/index.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "Portal", {
+    enumerable: true,
+    get: function() {
+        return Portal;
+    }
+});
+const _react = __turbopack_context__.r("[project]/node_modules/.pnpm/react@19.3.1/node_modules/react/index.js [client] (ecmascript)");
+const _reactdom = __turbopack_context__.r("[project]/node_modules/.pnpm/react-dom@19.3.1_react@19.3.1/node_modules/react-dom/index.js [client] (ecmascript)");
+const Portal = ({ children, type })=>{
+    const [portalNode, setPortalNode] = (0, _react.useState)(null);
+    (0, _react.useEffect)(()=>{
+        const element = document.createElement(type);
+        document.body.appendChild(element);
+        setPortalNode(element);
+        return ()=>{
+            document.body.removeChild(element);
+        };
+    }, [
+        type
+    ]);
+    return portalNode ? /*#__PURE__*/ (0, _reactdom.createPortal)(children, portalNode) : null;
+};
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/react-client-callbacks/on-recoverable-error.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+// This module can be shared between both pages router and app router
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    isRecoverableError: null,
+    onRecoverableError: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    isRecoverableError: function() {
+        return isRecoverableError;
+    },
+    onRecoverableError: function() {
+        return onRecoverableError;
+    }
+});
+const _interop_require_default = __turbopack_context__.r("[project]/node_modules/.pnpm/@swc+helpers@0.5.24/node_modules/@swc/helpers/cjs/_interop_require_default.cjs [client] (ecmascript)");
+const _bailouttocsr = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/lazy-dynamic/bailout-to-csr.js [client] (ecmascript)");
+const _iserror = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/lib/is-error.js [client] (ecmascript)"));
+const _reportglobalerror = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/react-client-callbacks/report-global-error.js [client] (ecmascript)");
+const recoverableErrors = new WeakSet();
+const isInstantTest = ("TURBOPACK compile-time value", false) && typeof self !== 'undefined' && !!self.__next_instant_test;
+function isRecoverableError(error) {
+    return recoverableErrors.has(error);
+}
+const onRecoverableError = (error)=>{
+    // x-ref: https://github.com/facebook/react/pull/28736
+    let cause = (0, _iserror.default)(error) && 'cause' in error ? error.cause : error;
+    // Skip certain custom errors which are not expected to be reported on client
+    if ((0, _bailouttocsr.isBailoutToCSRError)(cause)) return;
+    // Instant Navigation Testing API: suppress "server could not finish this
+    // Suspense boundary" errors (React error #419) during instant test mode.
+    // The static shell intentionally has incomplete Suspense boundaries — React
+    // correctly falls back to client rendering, which is expected.
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    if ("TURBOPACK compile-time truthy", 1) {
+        const { decorateDevError } = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/next-devtools/userspace/app/errors/stitched-error.js [client] (ecmascript)");
+        const causeError = decorateDevError(cause);
+        recoverableErrors.add(causeError);
+        cause = causeError;
+    }
+    (0, _reportglobalerror.reportGlobalError)(cause);
+};
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/react-client-callbacks/report-global-error.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "reportGlobalError", {
+    enumerable: true,
+    get: function() {
+        return reportGlobalError;
+    }
+});
+const reportGlobalError = typeof reportError === 'function' ? reportError : (error)=>{
+    // TODO: Dispatch error event
+    globalThis.console.error(error);
+};
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/register-deployment-id-global.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+const _deploymentid = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/deployment-id.js [client] (ecmascript)");
+const deploymentId = (0, _deploymentid.getDeploymentId)();
+globalThis.NEXT_DEPLOYMENT_ID = deploymentId;
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/route-announcer.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    RouteAnnouncer: null,
+    default: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    RouteAnnouncer: function() {
+        return RouteAnnouncer;
+    },
+    default: function() {
+        return _default;
+    }
+});
+const _interop_require_default = __turbopack_context__.r("[project]/node_modules/.pnpm/@swc+helpers@0.5.24/node_modules/@swc/helpers/cjs/_interop_require_default.cjs [client] (ecmascript)");
+const _jsxruntime = __turbopack_context__.r("[project]/node_modules/.pnpm/react@19.3.1/node_modules/react/jsx-runtime.js [client] (ecmascript)");
+const _react = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/react@19.3.1/node_modules/react/index.js [client] (ecmascript)"));
+const _router = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/router.js [client] (ecmascript)");
+const nextjsRouteAnnouncerStyles = {
+    border: 0,
+    clip: 'rect(0 0 0 0)',
+    height: '1px',
+    margin: '-1px',
+    overflow: 'hidden',
+    padding: 0,
+    position: 'absolute',
+    top: 0,
+    width: '1px',
+    // https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+    whiteSpace: 'nowrap',
+    wordWrap: 'normal'
+};
+const RouteAnnouncer = ()=>{
+    const { asPath } = (0, _router.useRouter)();
+    const [routeAnnouncement, setRouteAnnouncement] = _react.default.useState('');
+    // Only announce the path change, but not for the first load because screen
+    // reader will do that automatically.
+    const previouslyLoadedPath = _react.default.useRef(asPath);
+    // Every time the path changes, announce the new page’s title following this
+    // priority: first the document title (from head), otherwise the first h1, or
+    // if none of these exist, then the pathname from the URL. This methodology is
+    // inspired by Marcy Sutton’s accessible client routing user testing. More
+    // information can be found here:
+    // https://www.gatsbyjs.com/blog/2019-07-11-user-testing-accessible-client-routing/
+    _react.default.useEffect({
+        "RouteAnnouncer.useEffect": ()=>{
+            // If the path hasn't change, we do nothing.
+            if (previouslyLoadedPath.current === asPath) return;
+            previouslyLoadedPath.current = asPath;
+            if (document.title) {
+                setRouteAnnouncement(document.title);
+            } else {
+                const pageHeader = document.querySelector('h1');
+                const content = pageHeader?.innerText ?? pageHeader?.textContent;
+                setRouteAnnouncement(content || asPath);
+            }
+        }
+    }["RouteAnnouncer.useEffect"], [
+        asPath
+    ]);
+    return /*#__PURE__*/ (0, _jsxruntime.jsx)("p", {
+        "aria-live": "assertive" // Make the announcement immediately.
+        ,
+        id: "__next-route-announcer__",
+        role: "alert",
+        style: nextjsRouteAnnouncerStyles,
+        children: routeAnnouncement
+    });
+};
+const _default = RouteAnnouncer;
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/tracing/report-to-socket.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "default", {
+    enumerable: true,
+    get: function() {
+        return reportToSocket;
+    }
+});
+const _websocket = __turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/dev/hot-reloader/pages/websocket.js [client] (ecmascript)");
+function reportToSocket(span) {
+    if (span.state.state !== 'ended') {
+        throw new Error('Expected span to be ended');
+    }
+    (0, _websocket.sendMessage)(JSON.stringify({
+        event: 'span-end',
+        startTime: span.startTime,
+        endTime: span.state.endTime,
+        spanName: span.name,
+        attributes: span.attributes
+    }));
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),"[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/client/tracing/tracer.js [client] (ecmascript)",((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "default", {
+    enumerable: true,
+    get: function() {
+        return _default;
+    }
+});
+const _interop_require_default = __turbopack_context__.r("[project]/node_modules/.pnpm/@swc+helpers@0.5.24/node_modules/@swc/helpers/cjs/_interop_require_default.cjs [client] (ecmascript)");
+const _mitt = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r("[project]/node_modules/.pnpm/next@16.5.0_@babel+core@7.2_1bf3df2c2f7e94901149c9cc662b84eb/node_modules/next/dist/shared/lib/mitt.js [client] (ecmascript)"));
+class Span {
+    constructor(name, options, onSpanEnd){
+        this.name = name;
+        this.attributes = options.attributes ?? {};
+        this.startTime = options.startTime ?? Date.now();
+        this.onSpanEnd = onSpanEnd;
+        this.state = {
+            state: 'inprogress'
+        };
+    }
+    end(endTime) {
+        if (this.state.state === 'ended') {
+            throw new Error('Span has already ended');
+        }
+        this.state = {
+            state: 'ended',
+            endTime: endTime ?? Date.now()
+        };
+        this.onSpanEnd(this);
+    }
+}
+class Tracer {
+    startSpan(name, options) {
+        return new Span(name, options, this.handleSpanEnd);
+    }
+    onSpanEnd(cb) {
+        this._emitter.on('spanend', cb);
+        return ()=>{
+            this._emitter.off('spanend', cb);
+        };
+    }
+    constructor(){
+        this._emitter = (0, _mitt.default)();
+        this.handleSpanEnd = (span)=>{
+            this._emitter.emit('spanend', span);
+        };
+    }
+}
+const _default = new Tracer();
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+})]);})()
+
+//# sourceMappingURL=11g5_next_dist_client_1m-9vcpcx-ric._.js.map

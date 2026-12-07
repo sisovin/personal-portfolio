@@ -6,16 +6,15 @@
   "rootMainFiles": [],
   "pages": {
     "/contact": [
-      "static/chunks/0lt6vv-sjj21t.js",
-      "static/chunks/2rwt4pbz7xkam.js",
-      "static/chunks/1-oy9ouwbl1f-.js",
-      "static/chunks/turbopack-27u243h3tbor7.js"
+      "static/chunks/34j_5cn_n0e6s.js",
+      "static/chunks/1st9d7iidex9h.js",
+      "static/chunks/turbopack-2lihmh2pdnr2x.js"
     ]
   },
   "ampFirstPages": [],
   "rootMainFilesTree": {},
   "pagesChunkGroupBootstrapParams": {
-    "/contact": {"otherChunks":["static/chunks/0lt6vv-sjj21t.js","static/chunks/2rwt4pbz7xkam.js","static/chunks/1-oy9ouwbl1f-.js"],"runtimeModuleIds":[882,6665]}
+    "/contact": {"otherChunks":["static/chunks/34j_5cn_n0e6s.js","static/chunks/1st9d7iidex9h.js"],"runtimeModuleIds":[882,6665]}
   },
   "chunkLoadingGlobal": "TURBOPACK"
 }

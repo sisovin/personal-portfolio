@@ -1,6 +1,19 @@
 import { Injectable, ExecutionContext, UnauthorizedException } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { JwtService } from '@nestjs/jwt';
+import type { Request } from 'express';
+
+interface AuthPayload {
+  email: string;
+  sub: number;
+}
+
+interface AuthenticatedRequest extends Request {
+  user?: {
+    id: number;
+    email: string;
+  };
+}
 
 @Injectable()
 export class JwtGuard extends AuthGuard('jwt') {
@@ -9,7 +22,7 @@ export class JwtGuard extends AuthGuard('jwt') {
   }
 
   canActivate(context: ExecutionContext) {
-    const request = context.switchToHttp().getRequest();
+    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const token = this.extractTokenFromHeader(request);
 
     if (!token) {
@@ -17,8 +30,8 @@ export class JwtGuard extends AuthGuard('jwt') {
     }
 
     try {
-      const payload = this.jwtService.verify(token);
-      request.user = payload;
+      const payload = this.jwtService.verify<AuthPayload>(token);
+      request.user = { id: payload.sub, email: payload.email };
     } catch (error) {
       throw new UnauthorizedException('Invalid token');
     }
@@ -26,7 +39,7 @@ export class JwtGuard extends AuthGuard('jwt') {
     return super.canActivate(context);
   }
 
-  private extractTokenFromHeader(request: any): string | null {
+  private extractTokenFromHeader(request: AuthenticatedRequest): string | null {
     const authHeader = request.headers.authorization;
     if (!authHeader) {
       return null;

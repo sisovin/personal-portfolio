@@ -37,8 +37,10 @@ function ProjectsGrid({ headingLevel = 'h2' }) {
         setSelectedProject(null);
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "container mx-auto px-4 py-10",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Heading, {
+                className: "text-3xl font-bold text-slate-900",
                 children: "Projects"
             }, void 0, false, {
                 fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
@@ -46,6 +48,7 @@ function ProjectsGrid({ headingLevel = 'h2' }) {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                className: "mt-4 w-full rounded-lg border border-slate-300 px-3 py-2 md:max-w-md",
                 type: "text",
                 placeholder: "Filter projects",
                 "aria-label": "Filter projects",
@@ -61,7 +64,7 @@ function ProjectsGrid({ headingLevel = 'h2' }) {
                 children: "Loading projects…"
             }, void 0, false, {
                 fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
-                lineNumber: 36,
+                lineNumber: 37,
                 columnNumber: 19
             }, this),
             error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -69,52 +72,56 @@ function ProjectsGrid({ headingLevel = 'h2' }) {
                 children: "Projects are temporarily unavailable."
             }, void 0, false, {
                 fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
-                lineNumber: 37,
+                lineNumber: 38,
                 columnNumber: 17
             }, this),
             !loading && !error && filteredProjects.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                 children: "No projects found."
             }, void 0, false, {
                 fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
-                lineNumber: 38,
+                lineNumber: 39,
                 columnNumber: 63
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "project-grid",
+                className: "mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3",
                 children: filteredProjects.map((project)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["default"], {
+                        className: "rounded-xl border border-slate-200 p-5",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ProjectHeading, {
+                                className: "text-xl font-semibold",
                                 children: project.title
-                            }, void 0, false, {
-                                fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
-                                lineNumber: 42,
-                                columnNumber: 13
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                children: project.description
                             }, void 0, false, {
                                 fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
                                 lineNumber: 43,
                                 columnNumber: 13
                             }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "mt-2 text-slate-700",
+                                children: project.description
+                            }, void 0, false, {
+                                fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
+                                lineNumber: 44,
+                                columnNumber: 13
+                            }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$components$2f$ui$2f$Button$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["default"], {
+                                className: "mt-4 rounded-lg px-4 py-2",
                                 "aria-label": `View ${project.title}`,
                                 onClick: ()=>setSelectedProject(project),
                                 children: "View project"
                             }, void 0, false, {
                                 fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
-                                lineNumber: 44,
+                                lineNumber: 45,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, project.id, true, {
                         fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
-                        lineNumber: 41,
+                        lineNumber: 42,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
-                lineNumber: 39,
+                lineNumber: 40,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$react$40$19$2e$3$2e$1$2f$node_modules$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$components$2f$ui$2f$Dialog$2e$tsx__$5b$client$5d$__$28$ecmascript$29$__["default"], {
@@ -125,12 +132,12 @@ function ProjectsGrid({ headingLevel = 'h2' }) {
                     children: selectedProject?.content || selectedProject?.description
                 }, void 0, false, {
                     fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
-                    lineNumber: 51,
+                    lineNumber: 56,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/apps/frontend/src/components/sections/ProjectsGrid.tsx",
-                lineNumber: 50,
+                lineNumber: 55,
                 columnNumber: 7
             }, this)
         ]
@@ -356,7 +363,11 @@ const useProjects = ()=>{
     async function createProject(fields) {
         const project = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["requestApi"])('/projects', {
             method: 'POST',
-            ...(0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["jsonBody"])(fields)
+            headers: {
+                ...(0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["authHeaders"])(),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(fields)
         });
         setProjects((current)=>[
                 ...current,
@@ -366,13 +377,18 @@ const useProjects = ()=>{
     async function updateProject(id, fields) {
         const project = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["requestApi"])(`/projects/${id}`, {
             method: 'PATCH',
-            ...(0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["jsonBody"])(fields)
+            headers: {
+                ...(0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["authHeaders"])(),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(fields)
         });
         setProjects((current)=>current.map((entry)=>entry.id === id ? project : entry));
     }
     async function deleteProject(id) {
         await (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["requestApi"])(`/projects/${id}`, {
-            method: 'DELETE'
+            method: 'DELETE',
+            headers: (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["authHeaders"])()
         });
         setProjects((current)=>current.filter((entry)=>entry.id !== id));
     }

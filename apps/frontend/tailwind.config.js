@@ -4,16 +4,22 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#1DA1F2',
-        'primary-dark': '#0c85cc',
-        secondary: '#14171A',
-        accent: '#657786',
-        background: '#F5F8FA',
-        surface: '#FFFFFF',
+        brand: {
+          50: '#fef7ee',
+          100: '#fdead7',
+          200: '#fad1ae',
+          300: '#f6ae7a',
+          400: '#f18444',
+          500: '#ed651c',
+          600: '#de4c12',
+          700: '#b83811',
+          800: '#932e16',
+          900: '#772814',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        serif: ['Merriweather', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', 'serif'],
       },
     },
   },

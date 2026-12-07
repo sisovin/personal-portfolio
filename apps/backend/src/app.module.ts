@@ -7,9 +7,20 @@ import { PrismaService } from './prisma/prisma.service';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { AllExceptionsFilter } from './common/exceptions';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
+import { SkillsModule } from './skills/skills.module';
+import { ExperiencesModule } from './experiences/experiences.module';
+import { ContactMessagesModule } from './contact-messages/contact-messages.module';
 
 @Module({
-  imports: [AuthModule, ProjectsModule, BlogModule, UsersModule],
+  imports: [
+    AuthModule,
+    ProjectsModule,
+    BlogModule,
+    UsersModule,
+    SkillsModule,
+    ExperiencesModule,
+    ContactMessagesModule,
+  ],
   providers: [
     PrismaService,
     {

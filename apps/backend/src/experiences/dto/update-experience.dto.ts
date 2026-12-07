@@ -1,0 +1,7 @@
+export class UpdateExperienceDto {
+  company?: string;
+  role?: string;
+  description?: string;
+  startDate?: string;
+  endDate?: string | null;
+}

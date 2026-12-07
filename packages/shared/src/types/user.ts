@@ -2,6 +2,7 @@ export interface User {
   id: number;
   email: string;
   password: string;
+  role: Role;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -9,6 +10,7 @@ export interface User {
 export interface UserProfile {
   id: number;
   email: string;
+  role: Role;
   createdAt: Date;
   updatedAt: Date;
 }

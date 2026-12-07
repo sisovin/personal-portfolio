@@ -1,15 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-
-function getCatalogApiBaseUrl(): string | null {
-  const configuredBaseUrl =
-    process.env.PORTFOLIO_API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? null;
-
-  if (!configuredBaseUrl) {
-    return null;
-  }
-
-  return configuredBaseUrl.replace(/\/+$/, '').replace(/\/api$/, '');
-}
+import { getBackendBaseUrl } from '../_backend';
 
 export default async function catalog(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'GET') {
@@ -22,7 +12,7 @@ export default async function catalog(req: NextApiRequest, res: NextApiResponse)
     return res.status(404).json({ error: 'Collection not found.' });
   }
 
-  const apiUrl = getCatalogApiBaseUrl();
+  const apiUrl = getBackendBaseUrl();
   if (!apiUrl) {
     return res.status(503).json({ error: 'Portfolio API is not configured.' });
   }

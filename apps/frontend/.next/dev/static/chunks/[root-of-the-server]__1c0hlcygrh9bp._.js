@@ -632,7 +632,11 @@ const useProjects = ()=>{
     async function createProject(fields) {
         const project = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["requestApi"])('/projects', {
             method: 'POST',
-            ...(0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["jsonBody"])(fields)
+            headers: {
+                ...(0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["authHeaders"])(),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(fields)
         });
         setProjects((current)=>[
                 ...current,
@@ -642,13 +646,18 @@ const useProjects = ()=>{
     async function updateProject(id, fields) {
         const project = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["requestApi"])(`/projects/${id}`, {
             method: 'PATCH',
-            ...(0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["jsonBody"])(fields)
+            headers: {
+                ...(0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["authHeaders"])(),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(fields)
         });
         setProjects((current)=>current.map((entry)=>entry.id === id ? project : entry));
     }
     async function deleteProject(id) {
         await (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["requestApi"])(`/projects/${id}`, {
-            method: 'DELETE'
+            method: 'DELETE',
+            headers: (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$client$5d$__$28$ecmascript$29$__["authHeaders"])()
         });
         setProjects((current)=>current.filter((entry)=>entry.id !== id));
     }

@@ -22,9 +22,14 @@ export function AuthProvider({ children }: PropsWithChildren) {
       const storedUser = localStorage.getItem('user');
       if (storedUser) {
         const profile = JSON.parse(storedUser) as UserProfile | null;
-        if (profile && typeof profile.id === 'number' && typeof profile.email === 'string') {
-          const { id, email, createdAt, updatedAt } = profile;
-          setUser({ id, email, createdAt, updatedAt });
+        if (
+          profile &&
+          typeof profile.id === 'number' &&
+          typeof profile.email === 'string' &&
+          (profile.role === 'admin' || profile.role === 'user')
+        ) {
+          const { id, email, role, createdAt, updatedAt } = profile;
+          setUser({ id, email, role, createdAt, updatedAt });
         }
       }
     } catch {
@@ -35,14 +40,16 @@ export function AuthProvider({ children }: PropsWithChildren) {
   }, []);
 
   async function login(credentials: AuthCredentials) {
-    const { accessToken } = await requestApi<AuthResponse>('/auth/login', {
+    const { accessToken, refreshToken } = await requestApi<AuthResponse>('/auth/login', {
       method: 'POST',
       ...jsonBody(credentials),
     });
-    const { id, email, createdAt, updatedAt } = await requestApi<UserProfile>('/auth/profile', {
+    localStorage.setItem('accessToken', accessToken);
+    localStorage.setItem('refreshToken', refreshToken);
+    const { id, email, role, createdAt, updatedAt } = await requestApi<UserProfile>('/auth/profile', {
       headers: { Authorization: `Bearer ${accessToken}` },
     });
-    const profile = { id, email, createdAt, updatedAt };
+    const profile = { id, email, role, createdAt, updatedAt };
     localStorage.setItem('user', JSON.stringify(profile));
     setUser(profile);
   }
@@ -50,6 +57,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
   function logout() {
     setUser(null);
     localStorage.removeItem('user');
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
   }
 
   async function register(credentials: AuthCredentials) {

@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alex Morgan — Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.0.0/index.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['"Instrument Serif"', 'serif'],
+        },
+        colors: {
+          brand: {
+            50: '#fef7ee',
+            100: '#fdead7',
+            200: '#fad1ae',
+            300: '#f6ae7a',
+            400: '#f18444',
+            500: '#ed651c',
+            600: '#de4c12',
+            700: '#b83811',
+            800: '#932e16',
+            900: '#772814',
+          }
+        },
+        animation: {
+          'fade-in': 'fadeIn 0.7s ease-out both',
+          'slide-up': 'slideUp 0.7s ease-out both',
+          'slide-in-right': 'slideInRight 0.6s ease-out both',
+          'scale-in': 'scaleIn 0.5s ease-out both',
+          'float': 'float 6s ease-in-out infinite',
+        },
+        keyframes: {
+          fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+          slideUp: { '0%': { opacity: '0', transform: 'translateY(24px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+          slideInRight: { '0%': { opacity: '0', transform: 'translateX(24px)' }, '100%': { opacity: '1', transform: 'translateX(0)' } },
+          scaleIn: { '0%': { opacity: '0', transform: 'scale(0.96)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
+          float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #fafaf9; color: #1c1917; }
+  ::selection { background: #1c1917; color: #fafaf9; }
+  .font-display { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.02em; }
+  .stagger > * { opacity: 0; animation: slideUp 0.7s ease-out forwards; }
+  .stagger > *:nth-child(1) { animation-delay: 0.05s; }
+  .stagger > *:nth-child(2) { animation-delay: 0.12s; }
+  .stagger > *:nth-child(3) { animation-delay: 0.19s; }
+  .stagger > *:nth-child(4) { animation-delay: 0.26s; }
+  .stagger > *:nth-child(5) { animation-delay: 0.33s; }
+  .stagger > *:nth-child(6) { animation-delay: 0.40s; }
+  .stagger > *:nth-child(7) { animation-delay: 0.47s; }
+  .stagger > *:nth-child(8) { animation-delay: 0.54s; }
+  .stagger > *:nth-child(9) { animation-delay: 0.61s; }
+  .stagger > *:nth-child(10) { animation-delay: 0.68s; }
+  .stagger > *:nth-child(11) { animation-delay: 0.75s; }
+  .stagger > *:nth-child(12) { animation-delay: 0.82s; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .grain { position: relative; }
+  .grain::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.04; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 1px; background: currentColor;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+  .card-hover { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease; }
+  .card-hover:hover { transform: translateY(-4px); }
+  .project-card .overlay { transition: opacity 0.4s ease; }
+  .project-card:hover .overlay { opacity: 1; }
+  .project-card:hover img, .project-card:hover .placeholder-art { transform: scale(1.05); }
+  .project-card img, .project-card .placeholder-art { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .tag-pill { transition: all 0.2s ease; }
+  .tag-pill:hover { background: #1c1917; color: #fafaf9; }
+  .timeline-dot { position: relative; }
+  .timeline-dot::before {
+    content: ''; position: absolute; left: -29px; top: 8px; width: 10px; height: 10px; border-radius: 50%;
+    background: #fafaf9; border: 2px solid #1c1917;
+  }
+  .skill-bar { transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .btn-primary { transition: all 0.25s ease; }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 25px -10px rgba(28,25,23,0.4); }
+  .input-field { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  .input-field:focus { border-color: #1c1917; box-shadow: 0 0 0 3px rgba(28,25,23,0.08); }
+  .modal-backdrop { animation: fadeIn 0.2s ease-out; }
+  .modal-content { animation: scaleIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .scroll-hide::-webkit-scrollbar { display: none; }
+  .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .avatar-gradient {
+    background: linear-gradient(135deg, #f6ae7a 0%, #ed651c 50%, #932e16 100%);
+  }
+  .mesh-bg {
+    background-color: #fafaf9;
+    background-image:
+      radial-gradient(at 20% 30%, rgba(246,174,122,0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 20%, rgba(237,101,28,0.08) 0px, transparent 50%),
+      radial-gradient(at 60% 80%, rgba(184,56,17,0.06) 0px, transparent 50%);
+  }
+  .prose-custom h1, .prose-custom h2, .prose-custom h3 { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.02em; }
+  .prose-custom p { line-height: 1.75; }
+  .prose-custom a { color: #1c1917; text-decoration: underline; text-underline-offset: 3px; }
+  .toast { animation: slideInRight 0.3s ease-out, fadeIn 0.3s ease-out; }
+  .toast-exit { animation: fadeOut 0.3s ease-out forwards; }
+  @keyframes fadeOut { to { opacity: 0; transform: translateX(24px); } }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Toast Container -->
+<div id="toast-container" class="fixed top-6 right-6 z-[100] space-y-2"></div>
+
+<!-- Modal Container -->
+<div id="modal-root"></div>
+
+<!-- App Root -->
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   DATA STORE (localStorage-backed "database")
+   ============================================================ */
+const STORAGE_KEY = 'portfolio_db_v1';
+const SESSION_KEY = 'portfolio_session_v1';
+
+const DEFAULT_DB = {
+  profile: {
+    name: 'Alex Morgan',
+    title: 'Product Designer & Creative Developer',
+    bio: "I craft thoughtful digital experiences at the intersection of design and engineering. With 8+ years building products used by millions, I focus on clarity, motion, and the small details that make interfaces feel alive. Currently based in Lisbon, working with startups and studios worldwide.",
+    location: 'Lisbon, Portugal',
+    email: 'hello@alexmorgan.design',
+    phone: '+351 912 345 678',
+    avatar: '',
+    github: 'https://github.com',
+    linkedin: 'https://linkedin.com',
+    twitter: 'https://twitter.com',
+    dribbble: 'https://dribbble.com',
+    resumeUrl: '#',
+    available: true,
+  },
+  projects: [
+    {
+      id: 'p1', title: 'Nebula Analytics', slug: 'nebula-analytics',
+      description: 'Real-time analytics dashboard with AI-powered insights for SaaS teams.',
+      longDescription: 'A comprehensive analytics platform built with React, D3.js, and a custom streaming backend. Features real-time data visualization, custom report builder, and ML-powered anomaly detection that helps teams spot trends before they become obvious.',
+      tags: ['React', 'TypeScript', 'D3.js', 'Node.js'],
+      category: 'Product',
+      year: '2025',
+      liveUrl: '#', repoUrl: '#', featured: true,
+      gradient: 'from-amber-200 via-orange-300 to-rose-300',
+    },
+    {
+      id: 'p2', title: 'Harmony Design System', slug: 'harmony-design-system',
+      description: 'Open-source component library with 60+ accessible components.',
+      longDescription: 'A modern, accessible design system with comprehensive documentation, Figma integration, and full theme customization. Used by over 500 teams across industries from fintech to healthcare.',
+      tags: ['Design Systems', 'React', 'A11y', 'Storybook'],
+      category: 'Open Source',
+      year: '2024',
+      liveUrl: '#', repoUrl: '#', featured: true,
+      gradient: 'from-stone-200 via-stone-300 to-stone-400',
+    },
+    {
+      id: 'p3', title: 'Drift Editor', slug: 'drift-editor',
+      description: 'Real-time collaborative markdown editor with CRDT sync.',
+      longDescription: 'A Google-Docs-style editor for markdown, built on Yjs CRDTs. Supports offline editing, presence indicators, version history, and seamless conflict resolution across distributed teams.',
+      tags: ['TypeScript', 'Yjs', 'WebRTC', 'ProseMirror'],
+      category: 'Product',
+      year: '2024',
+      liveUrl: '#', repoUrl: '#', featured: true,
+      gradient: 'from-teal-200 via-emerald-300 to-cyan-300',
+    },
+    {
+      id: 'p4', title: 'Pulse Fitness', slug: 'pulse-fitness',
+      description: 'Mobile-first fitness tracker with AI coaching.',
+      longDescription: 'A cross-platform fitness app built with React Native. Features custom workout builder, progress charts, Apple Health integration, and AI-powered form analysis using the camera.',
+      tags: ['React Native', 'Expo', 'Firebase'],
+      category: 'Mobile',
+      year: '2023',
+      liveUrl: '#', repoUrl: '#', featured: false,
+      gradient: 'from-violet-200 via-purple-300 to-fuchsia-300',
+    },
+    {
+      id: 'p5', title: 'Meridian Travel', slug: 'meridian-travel',
+      description: 'Immersive travel planning platform with curated experiences.',
+      longDescription: 'A travel platform that combines editorial storytelling with practical booking. Features interactive maps, local expert guides, and AI-curated itineraries based on travel style.',
+      tags: ['Next.js', 'Mapbox', 'Stripe'],
+      category: 'Product',
+      year: '2023',
+      liveUrl: '#', repoUrl: '#', featured: false,
+      gradient: 'from-sky-200 via-blue-300 to-indigo-300',
+    },
+    {
+      id: 'p6', title: 'Atelier Studio', slug: 'atelier-studio',
+      description: 'Portfolio website for an award-winning architecture firm.',
+      longDescription: 'A minimal, image-forward portfolio showcasing 20 years of architectural work. Features custom WebGL transitions, project filtering, and a bespoke CMS for the studio team.',
+      tags: ['WebGL', 'Three.js', 'Sanity'],
+      category: 'Web',
+      year: '2023',
+      liveUrl: '#', repoUrl: '#', featured: false,
+      gradient: 'from-rose-200 via-pink-300 to-red-300',
+    },
+  ],
+  posts: [
+    {
+      id: 'b1', title: 'Building a Monorepo That Actually Scales', slug: 'monorepo-that-scales',
+      excerpt: 'Lessons learned from migrating 40 services into a single Turborepo workspace.',
+      content: 'When we migrated our stack to a monorepo, everyone told us it would be a nightmare. They were half right.\n\n## The Setup\n\nWe chose Turborepo with pnpm workspaces. The key insight: treat packages like products. Each package has a clear owner, a README, and a contract.\n\n## What Worked\n\n- Shared types between frontend and backend eliminated an entire class of bugs\n- Turbo remote caching cut CI times by 70%\n- Atomic deploys — one PR, one deploy, one rollback\n\n## Takeaway\n\nMonorepos aren\'t for everyone, but if you\'re maintaining multiple related packages, the investment pays off within months.',
+      tags: ['Engineering', 'DevOps'],
+      coverGradient: 'from-amber-100 to-orange-200',
+      publishedAt: '2025-11-15', readTime: 8, featured: true,
+    },
+    {
+      id: 'b2', title: 'The Case for Boring Technology', slug: 'case-for-boring-tech',
+      excerpt: 'Why choosing stable, well-understood tools beats chasing the latest framework.',
+      content: 'Dan McKinley\'s "Choose Boring Technology" essay is now a decade old, and its thesis has only grown stronger.\n\n## The Innovation Token\n\nEvery team has a limited budget for novelty. Spend it on what differentiates your product, not on your build pipeline.\n\n## My Boring Stack\n\n- PostgreSQL — It\'s been solving problems we haven\'t even encountered yet\n- Redis — For caching and queues, nothing comes close\n- React — Boring in the best way\n\n## When to Spend Novelty\n\nSpend your innovation tokens on the core user experience and things that give you a competitive edge. Everything else? Go boring.',
+      tags: ['Engineering', 'Opinion'],
+      coverGradient: 'from-stone-100 to-stone-200',
+      publishedAt: '2025-10-28', readTime: 6, featured: true,
+    },
+    {
+      id: 'b3', title: 'Designing for the In-Between States', slug: 'designing-in-between-states',
+      excerpt: 'Empty states, loading states, error states — the moments that define your UX.',
+      content: 'Most designers obsess over the happy path. The best ones obsess over everything else.\n\n## The States That Matter\n\n1. Empty — The first thing a new user sees\n2. Loading — Where patience wears thin\n3. Error — Where trust is tested\n4. Partial — When things are half-done\n\n## Empty States\n\nDon\'t just say "Nothing here yet." Give the user a next action. Show them what could be here.\n\n## The Lesson\n\nThe happy path is marketing. The in-between states are the product.',
+      tags: ['Design', 'UX'],
+      coverGradient: 'from-teal-100 to-emerald-200',
+      publishedAt: '2025-10-10', readTime: 5, featured: false,
+    },
+    {
+      id: 'b4', title: 'On Motion and Meaning', slug: 'on-motion-and-meaning',
+      excerpt: 'Animation isn\'t decoration — it\'s communication. A field guide to purposeful motion.',
+      content: 'Motion in interfaces is often treated as polish — something added at the end to make things feel nice. I think this is backwards. Motion is communication.\n\n## The Three Jobs of Motion\n\n1. **Orientation** — Where am I, and where did I come from?\n2. **Feedback** — Did my action register? What changed?\n3. **Hierarchy** — What matters most right now?\n\n## Rules I Live By\n\n- Duration between 200-500ms for most UI transitions\n- Ease-out for entries, ease-in for exits\n- Never animate more than two properties at once\n- Respect prefers-reduced-motion\n\nMotion should clarify, never decorate.',
+      tags: ['Design', 'Motion'],
+      coverGradient: 'from-violet-100 to-purple-200',
+      publishedAt: '2025-09-22', readTime: 7, featured: false,
+    },
+  ],
+  skills: [
+    { id: 's1', category: 'Design', items: [
+      { name: 'UI/UX Design', level: 95 },
+      { name: 'Design Systems', level: 92 },
+      { name: 'Figma', level: 95 },
+      { name: 'Motion Design', level: 85 },
+      { name: 'Prototyping', level: 90 },
+    ]},
+    { id: 's2', category: 'Frontend', items: [
+      { name: 'React / Next.js', level: 95 },
+      { name: 'TypeScript', level: 92 },
+      { name: 'Tailwind CSS', level: 95 },
+      { name: 'Three.js / WebGL', level: 78 },
+      { name: 'Animation (GSAP, Framer)', level: 88 },
+    ]},
+    { id: 's3', category: 'Backend', items: [
+      { name: 'Node.js', level: 88 },
+      { name: 'PostgreSQL', level: 82 },
+      { name: 'GraphQL', level: 80 },
+      { name: 'Redis', level: 75 },
+      { name: 'AWS / Vercel', level: 85 },
+    ]},
+    { id: 's4', category: 'Other', items: [
+      { name: 'Product Strategy', level: 85 },
+      { name: 'User Research', level: 78 },
+      { name: 'Technical Writing', level: 82 },
+      { name: 'Team Leadership', level: 88 },
+    ]},
+  ],
+  experiences: [
+    {
+      id: 'e1', role: 'Principal Product Designer', company: 'Linear',
+      period: '2023 — Present', location: 'Remote',
+      description: 'Leading design for the core product experience. Shipped the new command menu, cycles redesign, and insights dashboard. Mentoring a team of 4 designers.',
+      tags: ['Product Design', 'Leadership', 'SaaS'],
+    },
+    {
+      id: 'e2', role: 'Senior Design Engineer', company: 'Vercel',
+      period: '2021 — 2023', location: 'Remote',
+      description: 'Built and maintained the design system used across vercel.com and the dashboard. Shipped the new deployment flow and analytics experience.',
+      tags: ['Design Systems', 'Engineering', 'Web'],
+    },
+    {
+      id: 'e3', role: 'Product Designer', company: 'Figma',
+      period: '2019 — 2021', location: 'San Francisco',
+      description: 'Designed collaboration features used by millions. Led the redesign of comments, cursor chat, and library publishing flows.',
+      tags: ['Product Design', 'Collaboration'],
+    },
+    {
+      id: 'e4', role: 'UI Designer', company: 'Stripe',
+      period: '2017 — 2019', location: 'San Francisco',
+      description: 'Worked on the payments dashboard and documentation. Contributed to the Stripe Design System and helped ship the new billing portal.',
+      tags: ['UI Design', 'Fintech'],
+    },
+    {
+      id: 'e5', role: 'Junior Designer', company: 'IDEO',
+      period: '2016 — 2017', location: 'London',
+      description: 'Worked across client projects in healthcare, education, and consumer tech. Learned human-centered design fundamentals.',
+      tags: ['Design Thinking', 'Research'],
+    },
+  ],
+  users: [
+    { id: 'u1', username: 'admin', password: 'admin123', role: 'admin', name: 'Admin User', email: 'admin@portfolio.com' },
+    { id: 'u2', username: 'user', password: 'user123', role: 'user', name: 'Alex Morgan', email: 'alex@portfolio.com' },
+  ],
+  messages: [],
+};
+
+const Store = {
+  _data: null,
+  _listeners: new Set(),
+
+  load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      this._data = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_DB));
+    } catch (e) {
+      this._data = JSON.parse(JSON.stringify(DEFAULT_DB));
+    }
+    return this._data;
+  },
+  save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this._data));
+    this._listeners.forEach(fn => fn(this._data));
+  },
+  get() { return this._data || this.load(); },
+  subscribe(fn) { this._listeners.add(fn); return () => this._listeners.delete(fn); },
+  reset() {
+    this._data = JSON.parse(JSON.stringify(DEFAULT_DB));
+    this.save();
+  },
+
+  // Profile
+  getProfile() { return this.get().profile; },
+  updateProfile(patch) { this.get().profile = { ...this.get().profile, ...patch }; this.save(); },
+
+  // Projects
+  getProjects() { return this.get().projects; },
+  getProject(slug) { return this.get().projects.find(p => p.slug === slug); },
+  addProject(p) { const np = { ...p, id: 'p' + Date.now() }; this.get().projects.unshift(np); this.save(); return np; },
+  updateProject(id, patch) {
+    const idx = this.get().projects.findIndex(p => p.id === id);
+    if (idx >= 0) { this.get().projects[idx] = { ...this.get().projects[idx], ...patch }; this.save(); }
+  },
+  deleteProject(id) { this.get().projects = this.get().projects.filter(p => p.id !== id); this.save(); },
+
+  // Posts
+  getPosts() { return this.get().posts; },
+  getPost(slug) { return this.get().posts.find(p => p.slug === slug); },
+  addPost(p) { const np = { ...p, id: 'b' + Date.now() }; this.get().posts.unshift(np); this.save(); return np; },
+  updatePost(id, patch) {
+    const idx = this.get().posts.findIndex(p => p.id === id);
+    if (idx >= 0) { this.get().posts[idx] = { ...this.get().posts[idx], ...patch }; this.save(); }
+  },
+  deletePost(id) { this.get().posts = this.get().posts.filter(p => p.id !== id); this.save(); },
+
+  // Skills
+  getSkills() { return this.get().skills; },
+  updateSkills(skills) { this.get().skills = skills; this.save(); },
+
+  // Experiences
+  getExperiences() { return this.get().experiences; },
+  addExperience(e) { const ne = { ...e, id: 'e' + Date.now() }; this.get().experiences.unshift(ne); this.save(); return ne; },
+  updateExperience(id, patch) {
+    const idx = this.get().experiences.findIndex(e => e.id === id);
+    if (idx >= 0) { this.get().experiences[idx] = { ...this.get().experiences[idx], ...patch }; this.save(); }
+  },
+  deleteExperience(id) { this.get().experiences = this.get().experiences.filter(e => e.id !== id); this.save(); },
+
+  // Messages
+  getMessages() { return this.get().messages; },
+  addMessage(m) { const nm = { ...m, id: 'm' + Date.now(), read: false, createdAt: new Date().toISOString() }; this.get().messages.unshift(nm); this.save(); return nm; },
+  markMessageRead(id) {
+    const m = this.get().messages.find(x => x.id === id);
+    if (m) { m.read = true; this.save(); }
+  },
+  deleteMessage(id) { this.get().messages = this.get().messages.filter(m => m.id !== id); this.save(); },
+
+  // Users
+  getUsers() { return this.get().users; },
+  addUser(u) { const nu = { ...u, id: 'u' + Date.now() }; this.get().users.push(nu); this.save(); return nu; },
+  updateUser(id, patch) {
+    const idx = this.get().users.findIndex(u => u.id === id);
+    if (idx >= 0) { this.get().users[idx] = { ...this.get().users[idx], ...patch }; this.save(); }
+  },
+  deleteUser(id) { this.get().users = this.get().users.filter(u => u.id !== id); this.save(); },
+  authenticate(username, password) {
+    return this.get().users.find(u => u.username === username && u.password === password) || null;
+  },
+};
+
+/* ============================================================
+   SESSION
+   ============================================================ */
+const Session = {
+  get() { try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; } },
+  set(user) { localStorage.setItem(SESSION_KEY, JSON.stringify(user)); },
+  clear() { localStorage.removeItem(SESSION_KEY); },
+  current() { return this.get(); },
+  isAdmin() { const u = this.current(); return u && u.role === 'admin'; },
+  isUser() { return !!this.current(); },
+};
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+const Router = {
+  routes: {},
+  current: null,
+  params: {},
+  register(path, handler) { this.routes[path] = handler; },
+  navigate(path) {
+    window.location.hash = path;
+  },
+  parse() {
+    const hash = window.location.hash.slice(1) || '/';
+    const [path, queryString] = hash.split('?');
+    const params = {};
+    if (queryString) {
+      queryString.split('&').forEach(pair => {
+        const [k, v] = pair.split('=');
+        params[decodeURIComponent(k)] = decodeURIComponent(v || '');
+      });
+    }
+    return { path, params };
+  },
+  resolve() {
+    const { path, params } = this.parse();
+    this.params = params;
+
+    // Try exact match first
+    if (this.routes[path]) {
+      this.current = path;
+      this.routes[path](params);
+      return;
+    }
+    // Try parameterized routes
+    for (const pattern of Object.keys(this.routes)) {
+      const paramNames = [];
+      const regex = pattern.replace(/:([^/]+)/g, (_, name) => {
+        paramNames.push(name);
+        return '([^/]+)';
+      });
+      const match = path.match(new RegExp('^' + regex + '$'));
+      if (match) {
+        this.current = pattern;
+        const routeParams = { ...params };
+        paramNames.forEach((name, i) => { routeParams[name] = match[i + 1]; });
+        this.routes[pattern](routeParams);
+        return;
+      }
+    }
+    // 404
+    this.routes['/404']?.();
+  },
+  init() {
+    window.addEventListener('hashchange', () => this.resolve());
+    this.resolve();
+  }
+};
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+const html = (strings, ...values) => strings.reduce((acc, str, i) => acc + str + (values[i] ?? ''), '');
+const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const slugify = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const formatDate = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const formatDateLong = (d) => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+function toast(message, type = 'success') {
+  const container = $('#toast-container');
+  const el = document.createElement('div');
+  const colors = {
+    success: 'bg-stone-900 text-stone-50',
+    error: 'bg-red-600 text-white',
+    info: 'bg-stone-100 text-stone-900 border border-stone-200',
+  };
+  el.className = `toast px-4 py-3 rounded-lg shadow-lg text-sm ${colors[type]} flex items-center gap-2 min-w-[240px]`;
+  const icons = {
+    success: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>',
+    error: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
+    info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  };
+  el.innerHTML = `${icons[type]}<span>${escapeHtml(message)}</span>`;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('toast-exit');
+    setTimeout(() => el.remove(), 300);
+  }, 3000);
+}
+
+function openModal(content) {
+  const root = $('#modal-root');
+  root.innerHTML = `
+    <div class="modal-backdrop fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
+      <div class="modal-content bg-stone-50 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        ${content}
+      </div>
+    </div>
+  `;
+}
+function closeModal() { $('#modal-root').innerHTML = ''; }
+window.closeModal = closeModal;
+
+/* ============================================================
+   ICONS (inline SVG)
+   ============================================================ */
+const Icon = {
+  menu: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M6 18L18 6"/></svg>',
+  arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
+  arrowUpRight: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>',
+  github: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 015.79 0c2.21-1.49 3.18-1.18 3.18-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.73 18.27.5 12 .5z"/></svg>',
+  linkedin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>',
+  twitter: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+  dribbble: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm7.95 5.5c1.1 1.4 1.8 3.1 1.9 5-.3-.1-3-.6-5.8-.3-.1-.2-.1-.3-.2-.5-.2-.4-.4-.8-.6-1.2 3.1-1.3 4.5-3 4.7-3zm-1.4-1.3c-.2.2-1.5 1.8-4.4 2.9C12.6 4.5 10.8 3 10.8 3c2.3-.6 4.7-.1 6.7 1.2h.05zM8.5 3.5c.1 0 1.8 1.5 3.4 4-4.3 1.1-8 1.1-8.4 1.1.6-2.3 2.4-4.2 5-5.1zM3 12v-.3c.4 0 4.8.1 9.4-1.3.3.5.5 1 .7 1.5-.1 0-.3.1-.4.1-4.8 1.5-7.3 5.7-7.5 6C3.8 16.2 3 14.2 3 12zm4.3 6.8c.1-.3 2-4.9 7.2-6.6 1.3 3.4 1.8 6.2 2 7-1 .5-2.2.8-3.4.8-2.2 0-4.2-.8-5.8-2.2zm7.7 1.5c-.1-.7-.6-3.4-1.8-6.7 2.6-.4 4.9.3 5.2.4-.4 2.6-1.7 4.9-3.4 6.3z"/></svg>',
+  mail: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>',
+  location: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s-8-7-8-13a8 8 0 1116 0c0 6-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg>',
+  phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>',
+  plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
+  edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+  trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>',
+  logout: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>',
+  user: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>',
+  clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  briefcase: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>',
+  folder: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>',
+  file: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>',
+  inbox: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>',
+  settings: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
+  sparkle: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z"/></svg>',
+};
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+function renderHeader() {
+  const session = Session.current();
+  const currentPath = Router.current || '/';
+  const navItems = [
+    { path: '/', label: 'Home' },
+    { path: '/about', label: 'About' },
+    { path: '/projects', label: 'Projects' },
+    { path: '/blog', label: 'Blog' },
+    { path: '/skills', label: 'Skills' },
+    { path: '/experiences', label: 'Experiences' },
+    { path: '/contact', label: 'Contact' },
+  ];
+
+  return `
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-stone-50/80 border-b border-stone-200/60">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="flex items-center justify-between h-16 lg:h-20">
+          <!-- Logo -->
+          <a href="#/" class="flex items-center gap-2 group" onclick="event.preventDefault();Router.navigate('/')">
+            <div class="w-9 h-9 rounded-lg bg-stone-900 flex items-center justify-center text-stone-50 font-display text-xl group-hover:bg-brand-600 transition-colors">
+              A
+            </div>
+            <span class="font-display text-xl tracking-tight hidden sm:block">
+              Alex<span class="text-brand-600">.</span>
+            </span>
+          </a>
+
+          <!-- Desktop Nav -->
+          <nav class="hidden lg:flex items-center gap-8">
+            ${navItems.map(item => `
+              <a href="#${item.path}" class="nav-link text-sm text-stone-600 hover:text-stone-900 ${currentPath === item.path ? 'active text-stone-900' : ''}"
+                 onclick="event.preventDefault();Router.navigate('${item.path}')">
+                ${item.label}
+              </a>
+            `).join('')}
+          </nav>
+
+          <!-- Right side -->
+          <div class="flex items-center gap-2">
+            ${session ? `
+              <a href="#${session.role === 'admin' ? '/admin-dashboard' : '/user-dashboard'}"
+                 class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 transition-colors text-sm"
+                 onclick="event.preventDefault();Router.navigate('${session.role === 'admin' ? '/admin-dashboard' : '/user-dashboard'}')">
+                <div class="w-6 h-6 rounded-full bg-stone-900 text-stone-50 flex items-center justify-center text-xs font-medium">
+                  ${escapeHtml(session.name.charAt(0).toUpperCase())}
+                </div>
+                <span class="text-stone-700">${escapeHtml(session.name.split(' ')[0])}</span>
+              </a>
+            ` : `
+              <a href="#/login" class="hidden md:inline-flex text-sm text-stone-600 hover:text-stone-900 px-3 py-1.5"
+                 onclick="event.preventDefault();Router.navigate('/login')">Sign in</a>
+              <a href="#/admin-login" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-stone-900 text-stone-50 text-sm hover:bg-stone-700 transition-colors btn-primary"
+                 onclick="event.preventDefault();Router.navigate('/admin-login')">
+                ${Icon.settings}
+                <span>Admin</span>
+              </a>
+            `}
+
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-btn" class="lg:hidden p-2 -mr-2 text-stone-700 hover:text-stone-900" aria-label="Menu">
+              ${Icon.menu}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="lg:hidden hidden border-t border-stone-200 bg-stone-50">
+        <nav class="px-6 py-4 space-y-1">
+          ${navItems.map(item => `
+            <a href="#${item.path}" class="block px-3 py-2.5 rounded-lg text-stone-700 hover:bg-stone-100 ${currentPath === item.path ? 'bg-stone-100 text-stone-900 font-medium' : ''}"
+               onclick="event.preventDefault();Router.navigate('${item.path}');$('#mobile-menu').classList.add('hidden')">
+              ${item.label}
+            </a>
+          `).join('')}
+          <div class="pt-3 mt-3 border-t border-stone-200 space-y-1">
+            ${session ? `
+              <a href="#${session.role === 'admin' ? '/admin-dashboard' : '/user-dashboard'}" class="block px-3 py-2.5 rounded-lg text-stone-700 hover:bg-stone-100"
+                 onclick="event.preventDefault();Router.navigate('${session.role === 'admin' ? '/admin-dashboard' : '/user-dashboard'}');$('#mobile-menu').classList.add('hidden')">
+                Dashboard
+              </a>
+              <button onclick="handleLogout()" class="w-full text-left px-3 py-2.5 rounded-lg text-stone-700 hover:bg-stone-100">Sign out</button>
+            ` : `
+              <a href="#/login" class="block px-3 py-2.5 rounded-lg text-stone-700 hover:bg-stone-100"
+                 onclick="event.preventDefault();Router.navigate('/login');$('#mobile-menu').classList.add('hidden')">Sign in</a>
+              <a href="#/admin-login" class="block px-3 py-2.5 rounded-lg text-stone-700 hover:bg-stone-100"
+                 onclick="event.preventDefault();Router.navigate('/admin-login');$('#mobile-menu').classList.add('hidden')">Admin login</a>
+            `}
+          </div>
+        </nav>
+      </div>
+    </header>
+  `;
+}
+
+function renderFooter() {
+  const profile = Store.getProfile();
+  return `
+    <footer class="border-t border-stone-200 mt-24 bg-stone-50">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+        <div class="grid md:grid-cols-4 gap-10 mb-12">
+          <div class="md:col-span-2">
+            <div class="flex items-center gap-2 mb-4">
+              <div class="w-9 h-9 rounded-lg bg-stone-900 flex items-center justify-center text-stone-50 font-display text-xl">A</div>
+              <span class="font-display text-xl">Alex Morgan<span class="text-brand-600">.</span></span>
+            </div>
+            <p class="text-stone-600 text-sm max-w-md leading-relaxed mb-6">${escapeHtml(profile.bio.slice(0, 180))}…</p>
+            <div class="flex gap-3">
+              ${profile.github ? `<a href="${profile.github}" target="_blank" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-900 hover:text-stone-50 flex items-center justify-center text-stone-600 transition-colors">${Icon.github}</a>` : ''}
+              ${profile.linkedin ? `<a href="${profile.linkedin}" target="_blank" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-900 hover:text-stone-50 flex items-center justify-center text-stone-600 transition-colors">${Icon.linkedin}</a>` : ''}
+              ${profile.twitter ? `<a href="${profile.twitter}" target="_blank" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-900 hover:text-stone-50 flex items-center justify-center text-stone-600 transition-colors">${Icon.twitter}</a>` : ''}
+              ${profile.dribbble ? `<a href="${profile.dribbble}" target="_blank" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-900 hover:text-stone-50 flex items-center justify-center text-stone-600 transition-colors">${Icon.dribbble}</a>` : ''}
+            </div>
+          </div>
+          <div>
+            <h4 class="text-xs uppercase tracking-widest text-stone-500 mb-4">Navigate</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#/about" class="text-stone-600 hover:text-stone-900" onclick="event.preventDefault();Router.navigate('/about')">About</a></li>
+              <li><a href="#/projects" class="text-stone-600 hover:text-stone-900" onclick="event.preventDefault();Router.navigate('/projects')">Projects</a></li>
+              <li><a href="#/blog" class="text-stone-600 hover:text-stone-900" onclick="event.preventDefault();Router.navigate('/blog')">Blog</a></li>
+              <li><a href="#/contact" class="text-stone-600 hover:text-stone-900" onclick="event.preventDefault();Router.navigate('/contact')">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xs uppercase tracking-widest text-stone-500 mb-4">Get in touch</h4>
+            <ul class="space-y-2 text-sm">
+              <li class="text-stone-600">${escapeHtml(profile.email)}</li>
+              <li class="text-stone-600">${escapeHtml(profile.location)}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-8 border-t border-stone-200 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+          <div>© ${new Date().getFullYear()} Alex Morgan. Crafted with care.</div>
+          <div class="flex gap-6">
+            <span>Built with Tailwind CSS</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  `;
+}
+
+function renderPlaceholderArt(gradient, letter) {
+  return `
+    <div class="placeholder-art w-full h-full bg-gradient-to-br ${gradient} flex items-center justify-center relative overflow-hidden">
+      <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.4) 0%, transparent 50%), radial-gradient(circle at 70% 60%, rgba(0,0,0,0.1) 0%, transparent 50%);"></div>
+      <span class="font-display text-8xl text-white/80 relative z-10">${escapeHtml(letter)}</span>
+    </div>
+  `;
+}
+
+/* ============================================================
+   PAGE: HOME
+   ============================================================ */
+function renderHome() {
+  const profile = Store.getProfile();
+  const projects = Store.getProjects().filter(p => p.featured).slice(0, 3);
+  const posts = Store.getPosts().slice(0, 3);
+
+  return `
+    <div class="animate-fade-in">
+      <!-- Hero -->
+      <section class="mesh-bg grain relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-24 lg:pt-24 lg:pb-32 relative">
+          <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 stagger">
+              ${profile.available ? `
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs mb-6">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Available for new projects
+                </div>
+              ` : ''}
+              <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.95] tracking-tight mb-6">
+                Designing<br/>
+                <span class="italic text-brand-600">thoughtful</span><br/>
+                digital experiences<span class="text-brand-600">.</span>
+              </h1>
+              <p class="text-lg text-stone-600 leading-relaxed max-w-xl mb-8">
+                ${escapeHtml(profile.bio.slice(0, 200))}${profile.bio.length > 200 ? '…' : ''}
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <a href="#/projects" onclick="event.preventDefault();Router.navigate('/projects')" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full bg-stone-900 text-stone-50 text-sm">
+                  View my work
+                  ${Icon.arrow}
+                </a>
+                <a href="#/contact" onclick="event.preventDefault();Router.navigate('/contact')" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full border border-stone-300 text-sm hover:border-stone-900">
+                  Get in touch
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+              <div class="relative">
+                <div class="w-64 h-80 sm:w-80 sm:h-96 rounded-3xl avatar-gradient shadow-2xl shadow-brand-600/20 animate-float overflow-hidden relative">
+                  <div class="absolute inset-0 flex items-end justify-center pb-8">
+                    <div class="text-center text-white">
+                      <div class="font-display text-7xl sm:text-8xl mb-2">${escapeHtml(profile.name.charAt(0))}</div>
+                      <div class="text-xs uppercase tracking-widest opacity-80">${escapeHtml(profile.location)}</div>
+                    </div>
+                  </div>
+                  <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.5) 0%, transparent 50%);"></div>
+                </div>
+                <div class="absolute -bottom-4 -right-4 bg-stone-50 rounded-2xl shadow-xl px-4 py-3 border border-stone-200">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-700">${Icon.sparkle}</div>
+                    <div>
+                      <div class="text-xs text-stone-500">Experience</div>
+                      <div class="text-sm font-medium">8+ years</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="absolute -top-4 -left-4 bg-stone-50 rounded-2xl shadow-xl px-4 py-3 border border-stone-200">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700">${Icon.check}</div>
+                    <div>
+                      <div class="text-xs text-stone-500">Projects</div>
+                      <div class="text-sm font-medium">${Store.getProjects().length}+ shipped</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects -->
+      <section class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+        <div class="flex items-end justify-between mb-12">
+          <div>
+            <div class="text-xs uppercase tracking-widest text-stone-500 mb-3">Selected Work</div>
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl">Featured projects<span class="text-brand-600">.</span></h2>
+          </div>
+          <a href="#/projects" onclick="event.preventDefault();Router.navigate('/projects')" class="hidden md:inline-flex items-center gap-1 text-sm text-stone-600 hover:text-stone-900">
+            View all ${Icon.arrow}
+          </a>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger">
+          ${projects.map(p => `
+            <a href="#/projects/${p.slug}" onclick="event.preventDefault();Router.navigate('/projects/${p.slug}')" class="project-card group block card-hover">
+              <div class="aspect-[4/3] rounded-2xl overflow-hidden mb-4 relative bg-stone-100">
+                ${renderPlaceholderArt(p.gradient, p.title.charAt(0))}
+                <div class="overlay absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/20 flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-full bg-stone-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    ${Icon.arrowUpRight}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <h3 class="font-display text-2xl group-hover:text-brand-600 transition-colors">${escapeHtml(p.title)}</h3>
+                <span class="text-xs text-stone-400 mt-2">${escapeHtml(p.year)}</span>
+              </div>
+              <p class="text-sm text-stone-600 line-clamp-2 mb-3">${escapeHtml(p.description)}</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${p.tags.slice(0, 3).map(t => `<span class="text-xs px-2 py-0.5 bg-stone-100 rounded-full text-stone-600">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            </a>
+          `).join('')}
+        </div>
+        <div class="md:hidden mt-8 text-center">
+          <a href="#/projects" onclick="event.preventDefault();Router.navigate('/projects')" class="inline-flex items-center gap-1 text-sm text-stone-600 hover:text-stone-900">
+            View all projects ${Icon.arrow}
+          </a>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="border-y border-stone-200 bg-stone-100/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            ${[
+              { num: '8+', label: 'Years experience' },
+              { num: Store.getProjects().length + '+', label: 'Projects shipped' },
+              { num: '50M+', label: 'Users reached' },
+              { num: '15+', label: 'Awards & features' },
+            ].map(s => `
+              <div>
+                <div class="font-display text-4xl sm:text-5xl mb-2">${s.num}</div>
+                <div class="text-sm text-stone-600">${s.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- Latest Posts -->
+      <section class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+        <div class="flex items-end justify-between mb-12">
+          <div>
+            <div class="text-xs uppercase tracking-widest text-stone-500 mb-3">Writing</div>
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl">Latest posts<span class="text-brand-600">.</span></h2>
+          </div>
+          <a href="#/blog" onclick="event.preventDefault();Router.navigate('/blog')" class="hidden md:inline-flex items-center gap-1 text-sm text-stone-600 hover:text-stone-900">
+            All posts ${Icon.arrow}
+          </a>
+        </div>
+        <div class="space-y-0 divide-y divide-stone-200">
+          ${posts.map((p, i) => `
+            <a href="#/blog/${p.slug}" onclick="event.preventDefault();Router.navigate('/blog/${p.slug}')" class="group block py-8 animate-slide-up" style="animation-delay:${i * 100}ms;animation-fill-mode:backwards">
+              <div class="grid md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-2">
+                  <time class="text-sm text-stone-500">${formatDate(p.publishedAt)}</time>
+                </div>
+                <div class="md:col-span-7">
+                  <h3 class="font-display text-2xl sm:text-3xl mb-2 group-hover:text-brand-600 transition-colors">${escapeHtml(p.title)}</h3>
+                  <p class="text-stone-600 text-sm line-clamp-2">${escapeHtml(p.excerpt)}</p>
+                </div>
+                <div class="md:col-span-3 flex md:justify-end items-center gap-3">
+                  <div class="flex gap-1.5">
+                    ${p.tags.slice(0, 2).map(t => `<span class="text-xs px-2 py-0.5 bg-stone-100 rounded-full text-stone-600">${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                  <span class="text-stone-400 group-hover:text-stone-900 group-hover:translate-x-1 transition-all">${Icon.arrow}</span>
+                </div>
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-20">
+        <div class="rounded-3xl bg-stone-900 text-stone-50 p-10 sm:p-16 relative overflow-hidden grain">
+          <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-brand-600/20 blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+          <div class="relative max-w-2xl">
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl mb-4">Let's build something<span class="italic text-brand-400"> great</span>.</h2>
+            <p class="text-stone-300 text-lg mb-8 max-w-lg">Have a project in mind? I'm currently accepting new clients for Q1 2026. Let's talk about how we can work together.</p>
+            <a href="#/contact" onclick="event.preventDefault();Router.navigate('/contact')" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full bg-stone-50 text-stone-900 text-sm">
+              Start a conversation
+              ${Icon.arrow}
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+/* ============================================================
+   PAGE: ABOUT
+   ============================================================ */
+function renderAbout() {
+  const profile = Store.getProfile();
+  const experiences = Store.getExperiences().slice(0, 3);
+
+  return `
+    <div class="animate-fade-in">
+      <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-20">
+        <div class="grid lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-5 stagger">
+            <div class="text-xs uppercase tracking-widest text-stone-500 mb-3">About</div>
+            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] mb-6">
+              A designer who<br/><span class="italic text-brand-600">codes</span><span class="text-brand-600">.</span>
+            </h1>
+            <div class="aspect-[4/5] rounded-3xl avatar-gradient overflow-hidden relative mb-6">
+              <div class="absolute inset-0 flex items-end justify-center pb-12">
+                <div class="text-center text-white">
+                  <div class="font-display text-9xl mb-2">${escapeHtml(profile.name.charAt(0))}</div>
+                  <div class="text-sm uppercase tracking-widest opacity-80">${escapeHtml(profile.title)}</div>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 text-sm text-stone-600">
+                <span class="text-stone-400">${Icon.location}</span>
+                ${escapeHtml(profile.location)}
+              </div>
+              <div class="flex items-center gap-3 text-sm text-stone-600">
+                <span class="text-stone-400">${Icon.mail}</span>
+                ${escapeHtml(profile.email)}
+              </div>
+              <div class="flex items-center gap-3 text-sm text-stone-600">
+                <span class="text-stone-400">${Icon.phone}</span>
+                ${escapeHtml(profile.phone)}
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 stagger">
+            <div class="prose-custom text-stone-700 text-lg leading-relaxed space-y-6 mb-12">
+              <p>${escapeHtml(profile.bio)}</p>
+              <p>My approach blends rigorous product thinking with a deep love for craft. I believe the best digital products feel inevitable — as if they couldn't have been designed any other way. Getting there requires equal parts empathy, systems thinking, and attention to the smallest details.</p>
+              <p>Before going independent, I spent time at <strong>Linear</strong>, <strong>Vercel</strong>, <strong>Figma</strong>, and <strong>Stripe</strong>, shipping products used by millions. I studied Visual Communication at the Royal College of Art in London.</p>
+              <p>When I'm not at my desk, you'll find me surfing the Portuguese coast, reading architecture monographs, or experimenting with generative art in my home studio.</p>
+            </div>
+
+            <div class="border-t border-stone-200 pt-10">
+              <h3 class="font-display text-3xl mb-6">What I care about<span class="text-brand-600">.</span></h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${[
+                  { title: 'Craft over speed', desc: 'The details are not the details. They make the product.' },
+                  { title: 'Systems thinking', desc: 'Great design scales. I build systems, not just screens.' },
+                  { title: 'Accessibility first', desc: 'If it doesn\'t work for everyone, it doesn\'t work.' },
+                  { title: 'Motion with meaning', desc: 'Animation should clarify, never decorate.' },
+                ].map(v => `
+                  <div class="p-5 rounded-2xl bg-stone-100/60 border border-stone-200/60">
+                    <h4 class="font-medium text-stone-900 mb-1">${v.title}</h4>
+                    <p class="text-sm text-stone-600">${v.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="border-t border-stone-200 pt-10 mt-10">
+              <h3 class="font-display text-3xl mb-6">Currently<span class="text-brand-600">.</span></h3>
+              <ul class="space-y-3 text-stone-700">
+                <li class="flex items-start gap-3"><span class="text-brand-600 mt-1">→</span> Leading design at a stealth AI startup</li>
+                <li class="flex items-start gap-3"><span class="text-brand-600 mt-1">→</span> Writing a book on design engineering</li>
+                <li class="flex items-start gap-3"><span class="text-brand-600 mt-1">→</span> Reading "The Timeless Way of Building" by Christopher Alexander</li>
+                <li class="flex items-start gap-3"><span class="text-brand-600 mt-1">→</span> Learning Portuguese (slowly but surely)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+/* ============================================================
+   PAGE: PROJECTS
+   ============================================================ */
+function renderProjects() {
+  const projects = Store.getProjects();
+  const categories = ['All', ...new Set(projects.map(p => p.category))];
+
+  return `
+    <div class="animate-fade-in">
+      <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-20">
+        <div class="mb-12 stagger">
+          <div class="text-xs uppercase tracking-widest text-stone-500 mb-3">Archive</div>
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] mb-4">
+            Projects<span class="text-brand-600">.</span>
+          </h1>
+          <p class="text-lg text-stone-600 max-w-xl">A curated collection of work spanning product design, engineering, and everything in between.</p>
+        </div>
+
+        <div id="project-filters" class="flex flex-wrap gap-2 mb-10">
+          ${categories.map((c, i) => `
+            <button onclick="filterProjects('${c}')" class="filter-btn tag-pill px-4 py-1.5 rounded-full text-sm ${i === 0 ? 'bg-stone-900 text-stone-50' : 'bg-stone-100 text-stone-700 hover:bg-stone-900 hover:text-stone-50'}" data-cat="${c}">
+              ${c}
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="projects-grid" class="grid md:grid-cols-2 gap-8">
+          ${projects.map((p, i) => `
+            <a href="#/projects/${p.slug}" onclick="event.preventDefault();Router.navigate('/projects/${p.slug}')" class="project-card group block card-hover" data-category="${p.category}">
+              <div class="aspect-[16/10] rounded-2xl overflow-hidden mb-5 relative bg-stone-100">
+                ${renderPlaceholderArt(p.gradient, p.title.charAt(0))}
+                <div class="overlay absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/20 flex items-center justify-center">
+                  <div class="w-14 h-14 rounded-full bg-stone-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    ${Icon.arrowUpRight}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start justify-between gap-4 mb-2">
+                <div>
+                  <div class="text-xs text-stone-500 mb-1">${escapeHtml(p.category)} · ${escapeHtml(p.year)}</div>
+                  <h2 class="font-display text-3xl group-hover:text-brand-600 transition-colors">${escapeHtml(p.title)}</h2>
+                </div>
+                <span class="text-stone-400 mt-2 group-hover:translate-x-1 group-hover:text-stone-900 transition-all">${Icon.arrow}</span>
+              </div>
+              <p class="text-stone-600 mb-4">${escapeHtml(p.description)}</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${p.tags.map(t => `<span class="text-xs px-2 py-0.5 bg-stone-100 rounded-full text-stone-600">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+window.filterProjects = function(category) {
+  $$('.filter-btn').forEach(btn => {
+    const isActive = btn.dataset.cat === category;
+    btn.className = `filter-btn tag-pill px-4 py-1.5 rounded-full text-sm ${isActive ? 'bg-stone-900 text-stone-50' : 'bg-stone-100 text-stone-700 hover:bg-stone-900 hover:text-stone-50'}`;
+  });
+  $$('#projects-grid .project-card').forEach(card => {
+    const show = category === 'All' || card.dataset.category === category;
+    card.style.display = show ? '' : 'none';
+  });
+};
+
+/* ============================================================
+   PAGE: PROJECT DETAIL
+   ============================================================ */
+function renderProjectDetail(params) {
+  const project = Store.getProject(params.slug);
+  if (!project) {
+    return `
+      <div class="max-w-3xl mx-auto px-6 py-32 text-center animate-fade-in">
+        <h1 class="font-display text-5xl mb-4">Project not found</h1>
+        <p class="text-stone-600 mb-8">The project you're looking for doesn't exist.</p>
+        <a href="#/projects" onclick="event.preventDefault();Router.navigate('/projects')" class="text-sm text-stone-600 hover:text-stone-900">← Back to projects</a>
+      </div>
+    `;
+  }
+
+  return `
+    <article class="animate-fade-in">
+      <section class="max-w-5xl mx-auto px-6 lg:px-10 pt-16 pb-20">
+        <a href="#/projects" onclick="event.preventDefault();Router.navigate('/projects')" class="inline-flex items-center gap-1 text-sm text-stone-500 hover:text-stone-900 mb-10">
+          ← All projects
+        </a>
+
+        <div class="mb-10 stagger">
+          <div class="flex flex-wrap gap-2 mb-4">
+            ${project.tags.map(t => `<span class="text-xs px-2.5 py-1 bg-stone-100 rounded-full text-stone-600">${escapeHtml(t)}</span>`).join('')}
+          </div>
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] mb-4">
+            ${escapeHtml(project.title)}<span class="text-brand-600">.</span>
+          </h1>
+          <p class="text-xl text-stone-600 leading-relaxed max-w-2xl">${escapeHtml(project.description)}</p>
+          <div class="flex items-center gap-6 mt-6 text-sm text-stone-500">
+            <span>${escapeHtml(project.category)}</span>
+            <span>·</span>
+            <span>${escapeHtml(project.year)}</span>
+          </div>
+        </div>
+
+        <div class="aspect-[16/9] rounded-3xl overflow-hidden mb-12 bg-stone-100">
+          ${renderPlaceholderArt(project.gradient, project.title.charAt(0))}
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-8 prose-custom text-stone-700 text-lg leading-relaxed whitespace-pre-wrap">
+            ${escapeHtml(project.longDescription || project.description)}
+          </div>
+          <aside class="lg:col-span-4 space-y-6">
+            <div class="p-5 rounded-2xl bg-stone-100/60 border border-stone-200/60">
+              <h4 class="text-xs uppercase tracking-widest text-stone-500 mb-3">Role</h4>
+              <p class="text-sm text-stone-900">Design & Engineering</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-stone-100/60 border border-stone-200/60">
+              <h4 class="text-xs uppercase tracking-widest text-stone-500 mb-3">Stack</h4>
+              <div class="flex flex-wrap gap-1.5">
+                ${project.tags.map(t => `<span class="text-xs px-2 py-0.5 bg-stone-50 border border-stone-200 rounded-full text-stone-700">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" class="btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-stone-900 text-stone-50 text-sm">Visit live site ${Icon.arrowUpRight}</a>` : ''}
+              ${project.repoUrl ? `<a href="${project.repoUrl}" target="_blank" class="btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-stone-300 text-sm hover:border-stone-900">View source ${Icon.arrowUpRight}</a>` : ''}
+            </div>
+          </aside>
+        </div>
+      </section>
+    </article>
+  `;
+}
+
+/* ============================================================
+   PAGE: BLOG
+   ============================================================ */
+function renderBlog() {
+  const posts = Store.getPosts();
+
+  return `
+    <div class="animate-fade-in">
+      <section class="max-w-4xl mx-auto px-6 lg:px-10 pt-16 pb-20">
+        <div class="mb-12 stagger">
+          <div class="text-xs uppercase tracking-widest text-stone-500 mb-3">Journal</div>
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] mb-4">
+            Writing<span class="text-brand-600">.</span>
+          </h1>
+          <p class="text-lg text-stone-600 max-w-xl">Notes on engineering, design, and the craft of building things for the web.</p>
+        </div>
+
+        <div class="space-y-0 divide-y divide-stone-200">
+          ${posts.map((p, i) => `
+            <a href="#/blog/${p.slug}" onclick="event.preventDefault();Router.navigate('/blog/${p.slug}')" class="group block py-8 animate-slide-up" style="animation-delay:${i * 80}ms;animation-fill-mode:backwards">
+              <div class="grid md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-3">
+                  <time class="text-sm text-stone-500">${formatDate(p.publishedAt)}</time>
+                  <div class="flex items-center gap-1 text-xs text-stone-400 mt-1">
+                    ${Icon.clock}
+                    <span>${p.readTime} min read</span>
+                  </div>
+                </div>
+                <div class="md:col-span-9">
+                  <div class="flex items-start justify-between gap-4">
+                    <h2 class="font-display text-3xl sm:text-4xl group-hover:text-brand-600 transition-colors">${escapeHtml(p.title)}</h2>
+                    <span class="text-stone-400 mt-2 group-hover:translate-x-1 group-hover:text-stone-900 transition-all flex-shrink-0">${Icon.arrow}</span>
+                  </div>
+                  <p class="text-stone-600 mt-2 mb-3">${escapeHtml(p.excerpt)}</p>
+                  <div class="flex gap-1.5">
+                    ${p.tags.map(t => `<span class="text-xs px-2 py-0.5 bg-stone-100 rounded-full text-stone-600">#${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+/* ============================================================
+   PAGE: POST DETAIL
+   ============================================================ */
+function renderPostDetail(params) {
+  const post = Store.getPost(params.slug);
+  if (!post) {
+    return `
+      <div class="max-w-3xl mx-auto px-6 py-32 text-center animate-fade-in">
+        <h1 class="font-display text-5xl mb-4">Post not found</h1>
+        <a href="#/blog" onclick="event.preventDefault();Router.navigate('/blog')" class="text-sm text-stone-600 hover:text-stone-900">← Back to blog</a>
+      </div>
+    `;
+  }
+
+  return `
+    <article class="animate-fade-in">
+      <section class="max-w-3xl mx-auto px-6 lg:px-10 pt-16 pb-20">
+        <a href="#/blog" onclick="event.preventDefault();Router.navigate('/blog')" class="inline-flex items-center gap-1 text-sm text-stone-500 hover:text-stone-900 mb-10">
+          ← All posts
+        </a>
+
+        <header class="mb-10 stagger">
+          <div class="flex items-center gap-4 text-sm text-stone-500 mb-4">
+            <time>${formatDateLong(post.publishedAt)}</time>
+            <span>·</span>
+            <span class="flex items-center gap-1">${Icon.clock} ${post.readTime} min read</span>
+          </div>
+          <h1 class="font-display text-5xl sm:text-6xl leading-[0.95] mb-6">
+            ${escapeHtml(post.title)}<span class="text-brand-600">.</span>
+          </h1>
+          <p class="text-xl text-stone-600 leading-relaxed">${escapeHtml(post.excerpt)}</p>
+          <div class="flex gap-2 mt-6">
+            ${post.tags.map(t => `<span class="text-xs px-2.5 py-1 bg-stone-100 rounded-full text-stone-600">#${escapeHtml(t)}</span>`).join('')}
+          </div>
+        </header>
+
+        <div class="aspect-[16/9] rounded-3xl overflow-hidden mb-12 bg-gradient-to-br ${post.coverGradient}">
+          <div class="w-full h-full flex items-center justify-center">
+            <span class="font-display text-9xl text-white/60">${escapeHtml(post.title.charAt(0))}</span>
+          </div>
+        </div>
+
+        <div class="prose-custom text-stone-700 text-lg leading-relaxed whitespace-pre-wrap">
+          ${escapeHtml(post.content)}
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-stone-200">
+          <a href="#/blog" onclick="event.preventDefault();Router.navigate('/blog')" class="inline-flex items-center gap-1 text-sm text-stone-600 hover:text-stone-900">
+            ← Back to all posts
+          </a>
+        </div>
+      </section>
+    </article>
+  `;
+}
+
+/* ============================================================
+   PAGE: SKILLS
+   ============================================================ */
+function renderSkills() {
+  const skills = Store.getSkills();
+
+  return `
+    <div class="animate-fade-in">
+      <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-20">
+        <div class="mb-16 stagger">
+          <div class="text-xs uppercase tracking-widest text-stone-500 mb-3">Expertise</div>
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] mb-4">
+            Skills & tools<span class="text-brand-600">.</span>
+          </h1>
+          <p class="text-lg text-stone-600 max-w-xl">A decade of building has given me a broad toolkit. Here's what I reach for most.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10">
+          ${skills.map((cat, ci) => `
+            <div class="stagger">
+              <h3 class="font-display text-3xl mb-6">${escapeHtml(cat.category)}<span class="text-brand-600">.</span></h3>
+              <div class="space-y-5">
+                ${cat.items.map((skill, si) => `
+                  <div>
+                    <div class="flex justify-between items-baseline mb-2">
+                      <span class="text-sm font-medium text-stone-900">${escapeHtml(skill.name)}</span>
+                      <span class="text-xs text-stone-500">${skill.level}%</span>
+                    </div>
+                    <div class="h-1 bg-stone-200 rounded-full overflow-hidden">
+                      <div class="skill-bar h-full bg-stone-900 rounded-full" style="width:0%" data-level="${skill.level}"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="mt-20 pt-12 border-t border-stone-200">
+          <h3 class="font-display text-3xl mb-8">Also fluent in<span class="text-brand-600">.</span></h3>
+          <div class="flex flex-wrap gap-2">
+            ${['Git', 'Docker', 'CI/CD', 'Agile', 'User Research', 'Workshop Facilitation', 'Technical Writing', 'Public Speaking', 'Mentoring', 'Framer', 'Blender', 'After Effects', 'Notion', 'Linear'].map(t => `
+              <span class="px-4 py-2 rounded-full bg-stone-100 text-sm text-stone-700 hover:bg-stone-900 hover:text-stone-50 transition-colors cursor-default">${escapeHtml(t)}</span>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+/* Animate skill bars on view */
+function animateSkillBars() {
+  setTimeout(() => {
+    $$('.skill-bar').forEach(bar => {
+      bar.style.width = bar.dataset.level + '%';
+    });
+  }, 200);
+}
+
+/* ============================================================
+   PAGE: EXPERIENCES
+   ============================================================ */
+function renderExperiences() {
+  const experiences = Store.getExperiences();
+
+  return `
+    <div class="animate-fade-in">
+      <section class="max-w-4xl mx-auto px-6 lg:px-10 pt-16 pb-20">
+        <div class="mb-16 stagger">
+          <div class="text-xs uppercase tracking-widest text-stone-500 mb-3">Career</div>
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] mb-4">
+            Experience<span class="text-brand-600">.</span>
+          </h1>
+          <p class="text-lg text-stone-600 max-w-xl">Eight years of building products at companies I admire, with people I respect.</p>
+        </div>
+
+        <div class="relative border-l-2 border-stone-200 pl-8 space-y-12">
+          ${experiences.map((exp, i) => `
+            <div class="timeline-dot relative animate-slide-up" style="animation-delay:${i * 100}ms;animation-fill-mode:backwards">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                <h3 class="font-display text-2xl sm:text-3xl">${escapeHtml(exp.role)}</h3>
+                <span class="text-sm text-stone-500">${escapeHtml(exp.period)}</span>
+              </div>
+              <div class="flex items-center gap-2 text-stone-600 mb-3">
+                <span class="font-medium">${escapeHtml(exp.company)}</span>
+                <span>·</span>
+                <span class="text-sm">${escapeHtml(exp.location)}</span>
+              </div>
+              <p class="text-stone-700 mb-3 leading-relaxed">${escapeHtml(exp.description)}</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${exp.tags.map(t => `<span class="text-xs px-2 py-0.5 bg-stone-100 rounded-full text-stone-600">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="mt-20 p-8 rounded-3xl bg-stone-100/60 border border-stone-200/60">
+          <h3 class="font-display text-2xl mb-2">Want the full story?</h3>
+          <p class="text-stone-600 mb-4">Download my resume for a detailed look at my career, education, and achievements.</p>
+          <a href="#" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-stone-900 text-stone-50 text-sm">
+            Download Resume
+            ${Icon.arrow}
+          </a>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+/* ============================================================
+   PAGE: CONTACT
+   ============================================================ */
+function renderContact() {
+  const profile = Store.getProfile();
+
+  return `
+    <div class="animate-fade-in">
+      <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-20">
+        <div class="grid lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-5 stagger">
+            <div class="text-xs uppercase tracking-widest text-stone-500 mb-3">Contact</div>
+            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] mb-6">
+              Let's talk<span class="text-brand-600">.</span>
+            </h1>
+            <p class="text-lg text-stone-600 mb-10 leading-relaxed">
+              Have a project in mind, a question, or just want to say hello? I'd love to hear from you. I typically respond within 24 hours.
+            </p>
+
+            <div class="space-y-5 mb-10">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-stone-600 flex-shrink-0">${Icon.mail}</div>
+                <div>
+                  <div class="text-xs uppercase tracking-widest text-stone-500 mb-1">Email</div>
+                  <a href="mailto:${profile.email}" class="text-stone-900 hover:text-brand-600">${escapeHtml(profile.email)}</a>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-stone-600 flex-shrink-0">${Icon.phone}</div>
+                <div>
+                  <div class="text-xs uppercase tracking-widest text-stone-500 mb-1">Phone</div>
+                  <a href="tel:${profile.phone}" class="text-stone-900 hover:text-brand-600">${escapeHtml(profile.phone)}</a>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-stone-600 flex-shrink-0">${Icon.location}</div>
+                <div>
+                  <div class="text-xs uppercase tracking-widest text-stone-500 mb-1">Location</div>
+                  <div class="text-stone-900">${escapeHtml(profile.location)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs uppercase tracking-widest text-stone-500 mb-3">Elsewhere</div>
+              <div class="flex gap-2">
+                ${profile.github ? `<a href="${profile.github}" target="_blank" class="w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-900 hover:text-stone-50 flex items-center justify-center text-stone-600 transition-colors">${Icon.github}</a>` : ''}
+                ${profile.linkedin ? `<a href="${profile.linkedin}" target="_blank" class="w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-900 hover:text-stone-50 flex items-center justify-center text-stone-600 transition-colors">${Icon.linkedin}</a>` : ''}
+                ${profile.twitter ? `<a href="${profile.twitter}" target="_blank" class="w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-900 hover:text-stone-50 flex items-center justify-center text-stone-600 transition-colors">${Icon.twitter}</a>` : ''}
+                ${profile.dribbble ? `<a href="${profile.dribbble}" target="_blank" class="w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-900 hover:text-stone-50 flex items-center justify-center text-stone-600 transition-colors">${Icon.dribbble}</a>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 stagger">
+            <form id="contact-form" class="p-8 sm:p-10 rounded-3xl bg-white border border-stone-200 shadow-sm">
+              <h3 class="font-display text-3xl mb-6">Send a message</h3>
+              <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Name</label>
+                  <input type="text" name="name" required class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" placeholder="Your name" />
+                </div>
+                <div>
+                  <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Email</label>
+                  <input type="email" name="email" required class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" placeholder="you@example.com" />
+                </div>
+              </div>
+              <div class="mb-4">
+                <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Subject</label>
+                <input type="text" name="subject" required class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" placeholder="What's this about?" />
+              </div>
+              <div class="mb-4">
+                <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Project type</label>
+                <select name="type" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none">
+                  <option>Product Design</option>
+                  <option>Design Engineering</option>
+                  <option>Design System</option>
+                  <option>Consulting</option>
+                  <option>Speaking</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="mb-6">
+                <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Message</label>
+                <textarea name="message" required rows="5" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none resize-none" placeholder="Tell me about your project..."></textarea>
+              </div>
+              <button type="submit" class="btn-primary w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-stone-900 text-stone-50 text-sm">
+                Send message
+                ${Icon.arrow}
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+window.handleContactSubmit = function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = Object.fromEntries(new FormData(form));
+  Store.addMessage(data);
+  toast('Message sent! I\'ll get back to you soon.', 'success');
+  form.reset();
+};
+
+/* ============================================================
+   PAGE: USER LOGIN
+   ============================================================ */
+function renderLogin() {
+  if (Session.isUser()) {
+    const u = Session.current();
+    setTimeout(() => Router.navigate(u.role === 'admin' ? '/admin-dashboard' : '/user-dashboard'), 0);
+    return `<div class="max-w-md mx-auto px-6 py-32 text-center">Redirecting...</div>`;
+  }
+
+  return `
+    <div class="animate-fade-in min-h-[70vh] flex items-center">
+      <div class="max-w-md mx-auto px-6 py-20 w-full">
+        <div class="text-center mb-10">
+          <div class="inline-flex w-14 h-14 rounded-2xl bg-stone-900 text-stone-50 items-center justify-center font-display text-2xl mb-4">A</div>
+          <h1 class="font-display text-4xl mb-2">Welcome back<span class="text-brand-600">.</span></h1>
+          <p class="text-stone-600 text-sm">Sign in to access your dashboard</p>
+        </div>
+
+        <form id="login-form" class="space-y-4 p-8 rounded-3xl bg-white border border-stone-200 shadow-sm">
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Username</label>
+            <input type="text" name="username" required autocomplete="username" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" placeholder="Enter your username" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Password</label>
+            <input type="password" name="password" required autocomplete="current-password" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" placeholder="Enter your password" />
+          </div>
+          <div id="login-error" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
+          <button type="submit" class="btn-primary w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-stone-900 text-stone-50 text-sm">
+            Sign in
+          </button>
+        </form>
+
+        <div class="mt-6 p-4 rounded-xl bg-stone-100 text-xs text-stone-600">
+          <div class="font-medium mb-2 text-stone-900">Demo credentials:</div>
+          <div class="space-y-1">
+            <div><strong>Admin:</strong> admin / admin123</div>
+            <div><strong>User:</strong> user / user123</div>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center text-sm text-stone-500">
+          Are you an admin?
+          <a href="#/admin-login" onclick="event.preventDefault();Router.navigate('/admin-login')" class="text-stone-900 hover:text-brand-600 underline underline-offset-2">Admin login</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+window.handleLogin = function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = Object.fromEntries(new FormData(form));
+  const user = Store.authenticate(data.username, data.password);
+  const errEl = $('#login-error');
+  if (!user) {
+    errEl.textContent = 'Invalid username or password';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  Session.set(user);
+  toast(`Welcome back, ${user.name}!`, 'success');
+  Router.navigate(user.role === 'admin' ? '/admin-dashboard' : '/user-dashboard');
+};
+
+/* ============================================================
+   PAGE: ADMIN LOGIN
+   ============================================================ */
+function renderAdminLogin() {
+  if (Session.isAdmin()) {
+    setTimeout(() => Router.navigate('/admin-dashboard'), 0);
+    return `<div class="max-w-md mx-auto px-6 py-32 text-center">Redirecting...</div>`;
+  }
+
+  return `
+    <div class="animate-fade-in min-h-[70vh] flex items-center">
+      <div class="max-w-md mx-auto px-6 py-20 w-full">
+        <div class="text-center mb-10">
+          <div class="inline-flex w-14 h-14 rounded-2xl bg-stone-900 text-stone-50 items-center justify-center mb-4">
+            ${Icon.settings}
+          </div>
+          <h1 class="font-display text-4xl mb-2">Admin access<span class="text-brand-600">.</span></h1>
+          <p class="text-stone-600 text-sm">Restricted area. Administrator credentials required.</p>
+        </div>
+
+        <form id="admin-login-form" class="space-y-4 p-8 rounded-3xl bg-white border border-stone-200 shadow-sm">
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Admin username</label>
+            <input type="text" name="username" required class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" placeholder="admin" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Password</label>
+            <input type="password" name="password" required class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" placeholder="••••••••" />
+          </div>
+          <div id="admin-login-error" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
+          <button type="submit" class="btn-primary w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-stone-900 text-stone-50 text-sm">
+            ${Icon.settings}
+            <span>Access dashboard</span>
+          </button>
+        </form>
+
+        <div class="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+          <div class="font-medium mb-1">Demo admin credentials:</div>
+          <div><strong>Username:</strong> admin · <strong>Password:</strong> admin123</div>
+        </div>
+
+        <div class="mt-6 text-center text-sm text-stone-500">
+          Regular user?
+          <a href="#/login" onclick="event.preventDefault();Router.navigate('/login')" class="text-stone-900 hover:text-brand-600 underline underline-offset-2">User login</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+window.handleAdminLogin = function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = Object.fromEntries(new FormData(form));
+  const user = Store.authenticate(data.username, data.password);
+  const errEl = $('#admin-login-error');
+  if (!user || user.role !== 'admin') {
+    errEl.textContent = 'Invalid admin credentials';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  Session.set(user);
+  toast('Welcome, administrator.', 'success');
+  Router.navigate('/admin-dashboard');
+};
+
+/* ============================================================
+   PAGE: USER DASHBOARD
+   ============================================================ */
+function renderUserDashboard() {
+  if (!Session.isUser()) {
+    setTimeout(() => Router.navigate('/login'), 0);
+    return '';
+  }
+  const user = Session.current();
+  const profile = Store.getProfile();
+
+  return `
+    <div class="animate-fade-in">
+      <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-20">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+          <div>
+            <div class="text-xs uppercase tracking-widest text-stone-500 mb-2">Dashboard</div>
+            <h1 class="font-display text-4xl sm:text-5xl">Welcome, ${escapeHtml(user.name.split(' ')[0])}<span class="text-brand-600">.</span></h1>
+          </div>
+          <button onclick="handleLogout()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone-300 text-sm hover:border-stone-900">
+            ${Icon.logout}
+            <span>Sign out</span>
+          </button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Sidebar -->
+          <aside class="lg:col-span-3">
+            <div class="p-6 rounded-2xl bg-white border border-stone-200 sticky top-24">
+              <div class="flex items-center gap-3 mb-6 pb-6 border-b border-stone-200">
+                <div class="w-12 h-12 rounded-full avatar-gradient flex items-center justify-center text-stone-50 font-display text-xl">
+                  ${escapeHtml(user.name.charAt(0).toUpperCase())}
+                </div>
+                <div>
+                  <div class="font-medium text-sm">${escapeHtml(user.name)}</div>
+                  <div class="text-xs text-stone-500 capitalize">${escapeHtml(user.role)}</div>
+                </div>
+              </div>
+              <nav class="space-y-1">
+                ${[
+                  { id: 'overview', label: 'Overview', icon: Icon.sparkle },
+                  { id: 'profile-view', label: 'My Profile', icon: Icon.user },
+                  { id: 'saved', label: 'Saved Items', icon: Icon.folder },
+                  { id: 'activity', label: 'Activity', icon: Icon.clock },
+                ].map(item => `
+                  <button onclick="switchUserTab('${item.id}')" class="user-tab w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-stone-600 hover:bg-stone-100 ${item.id === 'overview' ? 'bg-stone-100 text-stone-900 font-medium' : ''}" data-tab="${item.id}">
+                    <span class="text-stone-400">${item.icon}</span>
+                    ${item.label}
+                  </button>
+                `).join('')}
+              </nav>
+            </div>
+          </aside>
+
+          <!-- Main content -->
+          <main class="lg:col-span-9">
+            <div id="user-tab-content">
+              ${renderUserOverview()}
+            </div>
+          </main>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function renderUserOverview() {
+  const profile = Store.getProfile();
+  const projects = Store.getProjects();
+  const posts = Store.getPosts();
+
+  return `
+    <div class="space-y-6">
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-white border border-stone-200">
+          <div class="text-xs uppercase tracking-widest text-stone-500 mb-2">Projects</div>
+          <div class="font-display text-4xl">${projects.length}</div>
+          <div class="text-xs text-stone-500 mt-1">in portfolio</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-stone-200">
+          <div class="text-xs uppercase tracking-widest text-stone-500 mb-2">Posts</div>
+          <div class="font-display text-4xl">${posts.length}</div>
+          <div class="text-xs text-stone-500 mt-1">published</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-stone-200">
+          <div class="text-xs uppercase tracking-widest text-stone-500 mb-2">Status</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="w-2 h-2 rounded-full ${profile.available ? 'bg-emerald-500' : 'bg-stone-400'}"></span>
+            <span class="text-sm">${profile.available ? 'Available' : 'Unavailable'}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white border border-stone-200">
+        <h3 class="font-display text-2xl mb-4">Your Profile</h3>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+          <div><span class="text-stone-500">Name:</span> <span class="font-medium">${escapeHtml(profile.name)}</span></div>
+          <div><span class="text-stone-500">Title:</span> <span class="font-medium">${escapeHtml(profile.title)}</span></div>
+          <div><span class="text-stone-500">Email:</span> <span class="font-medium">${escapeHtml(profile.email)}</span></div>
+          <div><span class="text-stone-500">Location:</span> <span class="font-medium">${escapeHtml(profile.location)}</span></div>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-stone-100/60 border border-stone-200/60">
+        <h3 class="font-display text-2xl mb-2">Note</h3>
+        <p class="text-stone-600 text-sm">You have view-only access to the portfolio content. Contact an administrator to request editing permissions.</p>
+      </div>
+    </div>
+  `;
+}
+
+window.switchUserTab = function(tab) {
+  $$('.user-tab').forEach(b => {
+    const isActive = b.dataset.tab === tab;
+    b.className = `user-tab w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm ${isActive ? 'bg-stone-100 text-stone-900 font-medium' : 'text-stone-600 hover:bg-stone-100'}`;
+  });
+  const content = $('#user-tab-content');
+  if (tab === 'overview') content.innerHTML = renderUserOverview();
+  else if (tab === 'profile-view') content.innerHTML = renderUserProfileView();
+  else if (tab === 'saved') content.innerHTML = renderUserSaved();
+  else if (tab === 'activity') content.innerHTML = renderUserActivity();
+};
+
+function renderUserProfileView() {
+  const profile = Store.getProfile();
+  return `
+    <div class="p-6 rounded-2xl bg-white border border-stone-200">
+      <h3 class="font-display text-2xl mb-6">Profile Information</h3>
+      <div class="space-y-4 text-sm">
+        ${Object.entries({
+          'Name': profile.name,
+          'Title': profile.title,
+          'Email': profile.email,
+          'Phone': profile.phone,
+          'Location': profile.location,
+          'Bio': profile.bio,
+          'GitHub': profile.github,
+          'LinkedIn': profile.linkedin,
+          'Twitter': profile.twitter,
+        }).map(([k, v]) => `
+          <div class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4 py-3 border-b border-stone-100 last:border-0">
+            <div class="text-stone-500 sm:w-32 flex-shrink-0">${k}</div>
+            <div class="text-stone-900 flex-1">${escapeHtml(v)}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderUserSaved() {
+  const projects = Store.getProjects().slice(0, 3);
+  return `
+    <div class="p-6 rounded-2xl bg-white border border-stone-200">
+      <h3 class="font-display text-2xl mb-6">Saved Projects</h3>
+      <div class="space-y-3">
+        ${projects.map(p => `
+          <a href="#/projects/${p.slug}" onclick="event.preventDefault();Router.navigate('/projects/${p.slug}')" class="flex items-center gap-4 p-3 rounded-xl hover:bg-stone-50 transition-colors">
+            <div class="w-12 h-12 rounded-lg bg-gradient-to-br ${p.gradient} flex-shrink-0 flex items-center justify-center text-stone-50 font-display text-lg">
+              ${escapeHtml(p.title.charAt(0))}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-medium text-sm">${escapeHtml(p.title)}</div>
+              <div class="text-xs text-stone-500 truncate">${escapeHtml(p.description)}</div>
+            </div>
+            <span class="text-stone-400">${Icon.arrow}</span>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderUserActivity() {
+  return `
+    <div class="p-6 rounded-2xl bg-white border border-stone-200">
+      <h3 class="font-display text-2xl mb-6">Recent Activity</h3>
+      <div class="space-y-4 text-sm">
+        ${[
+          { action: 'Viewed project', target: 'Nebula Analytics', time: '2 minutes ago' },
+          { action: 'Read post', target: 'Building a Monorepo', time: '1 hour ago' },
+          { action: 'Signed in', target: '', time: '1 hour ago' },
+          { action: 'Visited', target: 'Contact page', time: 'Yesterday' },
+        ].map(a => `
+          <div class="flex items-start gap-3 pb-4 border-b border-stone-100 last:border-0">
+            <div class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-stone-500 flex-shrink-0">${Icon.clock}</div>
+            <div class="flex-1">
+              <div class="text-stone-900">${a.action} ${a.target ? `<span class="font-medium">${escapeHtml(a.target)}</span>` : ''}</div>
+              <div class="text-xs text-stone-500">${a.time}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   PAGE: ADMIN DASHBOARD
+   ============================================================ */
+function renderAdminDashboard() {
+  if (!Session.isAdmin()) {
+    setTimeout(() => Router.navigate('/admin-login'), 0);
+    return '';
+  }
+
+  return `
+    <div class="animate-fade-in">
+      <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-20">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+          <div>
+            <div class="text-xs uppercase tracking-widest text-stone-500 mb-2">Admin</div>
+            <h1 class="font-display text-4xl sm:text-5xl">Dashboard<span class="text-brand-600">.</span></h1>
+          </div>
+          <div class="flex gap-2">
+            <a href="#/" onclick="event.preventDefault();Router.navigate('/')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone-300 text-sm hover:border-stone-900">
+              View site ${Icon.arrowUpRight}
+            </a>
+            <button onclick="handleLogout()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone-300 text-sm hover:border-stone-900">
+              ${Icon.logout}
+              <span>Sign out</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Sidebar -->
+          <aside class="lg:col-span-3">
+            <div class="p-6 rounded-2xl bg-white border border-stone-200 sticky top-24">
+              <div class="flex items-center gap-3 mb-6 pb-6 border-b border-stone-200">
+                <div class="w-12 h-12 rounded-full avatar-gradient flex items-center justify-center text-stone-50 font-display text-xl">
+                  A
+                </div>
+                <div>
+                  <div class="font-medium text-sm">Administrator</div>
+                  <div class="text-xs text-stone-500">Full access</div>
+                </div>
+              </div>
+              <nav class="space-y-1">
+                ${[
+                  { id: 'overview', label: 'Overview', icon: Icon.sparkle },
+                  { id: 'profile', label: 'Profile', icon: Icon.user },
+                  { id: 'projects', label: 'Projects', icon: Icon.folder, count: Store.getProjects().length },
+                  { id: 'posts', label: 'Posts', icon: Icon.file, count: Store.getPosts().length },
+                  { id: 'skills', label: 'Skills', icon: Icon.sparkle },
+                  { id: 'experiences', label: 'Experiences', icon: Icon.briefcase, count: Store.getExperiences().length },
+                  { id: 'messages', label: 'Messages', icon: Icon.inbox, count: Store.getMessages().filter(m => !m.read).length },
+                  { id: 'users', label: 'Users', icon: Icon.user, count: Store.getUsers().length },
+                ].map(item => `
+                  <button onclick="switchAdminTab('${item.id}')" class="admin-tab w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-stone-600 hover:bg-stone-100 ${item.id === 'overview' ? 'bg-stone-100 text-stone-900 font-medium' : ''}" data-tab="${item.id}">
+                    <span class="flex items-center gap-3">
+                      <span class="text-stone-400">${item.icon}</span>
+                      ${item.label}
+                    </span>
+                    ${item.count !== undefined ? `<span class="text-xs px-1.5 py-0.5 rounded-full bg-stone-200 text-stone-600">${item.count}</span>` : ''}
+                  </button>
+                `).join('')}
+              </nav>
+              <div class="mt-6 pt-6 border-t border-stone-200">
+                <button onclick="handleResetData()" class="w-full text-xs text-stone-500 hover:text-red-600 text-left px-3 py-1">
+                  Reset all data
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main content -->
+          <main class="lg:col-span-9">
+            <div id="admin-tab-content">
+              ${renderAdminOverview()}
+            </div>
+          </main>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+window.switchAdminTab = function(tab) {
+  $$('.admin-tab').forEach(b => {
+    const isActive = b.dataset.tab === tab;
+    b.className = `admin-tab w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm ${isActive ? 'bg-stone-100 text-stone-900 font-medium' : 'text-stone-600 hover:bg-stone-100'}`;
+  });
+  const content = $('#admin-tab-content');
+  const renderers = {
+    overview: renderAdminOverview,
+    profile: renderAdminProfile,
+    projects: renderAdminProjects,
+    posts: renderAdminPosts,
+    skills: renderAdminSkills,
+    experiences: renderAdminExperiences,
+    messages: renderAdminMessages,
+    users: renderAdminUsers,
+  };
+  content.innerHTML = renderers[tab]();
+  if (tab === 'skills') animateSkillBars();
+};
+
+function renderAdminOverview() {
+  const profile = Store.getProfile();
+  const projects = Store.getProjects();
+  const posts = Store.getPosts();
+  const messages = Store.getMessages();
+  const unread = messages.filter(m => !m.read).length;
+
+  return `
+    <div class="space-y-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        ${[
+          { label: 'Projects', value: projects.length, color: 'bg-brand-50 text-brand-700' },
+          { label: 'Posts', value: posts.length, color: 'bg-emerald-50 text-emerald-700' },
+          { label: 'Messages', value: messages.length, sub: `${unread} unread`, color: 'bg-sky-50 text-sky-700' },
+          { label: 'Experiences', value: Store.getExperiences().length, color: 'bg-violet-50 text-violet-700' },
+        ].map(s => `
+          <div class="p-5 rounded-2xl bg-white border border-stone-200">
+            <div class="text-xs uppercase tracking-widest text-stone-500 mb-2">${s.label}</div>
+            <div class="font-display text-4xl">${s.value}</div>
+            ${s.sub ? `<div class="text-xs text-stone-500 mt-1">${s.sub}</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-white border border-stone-200">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display text-xl">Recent messages</h3>
+            <button onclick="switchAdminTab('messages')" class="text-xs text-stone-500 hover:text-stone-900">View all →</button>
+          </div>
+          ${messages.length === 0 ? `
+            <p class="text-sm text-stone-500 py-6 text-center">No messages yet</p>
+          ` : messages.slice(0, 3).map(m => `
+            <div class="py-3 border-b border-stone-100 last:border-0">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-sm font-medium">${escapeHtml(m.name)}</span>
+                <span class="text-xs text-stone-500">${formatDate(m.createdAt)}</span>
+              </div>
+              <div class="text-xs text-stone-600 truncate">${escapeHtml(m.subject)}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-stone-200">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display text-xl">Recent projects</h3>
+            <button onclick="switchAdminTab('projects')" class="text-xs text-stone-500 hover:text-stone-900">View all →</button>
+          </div>
+          ${projects.slice(0, 3).map(p => `
+            <div class="flex items-center gap-3 py-3 border-b border-stone-100 last:border-0">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br ${p.gradient} flex-shrink-0 flex items-center justify-center text-stone-50 font-display">
+                ${escapeHtml(p.title.charAt(0))}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-sm font-medium truncate">${escapeHtml(p.title)}</div>
+                <div class="text-xs text-stone-500">${escapeHtml(p.category)} · ${escapeHtml(p.year)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-stone-900 text-stone-50 grain relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 rounded-full bg-brand-600/20 blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="relative">
+          <h3 class="font-display text-2xl mb-2">Quick actions</h3>
+          <p class="text-stone-300 text-sm mb-4">Manage your portfolio content from the sidebar.</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchAdminTab('projects');setTimeout(()=>openProjectForm(),100)" class="px-4 py-2 rounded-full bg-stone-50 text-stone-900 text-sm hover:bg-brand-500 hover:text-stone-50 transition-colors">
+              + New project
+            </button>
+            <button onclick="switchAdminTab('posts');setTimeout(()=>openPostForm(),100)" class="px-4 py-2 rounded-full bg-stone-50 text-stone-900 text-sm hover:bg-brand-500 hover:text-stone-50 transition-colors">
+              + New post
+            </button>
+            <button onclick="switchAdminTab('profile')" class="px-4 py-2 rounded-full bg-stone-50 text-stone-900 text-sm hover:bg-brand-500 hover:text-stone-50 transition-colors">
+              Edit profile
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ----- Admin Profile ----- */
+function renderAdminProfile() {
+  const p = Store.getProfile();
+  return `
+    <div class="p-6 sm:p-8 rounded-2xl bg-white border border-stone-200">
+      <h3 class="font-display text-2xl mb-6">Profile Settings</h3>
+      <form id="profile-form" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          ${[
+            { key: 'name', label: 'Name' },
+            { key: 'title', label: 'Title' },
+            { key: 'email', label: 'Email' },
+            { key: 'phone', label: 'Phone' },
+            { key: 'location', label: 'Location' },
+            { key: 'github', label: 'GitHub URL' },
+            { key: 'linkedin', label: 'LinkedIn URL' },
+            { key: 'twitter', label: 'Twitter URL' },
+            { key: 'dribbble', label: 'Dribbble URL' },
+            { key: 'resumeUrl', label: 'Resume URL' },
+          ].map(f => `
+            <div>
+              <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">${f.label}</label>
+              <input type="text" name="${f.key}" value="${escapeHtml(p[f.key] || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+            </div>
+          `).join('')}
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Bio</label>
+          <textarea name="bio" rows="4" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none resize-none">${escapeHtml(p.bio)}</textarea>
+        </div>
+        <label class="flex items-center gap-2 text-sm">
+          <input type="checkbox" name="available" ${p.available ? 'checked' : ''} class="rounded" />
+          Available for new projects
+        </label>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="btn-primary px-5 py-2.5 rounded-full bg-stone-900 text-stone-50 text-sm">Save profile</button>
+        </div>
+      </form>
+    </div>
+  `;
+}
+
+window.handleProfileSave = function(e) {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  data.available = e.target.available.checked;
+  Store.updateProfile(data);
+  toast('Profile updated', 'success');
+};
+
+/* ----- Admin Projects ----- */
+function renderAdminProjects() {
+  const projects = Store.getProjects();
+  return `
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">Projects</h3>
+        <button onclick="openProjectForm()" class="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-900 text-stone-50 text-sm">
+          ${Icon.plus}
+          <span>New project</span>
+        </button>
+      </div>
+      <div class="rounded-2xl bg-white border border-stone-200 overflow-hidden">
+        ${projects.length === 0 ? `
+          <div class="p-12 text-center text-stone-500 text-sm">No projects yet</div>
+        ` : projects.map(p => `
+          <div class="flex items-center gap-4 p-4 border-b border-stone-100 last:border-0 hover:bg-stone-50">
+            <div class="w-12 h-12 rounded-lg bg-gradient-to-br ${p.gradient} flex-shrink-0 flex items-center justify-center text-stone-50 font-display text-lg">
+              ${escapeHtml(p.title.charAt(0))}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-medium text-sm">${escapeHtml(p.title)}</span>
+                ${p.featured ? '<span class="text-xs px-1.5 py-0.5 rounded-full bg-brand-100 text-brand-700">Featured</span>' : ''}
+              </div>
+              <div class="text-xs text-stone-500 truncate">${escapeHtml(p.description)}</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="openProjectForm('${p.id}')" class="p-2 rounded-lg hover:bg-stone-100 text-stone-600" title="Edit">${Icon.edit}</button>
+              <button onclick="deleteProject('${p.id}')" class="p-2 rounded-lg hover:bg-red-50 text-stone-600 hover:text-red-600" title="Delete">${Icon.trash}</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+window.openProjectForm = function(id) {
+  const project = id ? Store.getProjects().find(p => p.id === id) : null;
+  openModal(`
+    <form id="project-form" class="p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">${project ? 'Edit' : 'New'} project</h3>
+        <button type="button" onclick="closeModal()" class="p-2 rounded-lg hover:bg-stone-100">${Icon.close}</button>
+      </div>
+      <div class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Title</label>
+            <input type="text" name="title" required value="${escapeHtml(project?.title || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Slug</label>
+            <input type="text" name="slug" value="${escapeHtml(project?.slug || '')}" placeholder="auto-generated" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Category</label>
+            <input type="text" name="category" required value="${escapeHtml(project?.category || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Year</label>
+            <input type="text" name="year" required value="${escapeHtml(project?.year || new Date().getFullYear())}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Description</label>
+          <input type="text" name="description" required value="${escapeHtml(project?.description || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Long description</label>
+          <textarea name="longDescription" rows="4" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none resize-none">${escapeHtml(project?.longDescription || '')}</textarea>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Tags (comma-separated)</label>
+            <input type="text" name="tags" value="${escapeHtml((project?.tags || []).join(', '))}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Gradient</label>
+            <select name="gradient" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none">
+              ${['from-amber-200 via-orange-300 to-rose-300','from-stone-200 via-stone-300 to-stone-400','from-teal-200 via-emerald-300 to-cyan-300','from-violet-200 via-purple-300 to-fuchsia-300','from-sky-200 via-blue-300 to-indigo-300','from-rose-200 via-pink-300 to-red-300'].map(g => `
+                <option value="${g}" ${project?.gradient === g ? 'selected' : ''}>${g}</option>
+              `).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Live URL</label>
+            <input type="text" name="liveUrl" value="${escapeHtml(project?.liveUrl || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Repo URL</label>
+            <input type="text" name="repoUrl" value="${escapeHtml(project?.repoUrl || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+        </div>
+        <label class="flex items-center gap-2 text-sm">
+          <input type="checkbox" name="featured" ${project?.featured ? 'checked' : ''} />
+          Featured on homepage
+        </label>
+      </div>
+      <div class="flex gap-2 mt-6 pt-6 border-t border-stone-200">
+        <button type="submit" class="btn-primary px-5 py-2.5 rounded-full bg-stone-900 text-stone-50 text-sm">${project ? 'Update' : 'Create'} project</button>
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full border border-stone-300 text-sm hover:border-stone-900">Cancel</button>
+      </div>
+    </form>
+  `);
+  $('#project-form').onsubmit = function(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    data.tags = data.tags.split(',').map(t => t.trim()).filter(Boolean);
+    data.featured = e.target.featured.checked;
+    if (!data.slug) data.slug = slugify(data.title);
+    if (project) {
+      Store.updateProject(project.id, data);
+      toast('Project updated', 'success');
+    } else {
+      Store.addProject(data);
+      toast('Project created', 'success');
+    }
+    closeModal();
+    switchAdminTab('projects');
+  };
+};
+
+window.deleteProject = function(id) {
+  if (!confirm('Delete this project?')) return;
+  Store.deleteProject(id);
+  toast('Project deleted', 'success');
+  switchAdminTab('projects');
+};
+
+/* ----- Admin Posts ----- */
+function renderAdminPosts() {
+  const posts = Store.getPosts();
+  return `
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">Posts</h3>
+        <button onclick="openPostForm()" class="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-900 text-stone-50 text-sm">
+          ${Icon.plus}
+          <span>New post</span>
+        </button>
+      </div>
+      <div class="rounded-2xl bg-white border border-stone-200 overflow-hidden">
+        ${posts.length === 0 ? `
+          <div class="p-12 text-center text-stone-500 text-sm">No posts yet</div>
+        ` : posts.map(p => `
+          <div class="flex items-center gap-4 p-4 border-b border-stone-100 last:border-0 hover:bg-stone-50">
+            <div class="w-12 h-12 rounded-lg bg-gradient-to-br ${p.coverGradient} flex-shrink-0 flex items-center justify-center text-stone-50 font-display text-lg">
+              ${escapeHtml(p.title.charAt(0))}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-medium text-sm">${escapeHtml(p.title)}</span>
+              </div>
+              <div class="text-xs text-stone-500 truncate">${formatDate(p.publishedAt)} · ${p.readTime} min read</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="openPostForm('${p.id}')" class="p-2 rounded-lg hover:bg-stone-100 text-stone-600" title="Edit">${Icon.edit}</button>
+              <button onclick="deletePost('${p.id}')" class="p-2 rounded-lg hover:bg-red-50 text-stone-600 hover:text-red-600" title="Delete">${Icon.trash}</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+window.openPostForm = function(id) {
+  const post = id ? Store.getPosts().find(p => p.id === id) : null;
+  openModal(`
+    <form id="post-form" class="p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">${post ? 'Edit' : 'New'} post</h3>
+        <button type="button" onclick="closeModal()" class="p-2 rounded-lg hover:bg-stone-100">${Icon.close}</button>
+      </div>
+      <div class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Title</label>
+            <input type="text" name="title" required value="${escapeHtml(post?.title || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Slug</label>
+            <input type="text" name="slug" value="${escapeHtml(post?.slug || '')}" placeholder="auto-generated" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Excerpt</label>
+          <input type="text" name="excerpt" required value="${escapeHtml(post?.excerpt || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Content</label>
+          <textarea name="content" rows="10" required class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none resize-none font-mono text-sm">${escapeHtml(post?.content || '')}</textarea>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Tags (comma-separated)</label>
+            <input type="text" name="tags" value="${escapeHtml((post?.tags || []).join(', '))}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Read time (min)</label>
+            <input type="number" name="readTime" min="1" value="${post?.readTime || 5}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Published date</label>
+            <input type="date" name="publishedAt" value="${post?.publishedAt ? post.publishedAt.slice(0, 10) : new Date().toISOString().slice(0, 10)}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Cover gradient</label>
+          <select name="coverGradient" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none">
+            ${['from-amber-100 to-orange-200','from-stone-100 to-stone-200','from-teal-100 to-emerald-200','from-violet-100 to-purple-200','from-sky-100 to-blue-200','from-rose-100 to-pink-200'].map(g => `
+              <option value="${g}" ${post?.coverGradient === g ? 'selected' : ''}>${g}</option>
+            `).join('')}
+          </select>
+        </div>
+        <label class="flex items-center gap-2 text-sm">
+          <input type="checkbox" name="featured" ${post?.featured ? 'checked' : ''} />
+          Featured post
+        </label>
+      </div>
+      <div class="flex gap-2 mt-6 pt-6 border-t border-stone-200">
+        <button type="submit" class="btn-primary px-5 py-2.5 rounded-full bg-stone-900 text-stone-50 text-sm">${post ? 'Update' : 'Create'} post</button>
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full border border-stone-300 text-sm hover:border-stone-900">Cancel</button>
+      </div>
+    </form>
+  `);
+  $('#post-form').onsubmit = function(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    data.tags = data.tags.split(',').map(t => t.trim()).filter(Boolean);
+    data.readTime = parseInt(data.readTime) || 5;
+    data.featured = e.target.featured.checked;
+    if (!data.slug) data.slug = slugify(data.title);
+    if (post) {
+      Store.updatePost(post.id, data);
+      toast('Post updated', 'success');
+    } else {
+      Store.addPost(data);
+      toast('Post created', 'success');
+    }
+    closeModal();
+    switchAdminTab('posts');
+  };
+};
+
+window.deletePost = function(id) {
+  if (!confirm('Delete this post?')) return;
+  Store.deletePost(id);
+  toast('Post deleted', 'success');
+  switchAdminTab('posts');
+};
+
+/* ----- Admin Skills ----- */
+function renderAdminSkills() {
+  const skills = Store.getSkills();
+  return `
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">Skills</h3>
+        <button onclick="openSkillCategoryForm()" class="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-900 text-stone-50 text-sm">
+          ${Icon.plus}
+          <span>New category</span>
+        </button>
+      </div>
+      <div class="space-y-6">
+        ${skills.map(cat => `
+          <div class="p-6 rounded-2xl bg-white border border-stone-200">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-display text-xl">${escapeHtml(cat.category)}</h4>
+              <div class="flex gap-1">
+                <button onclick="openSkillItemForm('${cat.id}')" class="p-2 rounded-lg hover:bg-stone-100 text-stone-600" title="Add skill">${Icon.plus}</button>
+                <button onclick="deleteSkillCategory('${cat.id}')" class="p-2 rounded-lg hover:bg-red-50 text-stone-600 hover:text-red-600" title="Delete category">${Icon.trash}</button>
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${cat.items.map((skill, i) => `
+                <div class="flex items-center gap-3">
+                  <div class="flex-1">
+                    <div class="flex justify-between items-baseline mb-1">
+                      <span class="text-sm">${escapeHtml(skill.name)}</span>
+                      <span class="text-xs text-stone-500">${skill.level}%</span>
+                    </div>
+                    <div class="h-1.5 bg-stone-200 rounded-full overflow-hidden">
+                      <div class="skill-bar h-full bg-stone-900 rounded-full" data-level="${skill.level}"></div>
+                    </div>
+                  </div>
+                  <button onclick="openSkillItemForm('${cat.id}', ${i})" class="p-1.5 rounded hover:bg-stone-100 text-stone-500">${Icon.edit}</button>
+                  <button onclick="deleteSkillItem('${cat.id}', ${i})" class="p-1.5 rounded hover:bg-red-50 text-stone-500 hover:text-red-600">${Icon.trash}</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+window.openSkillCategoryForm = function() {
+  openModal(`
+    <form id="skill-cat-form" class="p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">New skill category</h3>
+        <button type="button" onclick="closeModal()" class="p-2 rounded-lg hover:bg-stone-100">${Icon.close}</button>
+      </div>
+      <div>
+        <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Category name</label>
+        <input type="text" name="category" required class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" placeholder="e.g. Design, Frontend" />
+      </div>
+      <div class="flex gap-2 mt-6 pt-6 border-t border-stone-200">
+        <button type="submit" class="btn-primary px-5 py-2.5 rounded-full bg-stone-900 text-stone-50 text-sm">Create</button>
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full border border-stone-300 text-sm hover:border-stone-900">Cancel</button>
+      </div>
+    </form>
+  `);
+  $('#skill-cat-form').onsubmit = function(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    const skills = Store.getSkills();
+    skills.push({ id: 's' + Date.now(), category: data.category, items: [] });
+    Store.updateSkills(skills);
+    toast('Category created', 'success');
+    closeModal();
+    switchAdminTab('skills');
+  };
+};
+
+window.openSkillItemForm = function(catId, itemIdx) {
+  const cat = Store.getSkills().find(c => c.id === catId);
+  const item = itemIdx !== undefined ? cat.items[itemIdx] : null;
+  openModal(`
+    <form id="skill-item-form" class="p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">${item ? 'Edit' : 'New'} skill</h3>
+        <button type="button" onclick="closeModal()" class="p-2 rounded-lg hover:bg-stone-100">${Icon.close}</button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Skill name</label>
+          <input type="text" name="name" required value="${escapeHtml(item?.name || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Proficiency (0-100)</label>
+          <input type="number" name="level" min="0" max="100" required value="${item?.level || 80}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+        </div>
+      </div>
+      <div class="flex gap-2 mt-6 pt-6 border-t border-stone-200">
+        <button type="submit" class="btn-primary px-5 py-2.5 rounded-full bg-stone-900 text-stone-50 text-sm">${item ? 'Update' : 'Create'}</button>
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full border border-stone-300 text-sm hover:border-stone-900">Cancel</button>
+      </div>
+    </form>
+  `);
+  $('#skill-item-form').onsubmit = function(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    data.level = parseInt(data.level);
+    const skills = Store.getSkills();
+    const cat = skills.find(c => c.id === catId);
+    if (item) {
+      cat.items[itemIdx] = { ...cat.items[itemIdx], ...data };
+    } else {
+      cat.items.push(data);
+    }
+    Store.updateSkills(skills);
+    toast(item ? 'Skill updated' : 'Skill added', 'success');
+    closeModal();
+    switchAdminTab('skills');
+  };
+};
+
+window.deleteSkillCategory = function(id) {
+  if (!confirm('Delete this category and all its skills?')) return;
+  Store.updateSkills(Store.getSkills().filter(c => c.id !== id));
+  toast('Category deleted', 'success');
+  switchAdminTab('skills');
+};
+
+window.deleteSkillItem = function(catId, idx) {
+  const skills = Store.getSkills();
+  const cat = skills.find(c => c.id === catId);
+  cat.items.splice(idx, 1);
+  Store.updateSkills(skills);
+  toast('Skill deleted', 'success');
+  switchAdminTab('skills');
+};
+
+/* ----- Admin Experiences ----- */
+function renderAdminExperiences() {
+  const exps = Store.getExperiences();
+  return `
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">Experiences</h3>
+        <button onclick="openExperienceForm()" class="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-900 text-stone-50 text-sm">
+          ${Icon.plus}
+          <span>New experience</span>
+        </button>
+      </div>
+      <div class="rounded-2xl bg-white border border-stone-200 overflow-hidden">
+        ${exps.map(e => `
+          <div class="p-4 border-b border-stone-100 last:border-0 hover:bg-stone-50">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex flex-wrap items-baseline gap-2 mb-1">
+                  <span class="font-medium">${escapeHtml(e.role)}</span>
+                  <span class="text-stone-500">at</span>
+                  <span class="font-medium">${escapeHtml(e.company)}</span>
+                </div>
+                <div class="text-xs text-stone-500 mb-2">${escapeHtml(e.period)} · ${escapeHtml(e.location)}</div>
+                <p class="text-sm text-stone-600 line-clamp-2">${escapeHtml(e.description)}</p>
+              </div>
+              <div class="flex gap-1">
+                <button onclick="openExperienceForm('${e.id}')" class="p-2 rounded-lg hover:bg-stone-100 text-stone-600">${Icon.edit}</button>
+                <button onclick="deleteExperience('${e.id}')" class="p-2 rounded-lg hover:bg-red-50 text-stone-600 hover:text-red-600">${Icon.trash}</button>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+window.openExperienceForm = function(id) {
+  const exp = id ? Store.getExperiences().find(e => e.id === id) : null;
+  openModal(`
+    <form id="exp-form" class="p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">${exp ? 'Edit' : 'New'} experience</h3>
+        <button type="button" onclick="closeModal()" class="p-2 rounded-lg hover:bg-stone-100">${Icon.close}</button>
+      </div>
+      <div class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Role</label>
+            <input type="text" name="role" required value="${escapeHtml(exp?.role || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Company</label>
+            <input type="text" name="company" required value="${escapeHtml(exp?.company || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Period</label>
+            <input type="text" name="period" required value="${escapeHtml(exp?.period || '')}" placeholder="2023 — Present" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Location</label>
+            <input type="text" name="location" required value="${escapeHtml(exp?.location || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Description</label>
+          <textarea name="description" rows="4" required class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none resize-none">${escapeHtml(exp?.description || '')}</textarea>
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Tags (comma-separated)</label>
+          <input type="text" name="tags" value="${escapeHtml((exp?.tags || []).join(', '))}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+        </div>
+      </div>
+      <div class="flex gap-2 mt-6 pt-6 border-t border-stone-200">
+        <button type="submit" class="btn-primary px-5 py-2.5 rounded-full bg-stone-900 text-stone-50 text-sm">${exp ? 'Update' : 'Create'}</button>
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full border border-stone-300 text-sm hover:border-stone-900">Cancel</button>
+      </div>
+    </form>
+  `);
+  $('#exp-form').onsubmit = function(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    data.tags = data.tags.split(',').map(t => t.trim()).filter(Boolean);
+    if (exp) {
+      Store.updateExperience(exp.id, data);
+      toast('Experience updated', 'success');
+    } else {
+      Store.addExperience(data);
+      toast('Experience added', 'success');
+    }
+    closeModal();
+    switchAdminTab('experiences');
+  };
+};
+
+window.deleteExperience = function(id) {
+  if (!confirm('Delete this experience?')) return;
+  Store.deleteExperience(id);
+  toast('Experience deleted', 'success');
+  switchAdminTab('experiences');
+};
+
+/* ----- Admin Messages ----- */
+function renderAdminMessages() {
+  const messages = Store.getMessages();
+  return `
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">Messages</h3>
+        ${messages.length > 0 ? `<button onclick="clearAllMessages()" class="text-xs text-stone-500 hover:text-red-600">Clear all</button>` : ''}
+      </div>
+      <div class="rounded-2xl bg-white border border-stone-200 overflow-hidden">
+        ${messages.length === 0 ? `
+          <div class="p-12 text-center text-stone-500 text-sm">
+            <div class="inline-flex w-12 h-12 rounded-full bg-stone-100 items-center justify-center mb-3 text-stone-400">${Icon.inbox}</div>
+            <div>No messages yet. They'll appear here when visitors use the contact form.</div>
+          </div>
+        ` : messages.map(m => `
+          <div class="p-4 border-b border-stone-100 last:border-0 hover:bg-stone-50 ${!m.read ? 'bg-brand-50/30' : ''}">
+            <div class="flex items-start justify-between gap-4 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="font-medium text-sm">${escapeHtml(m.name)}</span>
+                <span class="text-xs text-stone-500">${escapeHtml(m.email)}</span>
+                ${!m.read ? '<span class="w-2 h-2 rounded-full bg-brand-500"></span>' : ''}
+              </div>
+              <div class="flex items-center gap-1">
+                ${!m.read ? `<button onclick="markMessageRead('${m.id}')" class="p-1.5 rounded hover:bg-stone-100 text-stone-500" title="Mark as read">${Icon.check}</button>` : ''}
+                <button onclick="deleteMessage('${m.id}')" class="p-1.5 rounded hover:bg-red-50 text-stone-500 hover:text-red-600">${Icon.trash}</button>
+              </div>
+            </div>
+            <div class="text-xs text-stone-500 mb-2">${escapeHtml(m.subject)} · ${escapeHtml(m.type || '')} · ${formatDate(m.createdAt)}</div>
+            <p class="text-sm text-stone-700">${escapeHtml(m.message)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+window.markMessageRead = function(id) {
+  Store.markMessageRead(id);
+  switchAdminTab('messages');
+};
+window.deleteMessage = function(id) {
+  Store.deleteMessage(id);
+  toast('Message deleted', 'success');
+  switchAdminTab('messages');
+};
+window.clearAllMessages = function() {
+  if (!confirm('Delete all messages?')) return;
+  Store.get().messages = [];
+  Store.save();
+  toast('All messages cleared', 'success');
+  switchAdminTab('messages');
+};
+
+/* ----- Admin Users ----- */
+function renderAdminUsers() {
+  const users = Store.getUsers();
+  return `
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">Users</h3>
+        <button onclick="openUserForm()" class="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-900 text-stone-50 text-sm">
+          ${Icon.plus}
+          <span>New user</span>
+        </button>
+      </div>
+      <div class="rounded-2xl bg-white border border-stone-200 overflow-hidden">
+        ${users.map(u => `
+          <div class="flex items-center gap-4 p-4 border-b border-stone-100 last:border-0 hover:bg-stone-50">
+            <div class="w-10 h-10 rounded-full avatar-gradient flex-shrink-0 flex items-center justify-center text-stone-50 font-display">
+              ${escapeHtml(u.name.charAt(0).toUpperCase())}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-medium text-sm">${escapeHtml(u.name)}</span>
+                <span class="text-xs px-1.5 py-0.5 rounded-full ${u.role === 'admin' ? 'bg-brand-100 text-brand-700' : 'bg-stone-100 text-stone-600'}">${escapeHtml(u.role)}</span>
+              </div>
+              <div class="text-xs text-stone-500">@${escapeHtml(u.username)} · ${escapeHtml(u.email)}</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="openUserForm('${u.id}')" class="p-2 rounded-lg hover:bg-stone-100 text-stone-600">${Icon.edit}</button>
+              ${u.role !== 'admin' ? `<button onclick="deleteUser('${u.id}')" class="p-2 rounded-lg hover:bg-red-50 text-stone-600 hover:text-red-600">${Icon.trash}</button>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+window.openUserForm = function(id) {
+  const user = id ? Store.getUsers().find(u => u.id === id) : null;
+  openModal(`
+    <form id="user-form" class="p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl">${user ? 'Edit' : 'New'} user</h3>
+        <button type="button" onclick="closeModal()" class="p-2 rounded-lg hover:bg-stone-100">${Icon.close}</button>
+      </div>
+      <div class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Name</label>
+            <input type="text" name="name" required value="${escapeHtml(user?.name || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Email</label>
+            <input type="email" name="email" required value="${escapeHtml(user?.email || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Username</label>
+            <input type="text" name="username" required value="${escapeHtml(user?.username || '')}" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Password ${user ? '(leave blank to keep)' : ''}</label>
+            <input type="password" name="password" ${user ? '' : 'required'} class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-stone-500 mb-2 block">Role</label>
+          <select name="role" class="input-field w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-stone-50 focus:bg-white outline-none">
+            <option value="user" ${user?.role === 'user' ? 'selected' : ''}>User</option>
+            <option value="admin" ${user?.role === 'admin' ? 'selected' : ''}>Admin</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex gap-2 mt-6 pt-6 border-t border-stone-200">
+        <button type="submit" class="btn-primary px-5 py-2.5 rounded-full bg-stone-900 text-stone-50 text-sm">${user ? 'Update' : 'Create'}</button>
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full border border-stone-300 text-sm hover:border-stone-900">Cancel</button>
+      </div>
+    </form>
+  `);
+  $('#user-form').onsubmit = function(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    if (!data.password) delete data.password;
+    if (user) {
+      Store.updateUser(user.id, data);
+      toast('User updated', 'success');
+    } else {
+      Store.addUser(data);
+      toast('User created', 'success');
+    }
+    closeModal();
+    switchAdminTab('users');
+  };
+};
+
+window.deleteUser = function(id) {
+  if (!confirm('Delete this user?')) return;
+  Store.deleteUser(id);
+  toast('User deleted', 'success');
+  switchAdminTab('users');
+};
+
+/* ============================================================
+   PAGE: 404
+   ============================================================ */
+function render404() {
+  return `
+    <div class="max-w-3xl mx-auto px-6 py-32 text-center animate-fade-in">
+      <div class="font-display text-9xl text-stone-300 mb-4">404</div>
+      <h1 class="font-display text-5xl mb-4">Page not found<span class="text-brand-600">.</span></h1>
+      <p class="text-stone-600 mb-8">The page you're looking for doesn't exist or has been moved.</p>
+      <a href="#/" onclick="event.preventDefault();Router.navigate('/')" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full bg-stone-900 text-stone-50 text-sm">
+        ← Back to home
+      </a>
+    </div>
+  `;
+}
+
+/* ============================================================
+   GLOBAL HANDLERS
+   ============================================================ */
+window.handleLogout = function() {
+  Session.clear();
+  toast('Signed out', 'info');
+  Router.navigate('/');
+};
+
+window.handleResetData = function() {
+  if (!confirm('Reset all data to defaults? This cannot be undone.')) return;
+  Store.reset();
+  Session.clear();
+  toast('Data reset to defaults', 'success');
+  Router.navigate('/');
+};
+
+/* ============================================================
+   ROUTES
+   ============================================================ */
+Router.register('/', () => renderPage(renderHome()));
+Router.register('/about', () => renderPage(renderAbout()));
+Router.register('/projects', () => renderPage(renderProjects()));
+Router.register('/projects/:slug', (p) => renderPage(renderProjectDetail(p)));
+Router.register('/blog', () => renderPage(renderBlog()));
+Router.register('/blog/:slug', (p) => renderPage(renderPostDetail(p)));
+Router.register('/skills', () => renderPage(renderSkills(), animateSkillBars));
+Router.register('/experiences', () => renderPage(renderExperiences()));
+Router.register('/contact', () => {
+  renderPage(renderContact());
+  const form = $('#contact-form');
+  if (form) form.onsubmit = handleContactSubmit;
+});
+Router.register('/login', () => {
+  renderPage(renderLogin());
+  const form = $('#login-form');
+  if (form) form.onsubmit = handleLogin;
+});
+Router.register('/admin-login', () => {
+  renderPage(renderAdminLogin());
+  const form = $('#admin-login-form');
+  if (form) form.onsubmit = handleAdminLogin;
+});
+Router.register('/user-dashboard', () => renderPage(renderUserDashboard()));
+Router.register('/admin-dashboard', () => {
+  renderPage(renderAdminDashboard());
+  const form = $('#profile-form');
+  if (form) form.onsubmit = handleProfileSave;
+});
+Router.register('/404', () => renderPage(render404()));
+
+function renderPage(content, afterRender) {
+  const app = $('#app');
+  app.innerHTML = renderHeader() + content + renderFooter();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  // Mobile menu toggle
+  const menuBtn = $('#mobile-menu-btn');
+  const mobileMenu = $('#mobile-menu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.onclick = () => mobileMenu.classList.toggle('hidden');
+  }
+
+  // Profile form binding
+  const profileForm = $('#profile-form');
+  if (profileForm) profileForm.onsubmit = handleProfileSave;
+
+  if (afterRender) setTimeout(afterRender, 50);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+Store.load();
+Router.init();
+</script>
+
+</body>
+</html>

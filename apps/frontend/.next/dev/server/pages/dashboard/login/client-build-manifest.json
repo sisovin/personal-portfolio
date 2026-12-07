@@ -1,0 +1,5 @@
+{
+  "/dashboard/login": [
+    "static/chunks/pages/dashboard/login.js"
+  ]
+}

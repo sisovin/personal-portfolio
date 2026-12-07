@@ -163,10 +163,45 @@ const useBlogPosts = ()=>{
         });
         return ()=>controller.abort();
     }, []);
+    async function createBlogPost(fields) {
+        const post = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["requestApi"])('/blog', {
+            method: 'POST',
+            headers: {
+                ...(0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["authHeaders"])(),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(fields)
+        });
+        setBlogPosts((current)=>[
+                ...current,
+                post
+            ]);
+    }
+    async function updateBlogPost(id, fields) {
+        const post = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["requestApi"])(`/blog/${id}`, {
+            method: 'PATCH',
+            headers: {
+                ...(0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["authHeaders"])(),
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(fields)
+        });
+        setBlogPosts((current)=>current.map((entry)=>entry.id === id ? post : entry));
+    }
+    async function deleteBlogPost(id) {
+        await (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["requestApi"])(`/blog/${id}`, {
+            method: 'DELETE',
+            headers: (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$lib$2f$api$2e$ts__$5b$ssr$5d$__$28$ecmascript$29$__["authHeaders"])()
+        });
+        setBlogPosts((current)=>current.filter((entry)=>entry.id !== id));
+    }
     return {
         blogPosts,
         loading,
-        error
+        error,
+        createBlogPost,
+        updateBlogPost,
+        deleteBlogPost
     };
 };
 }),"[project]/apps/frontend/src/pages/blog.tsx [ssr] (ecmascript)",((__turbopack_context__) => {
@@ -194,8 +229,10 @@ function BlogPage() {
     const [filter, setFilter] = (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react__$5b$external$5d$__$28$react$2c$__cjs$29$__["useState"])('');
     const visiblePosts = blogPosts.filter((post)=>post.title.toLowerCase().includes(filter.toLowerCase()));
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("main", {
+        className: "container mx-auto px-4 py-10",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("h1", {
+                className: "text-4xl font-bold text-slate-900",
                 children: "Blog"
             }, void 0, false, {
                 fileName: "[project]/apps/frontend/src/pages/blog.tsx",
@@ -203,6 +240,7 @@ function BlogPage() {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("input", {
+                className: "mt-4 w-full rounded-lg border border-slate-300 px-3 py-2 md:max-w-md",
                 type: "search",
                 value: filter,
                 onChange: (event)=>setFilter(event.target.value),
@@ -218,7 +256,7 @@ function BlogPage() {
                 children: "Loading blog posts…"
             }, void 0, false, {
                 fileName: "[project]/apps/frontend/src/pages/blog.tsx",
-                lineNumber: 24,
+                lineNumber: 25,
                 columnNumber: 19
             }, this),
             error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
@@ -226,40 +264,49 @@ function BlogPage() {
                 children: "Blog posts are temporarily unavailable."
             }, void 0, false, {
                 fileName: "[project]/apps/frontend/src/pages/blog.tsx",
-                lineNumber: 25,
+                lineNumber: 26,
                 columnNumber: 17
             }, this),
             !loading && !error && visiblePosts.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("p", {
                 children: "No blog posts found."
             }, void 0, false, {
                 fileName: "[project]/apps/frontend/src/pages/blog.tsx",
-                lineNumber: 26,
+                lineNumber: 27,
                 columnNumber: 59
             }, this),
-            visiblePosts.map((post)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["default"], {
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("h2", {
-                            children: post.title
-                        }, void 0, false, {
-                            fileName: "[project]/apps/frontend/src/pages/blog.tsx",
-                            lineNumber: 29,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$components$2f$ui$2f$Button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["default"], {
-                            "aria-label": `Read ${post.title}`,
-                            onClick: ()=>setSelectedPost(post),
-                            children: "Read post"
-                        }, void 0, false, {
-                            fileName: "[project]/apps/frontend/src/pages/blog.tsx",
-                            lineNumber: 30,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, post.id, true, {
-                    fileName: "[project]/apps/frontend/src/pages/blog.tsx",
-                    lineNumber: 28,
-                    columnNumber: 9
-                }, this)),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("div", {
+                className: "mt-6 grid grid-cols-1 gap-4 md:grid-cols-2",
+                children: visiblePosts.map((post)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$components$2f$ui$2f$Card$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["default"], {
+                        className: "rounded-xl border border-slate-200 p-5",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])("h2", {
+                                className: "text-2xl font-semibold",
+                                children: post.title
+                            }, void 0, false, {
+                                fileName: "[project]/apps/frontend/src/pages/blog.tsx",
+                                lineNumber: 31,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$components$2f$ui$2f$Button$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["default"], {
+                                "aria-label": `Read ${post.title}`,
+                                onClick: ()=>setSelectedPost(post),
+                                children: "Read post"
+                            }, void 0, false, {
+                                fileName: "[project]/apps/frontend/src/pages/blog.tsx",
+                                lineNumber: 32,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, post.id, true, {
+                        fileName: "[project]/apps/frontend/src/pages/blog.tsx",
+                        lineNumber: 30,
+                        columnNumber: 9
+                    }, this))
+            }, void 0, false, {
+                fileName: "[project]/apps/frontend/src/pages/blog.tsx",
+                lineNumber: 28,
+                columnNumber: 7
+            }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$externals$5d2f$react$2f$jsx$2d$dev$2d$runtime__$5b$external$5d$__$28$react$2f$jsx$2d$dev$2d$runtime$2c$__cjs$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$frontend$2f$src$2f$components$2f$ui$2f$Dialog$2e$tsx__$5b$ssr$5d$__$28$ecmascript$29$__["default"], {
                 isOpen: selectedPost !== null,
                 title: selectedPost?.title,
@@ -268,12 +315,12 @@ function BlogPage() {
                     children: selectedPost?.content
                 }, void 0, false, {
                     fileName: "[project]/apps/frontend/src/pages/blog.tsx",
-                    lineNumber: 36,
+                    lineNumber: 39,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/apps/frontend/src/pages/blog.tsx",
-                lineNumber: 35,
+                lineNumber: 38,
                 columnNumber: 7
             }, this)
         ]

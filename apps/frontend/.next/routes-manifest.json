@@ -29,6 +29,14 @@
         "nxtPcollection": "nxtPcollection"
       },
       "namedRegex": "^/api/catalog/(?<nxtPcollection>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/[...path]",
+      "regex": "^/api/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPpath": "nxtPpath"
+      },
+      "namedRegex": "^/api/(?<nxtPpath>.+?)(?:/)?$"
     }
   ],
   "staticRoutes": [
@@ -43,6 +51,24 @@
       "regex": "^/about(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/about(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard",
+      "regex": "^/admin\\-dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard(?:/)?$"
+    },
+    {
+      "page": "/admin-login",
+      "regex": "^/admin\\-login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-login(?:/)?$"
+    },
+    {
+      "page": "/api/_backend",
+      "regex": "^/api/_backend(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/_backend(?:/)?$"
     },
     {
       "page": "/blog",
@@ -69,6 +95,18 @@
       "namedRegex": "^/dashboard/admin/blog(?:/)?$"
     },
     {
+      "page": "/dashboard/admin/experiences",
+      "regex": "^/dashboard/admin/experiences(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/admin/experiences(?:/)?$"
+    },
+    {
+      "page": "/dashboard/admin/messages",
+      "regex": "^/dashboard/admin/messages(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/admin/messages(?:/)?$"
+    },
+    {
       "page": "/dashboard/admin/profile",
       "regex": "^/dashboard/admin/profile(?:/)?$",
       "routeKeys": {},
@@ -81,10 +119,46 @@
       "namedRegex": "^/dashboard/admin/projects(?:/)?$"
     },
     {
+      "page": "/dashboard/admin/skills",
+      "regex": "^/dashboard/admin/skills(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/admin/skills(?:/)?$"
+    },
+    {
+      "page": "/dashboard/login",
+      "regex": "^/dashboard/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/login(?:/)?$"
+    },
+    {
+      "page": "/experiences",
+      "regex": "^/experiences(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/experiences(?:/)?$"
+    },
+    {
+      "page": "/login",
+      "regex": "^/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login(?:/)?$"
+    },
+    {
       "page": "/projects",
       "regex": "^/projects(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/projects(?:/)?$"
+    },
+    {
+      "page": "/skills",
+      "regex": "^/skills(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/skills(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard",
+      "regex": "^/user\\-dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard(?:/)?$"
     }
   ],
   "dataRoutes": [],

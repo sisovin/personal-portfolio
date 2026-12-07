@@ -1,14 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useUserProfile } from '../../hooks/useUserProfile';
 import { Button } from '../../components/ui/Button';
+import { useAuth } from '../../providers/AuthProvider';
 
 const Dashboard = () => {
   const router = useRouter();
   const { user, loading } = useUserProfile();
+  const { logout } = useAuth();
   const [darkMode, setDarkMode] = useState(false);
 
-  if (loading) return <p>Loading...</p>;
+  useEffect(() => {
+    if (!loading && !user) {
+      void router.replace('/dashboard/login');
+    }
+  }, [loading, router, user]);
+
+  if (loading || !user) return <p>Loading...</p>;
 
   const toggleDarkMode = () => {
     setDarkMode(!darkMode);
@@ -33,6 +41,18 @@ const Dashboard = () => {
         </Button>
         <Button onClick={() => router.push('/dashboard/admin/profile')}>
           User Profile Settings
+        </Button>
+        <Button onClick={() => router.push('/dashboard/admin/skills')}>
+          Manage Skills
+        </Button>
+        <Button onClick={() => router.push('/dashboard/admin/experiences')}>
+          Manage Experience
+        </Button>
+        <Button onClick={() => router.push('/dashboard/admin/messages')}>
+          Contact Inbox
+        </Button>
+        <Button variant="secondary" onClick={logout}>
+          Logout
         </Button>
       </main>
     </div>
